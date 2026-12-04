@@ -59,7 +59,10 @@
       words: 'translator translation freelance cat tool trados memoq fuzzy match grid agency per word rate' },
     { slug: 'hibernation-log', name: 'Hibernation Log', p: 'hls', data: ['hls.v1'], trades: ['hobbies'],
       who: 'Tortoise keepers', price: 'Free to start · Pro $9 once',
-      words: 'tortoise hibernation fridge brumation weigh in weight loss temperature reptile hermanns horsfield greek tortoise keeper' }
+      words: 'tortoise hibernation fridge brumation weigh in weight loss temperature reptile hermanns horsfield greek tortoise keeper' },
+    { slug: 'bap-log', name: 'BAP Log', p: 'bap', data: ['bap.v1'], trades: ['clubs', 'hobbies'],
+      who: 'Aquarium club breeders', price: 'Free to start · Pro $9 once',
+      words: 'aquarium fish club breeder award program bap spawn fry cichlid killifish livebearer catfish points report' }
   ];
   var TRADES = {
     weddings: 'Weddings & events', food: 'Food', music: 'Music & dance', clubs: 'Clubs & shows',
