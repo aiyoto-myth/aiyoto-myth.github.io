@@ -56,7 +56,10 @@
       words: 'youth hockey minor hockey sports association volunteer hours bond cheque check families' },
     { slug: 'fuzzy-grid', name: 'Fuzzy Grid', p: 'fg', data: ['fg.v1'], trades: ['services'],
       who: 'Freelance translators', price: 'Free to start · Pro $15 once',
-      words: 'translator translation freelance cat tool trados memoq fuzzy match grid agency per word rate' }
+      words: 'translator translation freelance cat tool trados memoq fuzzy match grid agency per word rate' },
+    { slug: 'hibernation-log', name: 'Hibernation Log', p: 'hls', data: ['hls.v1'], trades: ['hobbies'],
+      who: 'Tortoise keepers', price: 'Free to start · Pro $9 once',
+      words: 'tortoise hibernation fridge brumation weigh in weight loss temperature reptile hermanns horsfield greek tortoise keeper' }
   ];
   var TRADES = {
     weddings: 'Weddings & events', food: 'Food', music: 'Music & dance', clubs: 'Clubs & shows',
