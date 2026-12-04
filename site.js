@@ -62,7 +62,10 @@
       words: 'tortoise hibernation fridge brumation weigh in weight loss temperature reptile hermanns horsfield greek tortoise keeper' },
     { slug: 'bap-log', name: 'BAP Log', p: 'bap', data: ['bap.v1'], trades: ['clubs', 'hobbies'],
       who: 'Aquarium club breeders', price: 'Free to start · Pro $9 once',
-      words: 'aquarium fish club breeder award program bap spawn fry cichlid killifish livebearer catfish points report' }
+      words: 'aquarium fish club breeder award program bap spawn fry cichlid killifish livebearer catfish points report' },
+    { slug: 'feeder-order', name: 'Feeder Order', p: 'fo', data: ['fo.v1'], trades: ['hobbies', 'makers'],
+      who: 'Snake keepers and breeders', price: 'Free to start · Pro $19 once or $9/year',
+      words: 'snake ball python corn snake reptile frozen feeder mice rats rodents pinky fuzzy hopper freezer order supplier breeder' }
   ];
   var TRADES = {
     weddings: 'Weddings & events', food: 'Food', music: 'Music & dance', clubs: 'Clubs & shows',
