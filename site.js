@@ -65,7 +65,10 @@
       words: 'aquarium fish club breeder award program bap spawn fry cichlid killifish livebearer catfish points report' },
     { slug: 'feeder-order', name: 'Feeder Order', p: 'fo', data: ['fo.v1'], trades: ['hobbies', 'makers'],
       who: 'Snake keepers and breeders', price: 'Free to start · Pro $19 once or $9/year',
-      words: 'snake ball python corn snake reptile frozen feeder mice rats rodents pinky fuzzy hopper freezer order supplier breeder' }
+      words: 'snake ball python corn snake reptile frozen feeder mice rats rodents pinky fuzzy hopper freezer order supplier breeder' },
+    { slug: 'cape-check', name: 'CAPE Check', p: 'cc', data: ['cc.v1'], trades: ['makers', 'services'],
+      who: 'Importers and customs brokers', price: 'Free up to 5 entries · Pro $99 once',
+      words: 'import importer customs broker tariff refund ieepa cape ace es-003 cbp entry liquidation 80 day deadline csv upload duty' }
   ];
   var TRADES = {
     weddings: 'Weddings & events', food: 'Food', music: 'Music & dance', clubs: 'Clubs & shows',
