@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>samsbench · one click</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#C9A272">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../bench.css">
+<style>
+/* 12-14 media-a: the one-click page from the letters (ANCHOR 「12-10 提速：信里加一键链接」).
+   Opening the page records nothing (mail scanners open links); only a press on a button is counted, as an event in the tool's own
+   GoatCounter site: want-price.<letter code> / want-remind.<letter code>. The letter code is the same ?via= code the letter's tool link carries. */
+.board.short{padding:28px 0 32px}
+.board.short .mark{font-size:clamp(44px,8vw,72px)}
+.board.short .mark a{color:var(--ink);text-decoration:none}
+.want h1{font:800 clamp(40px,7vw,64px)/1 "Big Shoulders Stencil Display",Impact,sans-serif;margin:0 0 12px}
+.want p{margin:0 0 14px;font-size:18px}
+.want .intro{font-size:20px;margin-bottom:26px}
+.want a{color:var(--accent);font-weight:700}
+.choices{display:grid;gap:14px;margin:0 0 22px}
+.choice{display:block;width:100%;text-align:left;font:700 22px/1.2 "Instrument Sans",system-ui,sans-serif;color:var(--paper-ink);
+  background:var(--paper);border:3px solid var(--paper-ink);border-radius:6px;padding:18px 20px;cursor:pointer;box-shadow:5px 5px 0 var(--board)}
+.choice small{display:block;font-weight:400;font-size:16px;margin-top:6px}
+.choice:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--board)}
+.choice:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--board)}
+.choice:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.choice[aria-pressed="true"]{background:var(--tag);color:var(--tag-ink);border-color:var(--tag-edge)}
+.answer{border-left:6px solid var(--accent);padding:6px 0 6px 16px;margin:0 0 22px}
+.answer[hidden]{display:none}
+.answer p:last-child{margin-bottom:0}
+</style>
+</head>
+<body>
+
+<header class="board short">
+  <div class="wrap narrow bar">
+    <p class="mark"><a href="/">SAMSBENCH</a></p>
+  </div>
+</header>
+
+<main class="paper">
+  <article class="wrap narrow want">
+    <h1 id="h">Sam's tools</h1>
+    <p class="intro" id="lede">Press one. I only see that you pressed it.</p>
+    <div class="choices" id="choices">
+      <button class="choice" id="bPrice" type="button" aria-pressed="false">What does it cost?<small>The price shows right here.</small></button>
+      <button class="choice" id="bRemind" type="button" aria-pressed="false">Remind me in a month<small>One short email around <span id="when">next month</span>, then nothing more.</small></button>
+    </div>
+    <div class="answer" id="aPrice" hidden aria-live="polite"><p id="price"></p><p><a id="open" href="/">Open the tool</a></p></div>
+    <div class="answer" id="aRemind" hidden aria-live="polite"><p id="rMsg"></p></div>
+    <p id="toolLine"><a id="open2" href="/">Or just open the tool</a></p>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="wrap narrow">samsbench · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></div>
+</footer>
+
+<script>
+(function(){
+  var TOOLS = {
+    'cape-check': {name:'CAPE Check', url:'/cape-check/', gc:'capecheck',
+      price:'Free for up to 5 entries. For more, $99 once: one payment, and you can use it again after your next CAPE result or for the next importer.'},
+    'denial-desk': {name:'Denial Desk', url:'/denial-desk/', gc:'denialdesk',
+      price:'Your first 3 EOBs are free. After that, $49 a month (cancel any time) or $490 a year.'}
+  };
+  var q = new URLSearchParams(location.search);
+  var t = TOOLS.hasOwnProperty(q.get('t')) ? TOOLS[q.get('t')] : null;
+  var v = (q.get('v') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+  function $(id){ return document.getElementById(id); }
+  var d = new Date(Date.now() + 30 * 864e5), when = d.toLocaleDateString('en-US', {month:'long', day:'numeric', timeZone:'UTC'});   // the date want_remind.py uses (UTC)
+  $('when').textContent = when;
+  if(!t){
+    $('lede').innerHTML = 'This link is missing a part. <a href="/">All the tools are here.</a>';
+    $('choices').hidden = true; $('toolLine').hidden = true; return;
+  }
+  var link = t.url + (v ? '?via=' + encodeURIComponent(v) : '');
+  document.title = t.name + ' · samsbench';
+  $('h').textContent = t.name; $('price').textContent = t.price;
+  $('open').href = link; $('open').textContent = 'Open ' + t.name; $('open2').href = link;
+  if(!v) $('bRemind').hidden = true;   // without the letter's code there is nobody to remind
+
+  // Each press is one GoatCounter pixel request to the tool's own site (count.js not used: nothing may count on open, and a pixel
+  // tells us whether it got through). Review 12-14 r2: blockers (EasyPrivacy lists goatcounter.com) stop it, so "Done" shows only
+  // after the request loaded; otherwise the page asks for a reply instead, so it never promises a reminder nobody recorded.
+  var state = {};
+  function send(path, done, fail){
+    if(state[path] === 'ok'){ done(); return; }
+    if(state[path] === 'busy') return;
+    state[path] = 'busy';
+    var img = new Image(), over = false;
+    var tm = setTimeout(function(){ if(!over){ over = true; state[path] = ''; fail(); } }, 6000);
+    img.onload = function(){ if(!over){ over = true; clearTimeout(tm); state[path] = 'ok'; done(); } };
+    img.onerror = function(){ if(!over){ over = true; clearTimeout(tm); state[path] = ''; fail(); } };
+    img.src = 'https://' + t.gc + '.goatcounter.com/count?p=' + encodeURIComponent(path) + '&t=' + encodeURIComponent(path) + '&e=true&rnd=' + Math.random().toString(36).slice(2);
+  }
+  var code = v ? '.' + v : '';
+  $('bPrice').addEventListener('click', function(){
+    this.setAttribute('aria-pressed', 'true'); $('aPrice').hidden = false; $('toolLine').hidden = true;
+    send('want-price' + code, function(){}, function(){});      // the price shows either way; the count is only for us
+  });
+  $('bRemind').addEventListener('click', function(){
+    var b = this; b.setAttribute('aria-pressed', 'true'); $('aRemind').hidden = false; $('rMsg').textContent = 'Saving…';
+    send('want-remind' + code, function(){ $('rMsg').textContent = 'Done. I\'ll write once around ' + when + ', then leave it there.'; },
+      function(){ b.setAttribute('aria-pressed', 'false'); $('rMsg').textContent = 'That didn\'t save (a blocker in this browser, maybe). Just reply "remind me" to my email and I\'ll do it by hand.'; });
+  });
+})();
+</script>
+</body>
+</html>
