@@ -302,7 +302,7 @@ tr:last-child td{border-bottom:0}
       img.src = 'https://familyformals.goatcounter.com/count?p=' + encodeURIComponent(ev) + '&t=' + encodeURIComponent(ev) + '&e=true&rnd=' + Math.random().toString(36).slice(2);
     } catch(e){}
   }
-  ping(via ? 'formd-view.mail' : 'formd-view.web');
+  ping(/-free$/.test(via) ? 'formd-view.free' : (via ? 'formd-view.mail' : 'formd-view.web'));
   if (via) ping('via-' + via);
   ['buyTop','buyBottom'].forEach(function(id){
     var el = document.getElementById(id);
