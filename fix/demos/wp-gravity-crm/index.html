@@ -124,9 +124,9 @@
         <label for="f-event">Competition Event</label>
         <select id="f-event">
           <option value="ALL">All Events</option>
-          <option value="2026 NSW State Titles">2026 NSW State Titles</option>
-          <option value="2026 VIC State Titles">2026 VIC State Titles</option>
-          <option value="2026 ANB Nationals">2026 ANB Nationals</option>
+          <option value="2027 NSW State Titles">2027 NSW State Titles</option>
+          <option value="2027 VIC State Titles">2027 VIC State Titles</option>
+          <option value="2027 ANB Nationals">2027 ANB Nationals</option>
         </select>
       </div>
       <div>
@@ -197,10 +197,10 @@
         <button class="btn-ghost" id="btn-tpl-thx">Membership Thank-You (#7)</button>
       </div>
       <div class="email-preview">
-        <div class="email-head" id="em-subj">Subject: ANB Australasia — 2026 NSW State Titles Registration Confirmed</div>
+        <div class="email-head" id="em-subj">Subject: ANB Australasia — 2027 NSW State Titles Registration Confirmed</div>
         <div class="email-body" id="em-body"></div>
       </div>
-      <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);">Every email fires only on verified <code>payment_status == 'Paid'</code> (Stripe webhook confirmed) or an un-sent renewal meta flag (<code>_anb_reminder_7d_sent_2026</code>), eliminating double emails and unpaid ghost entries.</p>
+      <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);">Every email fires only on verified <code>payment_status == 'Paid'</code> (Stripe webhook confirmed) or an un-sent renewal meta flag (<code>_anb_reminder_7d_sent_2027</code>), eliminating double emails and unpaid ghost entries.</p>
     </div>
   </div>
 
@@ -226,11 +226,11 @@ const PLUGINS = [
 ];
 
 const BASE_ATHLETES = [
-  { id: 4102, name: "Liam Brooks", email: "liam.brooks@athlete.example", state: "NSW", event: "2026 NSW State Titles", divs: ["Men's Physique", "Classic Physique"], mem: "Expiring (30d)", tags: ["role:competitor", "state:nsw", "event:2026-nsw-state-titles"] },
-  { id: 4103, name: "Chloe Patel", email: "chloe.patel@athlete.example", state: "VIC", event: "2026 VIC State Titles", divs: ["Bikini"], mem: "Expiring (7d)", tags: ["role:competitor", "state:vic", "division:bikini"] },
-  { id: 4104, name: "Maya Chen", email: "maya.chen@athlete.example", state: "QLD", event: "2026 ANB Nationals", divs: ["Figure", "Bikini"], mem: "Active", tags: ["role:competitor", "state:qld", "membership:active-2026"] },
-  { id: 4105, name: "Jordan Reed", email: "jordan.reed@athlete.example", state: "TAS", event: "2026 VIC State Titles", divs: ["Classic Physique"], mem: "Lapsed", tags: ["role:competitor", "state:tas", "membership:lapsed"] },
-  { id: 4106, name: "Tessa Nguyen", email: "tessa.nguyen@athlete.example", state: "NSW", event: "2026 ANB Nationals", divs: ["Figure"], mem: "Active", tags: ["role:competitor", "state:nsw", "event:2026-anb-nationals"] }
+  { id: 4102, name: "Liam Brooks", email: "liam.brooks@athlete.example", state: "NSW", event: "2027 NSW State Titles", divs: ["Men's Physique", "Classic Physique"], mem: "Expiring (30d)", tags: ["role:competitor", "state:nsw", "event:2027-nsw-state-titles"] },
+  { id: 4103, name: "Chloe Patel", email: "chloe.patel@athlete.example", state: "VIC", event: "2027 VIC State Titles", divs: ["Bikini"], mem: "Expiring (7d)", tags: ["role:competitor", "state:vic", "division:bikini"] },
+  { id: 4104, name: "Maya Chen", email: "maya.chen@athlete.example", state: "QLD", event: "2027 ANB Nationals", divs: ["Figure", "Bikini"], mem: "Active", tags: ["role:competitor", "state:qld", "membership:active-2027"] },
+  { id: 4105, name: "Jordan Reed", email: "jordan.reed@athlete.example", state: "TAS", event: "2027 VIC State Titles", divs: ["Classic Physique"], mem: "Lapsed", tags: ["role:competitor", "state:tas", "membership:lapsed"] },
+  { id: 4106, name: "Tessa Nguyen", email: "tessa.nguyen@athlete.example", state: "NSW", event: "2027 ANB Nationals", divs: ["Figure"], mem: "Active", tags: ["role:competitor", "state:nsw", "event:2027-anb-nationals"] }
 ];
 
 let athletes = JSON.parse(JSON.stringify(BASE_ATHLETES));
@@ -321,8 +321,8 @@ document.getElementById("btn-sim-f6").addEventListener("click", () => {
   const newId = 4100 + athletes.length + 2;
   const rec = {
     id: newId, name: "Samir Haddad", email: `samir.${newId}@athlete.example`,
-    state: "NSW", event: "2026 NSW State Titles", divs: ["Men's Physique"],
-    mem: "Active", tags: ["source:gravity-forms-6", "role:competitor", "state:nsw", "event:2026-nsw-state-titles", "division:men-s-physique"]
+    state: "NSW", event: "2027 NSW State Titles", divs: ["Men's Physique"],
+    mem: "Active", tags: ["source:gravity-forms-6", "role:competitor", "state:nsw", "event:2027-nsw-state-titles", "division:men-s-physique"]
   };
   athletes.unshift(rec);
   renderAthletes();
@@ -332,14 +332,14 @@ document.getElementById("btn-sim-f6").addEventListener("click", () => {
 document.getElementById("btn-sim-f7").addEventListener("click", () => {
   const target = athletes.find(a => a.mem.startsWith("Expiring") || a.mem === "Lapsed");
   if (!target) {
-    addLog("FORM #7 RENEWAL: All athletes in sandbox are already Active for 2026.", "l-info");
+    addLog("FORM #7 RENEWAL: All athletes in sandbox are already Active for 2027.", "l-info");
     return;
   }
   target.mem = "Active";
-  if (!target.tags.includes("membership:active-2026")) target.tags.push("membership:active-2026");
+  if (!target.tags.includes("membership:active-2027")) target.tags.push("membership:active-2027");
   if (!target.tags.includes("membership:renewal")) target.tags.push("membership:renewal");
   renderAthletes();
-  addLog(`FORM #7 RENEWAL (Stripe Paid): Upgraded ${target.name} (${target.state}) → Active 2026, removed lapsed/reminder flags, sent Branded Thank-You.`, "l-ok");
+  addLog(`FORM #7 RENEWAL (Stripe Paid): Upgraded ${target.name} (${target.state}) → Active 2027, removed lapsed/reminder flags, sent Branded Thank-You.`, "l-ok");
 });
 
 function runCron() {
@@ -347,11 +347,11 @@ function runCron() {
   athletes.forEach(a => {
     if (a.mem === "Expiring (30d)" || a.mem === "Expiring (7d)") {
       const win = a.mem.includes("7d") ? "7d" : "30d";
-      const key = `${a.email}|${win}|2026`;
+      const key = `${a.email}|${win}|2027`;
       if (!sentReminders.has(key)) {
         sentReminders.add(key);
         sent++;
-        addLog(`REMINDER SENT (${win}): ${a.name} <${a.email}> (${a.state}) — meta flag _anb_reminder_${win}_sent_2026 saved.`, "l-ok");
+        addLog(`REMINDER SENT (${win}): ${a.name} <${a.email}> (${a.state}) — meta flag _anb_reminder_${win}_sent_2027 saved.`, "l-ok");
       }
     }
   });
@@ -372,16 +372,16 @@ document.getElementById("btn-reset").addEventListener("click", () => {
 
 const EMAIL_TEMPLATES = {
   comp: {
-    subj: "Subject: ANB Australasia — 2026 NSW State Titles Registration Confirmed",
-    body: `<p>Hi Liam,</p><p>Your entry for <strong>2026 NSW State Titles</strong> (<em>Men's Physique, Classic Physique</em>) has been confirmed via Stripe.</p><p><strong>Entry Reference:</strong> #4102 · <strong>State:</strong> NSW · <strong>Membership:</strong> Verified</p><p>Check-in schedule and backstage guidelines will arrive 10 days before show day.</p><p><strong>ANB Australasia Team</strong></p>`
+    subj: "Subject: ANB Australasia — 2027 NSW State Titles Registration Confirmed",
+    body: `<p>Hi Liam,</p><p>Your entry for <strong>2027 NSW State Titles</strong> (<em>Men's Physique, Classic Physique</em>) has been confirmed via Stripe.</p><p><strong>Entry Reference:</strong> #4102 · <strong>State:</strong> NSW · <strong>Membership:</strong> Verified</p><p>Check-in schedule and backstage guidelines will arrive 10 days before show day.</p><p><strong>ANB Australasia Team</strong></p>`
   },
   ren: {
     subj: "Subject: ANB Australasia — Your Annual Membership Renews in 7 Days",
     body: `<p>Hi Chloe,</p><p>Your ANB Australasia annual athlete membership expires in <strong>7 days</strong>. Renew online in under 2 minutes so your VIC State Titles eligibility stays uninterrupted.</p><p><strong>Direct Renewal Link:</strong> <code>anb.com.au/membership-payment/</code></p><p><em>Already renewed? You can safely ignore this reminder—Form #7 automatically clears renewal flags once Stripe confirms payment.</em></p>`
   },
   thx: {
-    subj: "Subject: Thank You — Your 2026 ANB Australasia Membership Is Active",
-    body: `<p>Hi Chloe,</p><p>Thank you for renewing your annual ANB Australasia membership. Your profile has been tagged <code>membership:active-2026</code> and your Stripe receipt is attached.</p><p>You are cleared to register for all 2026 state and national competitions.</p><p><strong>ANB Australasia Team</strong></p>`
+    subj: "Subject: Thank You — Your 2027 ANB Australasia Membership Is Active",
+    body: `<p>Hi Chloe,</p><p>Thank you for renewing your annual ANB Australasia membership. Your profile has been tagged <code>membership:active-2027</code> and your Stripe receipt is attached.</p><p>You are cleared to register for all 2027 state and national competitions.</p><p><strong>ANB Australasia Team</strong></p>`
   }
 };
 
