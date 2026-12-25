@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /g/
+Disallow: /fix/demos/
 
 Sitemap: https://samsbench.com/sitemap.xml

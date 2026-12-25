@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>samsbench / fix · fixed-price workflow builds, demo first</title>
+<meta name="description" content="Fixed-price Make.com, n8n, and small web workflow builds ($149–$299). Try a working prototype before you pay. Async handover, full source files, 7-day bug-fix warranty.">
+<link rel="canonical" href="https://samsbench.com/fix/">
+<meta name="theme-color" content="#C9A272">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --board:#C9A272; --hole:#6E4F2E; --ink:#241A11; --paint:#8A2B1D;
+  --paper:#F4EBDD; --paper-ink:#211A14; --rule:#D8C7AC; --accent:#A23B2A;
+  --tag:#EAD7A6; --tag-ink:#241A11; --tag-edge:#C9B07A;
+  --clipboard:#7A4B25; --metal:#B9BDC2; --metal-dark:#6F757C;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--paper-ink);
+  font:17px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.narrow{max-width:780px}
+
+/* Pegboard header */
+.board{background-color:var(--board);
+  background-image:radial-gradient(circle,var(--hole) 0 3px,rgba(0,0,0,0) 4px);
+  background-size:30px 30px;background-position:15px 15px;
+  color:var(--ink);padding:26px 0 56px;border-bottom:10px solid var(--clipboard)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.mark{font:800 clamp(44px,8vw,78px)/.92 "Big Shoulders Stencil Display",Impact,sans-serif;
+  letter-spacing:.02em;margin:0;color:var(--ink)}
+.mark a{color:inherit;text-decoration:none}
+.topnav{display:flex;flex-wrap:wrap;gap:8px}
+.topnav a{font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;background:var(--board);
+  padding:5px 12px;border:2px solid var(--ink);border-radius:999px}
+.topnav a:hover,.topnav a[aria-current="page"]{background:var(--ink);color:var(--board)}
+
+.hero{margin-top:34px;max-width:760px}
+.hero h1{font:800 clamp(40px,6.5vw,66px)/.98 "Big Shoulders Stencil Display",Impact,sans-serif;
+  letter-spacing:.015em;margin:0 0 12px;background:var(--board);display:inline-block;padding:2px 8px 4px 0}
+.lede{font-size:clamp(18px,2.2vw,21px);font-weight:600;margin:0;background:var(--board);display:inline-block;padding:4px 8px 4px 0}
+
+/* Shipping tag showcase cards */
+.rack{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 24px;margin-top:40px;align-items:stretch}
+@media (max-width:900px){.rack{grid-template-columns:1fr}}
+.slot{position:relative;display:flex;flex-direction:column;padding-top:18px}
+.peg{position:absolute;top:0;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#E4E7EA,var(--metal-dark));box-shadow:0 2px 0 rgba(0,0,0,.35);z-index:2}
+.tag{position:relative;flex:1;display:flex;flex-direction:column;
+  padding:20px 20px 18px 30px;background:var(--tag);color:var(--tag-ink);
+  clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 calc(100% - 16px),0 16px);
+  box-shadow:inset 0 0 0 1px var(--tag-edge)}
+.tag::before{content:"";position:absolute;left:7px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;
+  background:var(--board);box-shadow:0 0 0 2px var(--tag-edge)}
+.tag .kicker{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#7C2A1C;margin-bottom:4px}
+.tag h2{font:800 28px/1.02 "Big Shoulders Stencil Display",Impact,sans-serif;letter-spacing:.02em;margin:0 0 10px}
+.tag p{margin:0 0 12px;font-size:15.5px;line-height:1.5}
+.tag ul{margin:0 0 14px;padding-left:18px;font-size:14.5px;line-height:1.45}
+.tag ul li{margin-bottom:4px}
+.tag .meta{margin-top:auto;border-top:1px dashed var(--tag-edge);padding-top:10px;font-size:14.5px}
+.tag .price{font-weight:700;margin-bottom:10px}
+.btn{display:inline-block;font:700 15px/1 "Instrument Sans",sans-serif;color:#FCFAF5;background:#7C2A1C;
+  border:2px solid #7C2A1C;border-radius:8px;padding:10px 15px;text-decoration:none}
+.btn:hover{background:#5E1F14;border-color:#5E1F14}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+
+/* Paper section */
+.paper{padding:56px 0 44px}
+.h{font:800 clamp(34px,5vw,46px)/1.02 "Big Shoulders Stencil Display",Impact,sans-serif;letter-spacing:.01em;margin:0 0 22px}
+.rules{list-style:none;counter-reset:r;margin:0;padding:0}
+.rules li{counter-increment:r;position:relative;padding:16px 0 16px 60px;border-top:2px solid var(--rule)}
+.rules li:last-child{border-bottom:2px solid var(--rule)}
+.rules li::before{content:counter(r);position:absolute;left:0;top:8px;
+  font:800 48px/1 "Big Shoulders Stencil Display",Impact,sans-serif;color:var(--accent)}
+.rules b{display:block;font-size:18px;margin-bottom:2px}
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:28px 0 36px}
+@media (max-width:680px){.pricing-grid{grid-template-columns:1fr}}
+.tier{background:#FCF6E8;border:2px solid var(--tag-edge);border-top:10px solid #7C2A1C;border-radius:6px 6px 10px 10px;padding:18px 20px}
+.tier .amt{font:800 42px/1 "Big Shoulders Stencil Display",Impact,sans-serif;color:#7C2A1C;margin:4px 0 8px}
+.tier p{margin:0 0 8px;font-size:15.5px}
+.contact-box{background:#FCF6E8;border:2px solid var(--tag-edge);border-radius:10px;padding:20px 22px;margin-top:28px}
+.contact-box a{color:var(--accent);font-weight:700}
+.foot{padding:24px 0 48px;font-size:15px;color:#574B3E}
+.foot a{color:var(--accent);font-weight:700}
+</style>
+</head>
+<body>
+
+<header class="board">
+  <div class="wrap">
+    <div class="bar">
+      <p class="mark"><a href="/">SAMSBENCH</a></p>
+      <nav class="topnav" aria-label="Site">
+        <a href="/">All tools</a>
+        <a href="/fix/" aria-current="page">Fixed-price fixes</a>
+        <a href="/about/">About</a>
+      </nav>
+    </div>
+
+    <div class="hero">
+      <h1>TRY THE WORKING DEMO FIRST. PAY ONLY IF IT FITS.</h1>
+      <p class="lede">Small automation builds and broken-workflow rescues (Make.com, n8n, webhooks, Sheets, Stripe, APIs). Fixed price $149–$299, delivered asynchronously with full source files and a 7-day bug-fix guarantee. No discovery calls.</p>
+    </div>
+
+    <div class="rack" aria-label="Recent working prototypes">
+      <article class="slot">
+        <span class="peg" aria-hidden="true"></span>
+        <div class="tag">
+          <span class="kicker">Make.com · Stripe + Gmail + Classroom</span>
+          <h2>Class Enrolment Automation</h2>
+          <p>6 Stripe payment links mapped to 6 class schedules, Google Sheet status tracking, and scheduled T-7d / T-24h reminders.</p>
+          <ul>
+            <li>Data Store dedupe stops instalment #2 from resending welcome emails</li>
+            <li>Auto-invites to matching Google Classroom + Drive folder at T-7 days</li>
+            <li>Includes 6-step personal <code>@gmail.com</code> OAuth fix &amp; 2 JSON blueprints</li>
+          </ul>
+          <div class="meta">
+            <div class="price">Fixed build: $299 USD · 2 Make.com scenarios</div>
+            <a class="btn" href="./demos/make-class-enrolment/index.html">Open Live Demo &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="slot">
+        <span class="peg" aria-hidden="true"></span>
+        <div class="tag">
+          <span class="kicker">n8n · Docker + Playwright + Postgres</span>
+          <h2>Audit Microservice &amp; Speed-to-Lead</h2>
+          <p>Isolated Ubuntu VPS stack (5.0 GB RAM cap, <code>127.0.0.1</code> port binds) with mobile Lighthouse/WCAG scorecards and sub-60s n8n lead routing.</p>
+          <ul>
+            <li>Live <code>/r/hartman-injury-law</code> scorecard vs 100/100/100/100 benchmark</li>
+            <li>Unit-tested DNS SSRF guard (HTTP 400 on private/loopback IPs) + 3/hr limit</li>
+            <li>Includes <code>docker-compose.yml</code>, <code>schema.sql</code>, and n8n router JSON</li>
+          </ul>
+          <div class="meta">
+            <div class="price">Fixed Phase 1: $299 USD · Zero-downtime deploy</div>
+            <a class="btn" href="./demos/n8n-audit-speed-to-lead/index.html">Open Live Demo &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="slot">
+        <span class="peg" aria-hidden="true"></span>
+        <div class="tag">
+          <span class="kicker">Make.com · Shopify + Lulu Print API</span>
+          <h2>POD Coloring Book Fulfillment</h2>
+          <p>Hands-off Shopify order routing to Lulu Print API with duplicate-order protection, shipment tracking writeback, and child-photo auto-purge.</p>
+          <ul>
+            <li>Interactive Option A (Customily) vs Option B (Photo→Line-Art) cost calculator</li>
+            <li>Spec-compliant Lulu <code>/print-jobs/</code> payload validator &amp; sandbox simulator</li>
+            <li>Includes importable Make.com blueprint JSON &amp; error alert handling</li>
+          </ul>
+          <div class="meta">
+            <div class="price">Fixed build: $249–$299 USD · Sandbox tested</div>
+            <a class="btn" href="./demos/make-pod-coloring-lulu/index.html">Open Live Demo &rarr;</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</header>
+
+<main class="paper">
+  <div class="wrap narrow">
+    <h2 class="h">How a fixed-price fix works</h2>
+    <ol class="rules">
+      <li>
+        <b>You get a clickable demo before paying a cent</b>
+        Send your spec or broken workflow description. I build a working interactive prototype using test data so you can click through edge cases (duplicates, bad payloads, reminders) yourself.
+      </li>
+      <li>
+        <b>One flat price, full source files</b>
+        If the demo matches what you want, you pay once and receive the complete importable Make.com / n8n JSON blueprints, SQL/Docker/script files, and a plain-English setup checklist.
+      </li>
+      <li>
+        <b>Purely async — zero Zoom overhead</b>
+        Everything happens over email or thread replies with clear written steps and short screen recordings where helpful. No calendar ping-pong.
+      </li>
+      <li>
+        <b>7-day bug-fix warranty included</b>
+        Once wired to your accounts, if anything misfires against the agreed spec within 7 days, I fix it at no extra charge.
+      </li>
+    </ol>
+
+    <h2 class="h" style="margin-top:46px;">Straightforward pricing</h2>
+    <div class="pricing-grid">
+      <div class="tier">
+        <strong>Single Workflow / Fix</strong>
+        <div class="amt">$149</div>
+        <p>One focused scenario or repair: webhook deduplication, QuickBooks/Stripe-to-email trigger, form-to-Sheet/CRM sync, or broken module rescue.</p>
+        <p style="font-size:14px;color:#574B3E;">Includes importable JSON + test run + 7-day bug fixes.</p>
+      </div>
+      <div class="tier">
+        <strong>Multi-Step Pipeline / Microservice</strong>
+        <div class="amt">$249 – $299</div>
+        <p>Multi-scenario automations (Stripe + Classroom + scheduled reminders, Shopify → Lulu Print API, self-hosted n8n + Docker/Postgres Phase 1 stacks).</p>
+        <p style="font-size:14px;color:#574B3E;">Includes full source package + handover notes + 7-day bug fixes.</p>
+      </div>
+    </div>
+
+    <div class="contact-box">
+      <h2 class="h" style="font-size:32px;margin-bottom:8px;">Need a workflow built or rescued?</h2>
+      <p style="margin:0 0 10px;">Send a short description of what triggers it, what should happen, and the one edge case that keeps breaking. Write directly to <a href="mailto:sam@samsbench.com">sam@samsbench.com</a>.</p>
+      <p style="margin:0;font-size:14.5px;color:#574B3E;">I reply the same day with either a working demo link or a straight answer if it isn't a fit.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap narrow">samsbench · <a href="/">All tools</a> · <a href="/about/">About</a> · <a href="mailto:sam@samsbench.com">sam@samsbench.com</a></div>
+</footer>
+
+</body>
+</html>

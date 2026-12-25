@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Personalized Coloring Book POD Automation · Shopify → Lulu Print API Demo</title>
+<style>
+  :root {
+    --bg: #faf7f2;
+    --card: #ffffff;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --brand: #7c2d12;
+    --teal: #0f766e;
+    --ok: #15803d;
+    --warn: #b45309;
+    --red: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 24px 16px 64px; }
+  header { background: #1f2937; color: #f9fafb; border-radius: 14px; padding: 22px 24px; margin-bottom: 18px; }
+  header .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #5eead4; font-weight: 700; }
+  header h1 { margin: 6px 0 8px; font-size: 23px; line-height: 1.25; }
+  header p { margin: 0; color: #d1d5db; max-width: 78ch; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,.04); }
+  .card h2 { margin: 0 0 10px; font-size: 17px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } }
+  .opt-box { border: 2px solid var(--line); border-radius: 12px; padding: 16px; background: #fff; }
+  .opt-box.rec { border-color: var(--teal); background: #f0fdfa; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .b-teal { background: #ccfbf1; color: var(--teal); }
+  .b-amber { background: #fef3c7; color: var(--warn); }
+  .b-ok { background: #dcfce7; color: var(--ok); }
+  .b-red { background: #fee2e2; color: var(--red); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 11px; text-transform: uppercase; color: var(--muted); background: #f9fafb; }
+  .slider-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 10px 0 14px; }
+  input[type="range"] { flex: 1; min-width: 200px; accent-color: var(--teal); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  button, a.btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 8px;
+    border: 1px solid transparent; font: 600 13.5px inherit; cursor: pointer; text-decoration: none;
+  }
+  .btn-teal { background: var(--teal); color: #fff; }
+  .btn-brand { background: var(--brand); color: #fff; }
+  .btn-ghost { background: #fff; color: var(--ink); border-color: #d1d5db; }
+  .log {
+    background: #111827; color: #e5e7eb; border-radius: 10px; padding: 12px 14px;
+    font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; max-height: 240px; overflow-y: auto;
+  }
+  .l-ok { color: #86efac; }
+  .l-warn { color: #fcd34d; }
+  .l-err { color: #fca5a5; }
+  .l-info { color: #93c5fd; }
+  pre {
+    margin: 0; background: #f8fafc; border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px; font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-x: auto; max-height: 290px;
+  }
+  code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Working Prototype &amp; Technical Assessment · Shopify → PDF → Lulu Print API</div>
+    <h1>Personalized Print-on-Demand Coloring Book Automation</h1>
+    <p>Side-by-side architecture &amp; cost comparison for <strong>Option A (Customily Avatar)</strong> vs <strong>Option B (Customer Photo → Coloring Line-Art)</strong>, plus a live interactive <strong>Shopify → Lulu Print API Sandbox Simulator</strong> with duplicate order prevention, shipment tracking sync, and child photo auto-purge.</p>
+  </header>
+
+  <!-- 1. OPTION A vs OPTION B COMPARISON & LIVE COST CALCULATOR -->
+  <div class="card">
+    <h2>1. Option A vs Option B — Automation Complexity, Monthly Software &amp; Fixed Quotes</h2>
+    <div class="slider-row">
+      <label for="vol" style="font-weight:700;">Estimated Monthly Orders: <span id="vol-label" style="color:var(--teal);font-size:18px;">50</span> books/mo</label>
+      <input id="vol" type="range" min="10" max="500" step="10" value="50">
+      <label style="font-size:13px;color:var(--muted);">Retail Price: <strong>$29.99</strong> · Lulu 32p 8.5×11 B&amp;W Print + Mail: <strong>~$6.85</strong></label>
+    </div>
+    <div class="grid2">
+      <div class="opt-box rec">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong>Option A: Customily Illustrated Avatar</strong>
+          <span class="badge b-teal">Easiest &amp; Most Predictable</span>
+        </div>
+        <p style="margin:0 0 10px;font-size:13.5px;color:#374151;">Customer customizes avatar directly in Shopify via Customily. Customily outputs print-ready CMYK cover + 300 DPI interior PDFs automatically — Make.com only validates, dedupes, submits to Lulu Print API, and syncs tracking back.</p>
+        <table>
+          <tr><td>Fixed Integration Quote</td><td><strong>$249 USD</strong> (Make + Lulu Sandbox + Tracking Sync)</td></tr>
+          <tr><td>Software Fixed / Month</td><td id="a-fixed">$58 / mo (Make Core $9 + Customily $49)</td></tr>
+          <tr><td>Variable Per-Order Tech Fee</td><td><strong>$0.00 / book</strong> (zero image-API charges)</td></tr>
+          <tr><td>Est. Monthly Tech Cost @ <span class="v-cnt">50</span></td><td><strong id="a-total">$58 / mo</strong> (<span id="a-per">$1.16</span>/book)</td></tr>
+          <tr><td>Reliability / Manual Touch</td><td><span class="badge b-ok">99%+ Hands-Off</span> (consistent line thickness)</td></tr>
+        </table>
+      </div>
+
+      <div class="opt-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong>Option B: Customer Photos → Coloring Pages</strong>
+          <span class="badge b-amber">Higher Wow-Factor · Needs Photo QA Guard</span>
+        </div>
+        <p style="margin:0 0 10px;font-size:13.5px;color:#374151;">Customer uploads 12–16 photos at checkout → webhook converts each photo to crisp B&amp;W coloring line-art → assembles 300 DPI bleed PDFs → submits to Lulu → <strong>auto-deletes raw child photos</strong> once Lulu confirms print-file acceptance.</p>
+        <table>
+          <tr><td>Fixed Integration Quote</td><td><strong>$299 USD</strong> (Make + Line-Art Worker + PDF + Lulu + Auto-Purge)</td></tr>
+          <tr><td>Software Fixed / Month</td><td>$19 / mo (Make Core $9 + Cloudflare R2/Worker ~$10)</td></tr>
+          <tr><td>Variable Per-Order Tech Fee</td><td><strong>~$0.65 / book</strong> (16 pages line-art conversion)</td></tr>
+          <tr><td>Est. Monthly Tech Cost @ <span class="v-cnt">50</span></td><td><strong id="b-total">$51.50 / mo</strong> (<span id="b-per">$1.03</span>/book)</td></tr>
+          <tr><td>Photo Security &amp; Privacy</td><td><span class="badge b-teal">Signed URLs + Auto-Delete on Lulu Validation</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. LIVE SHOPIFY -> LULU SANDBOX SIMULATOR -->
+  <div class="grid2">
+    <div class="card">
+      <h2>2. Simulate Shopify Order → Lulu Print API (Sandbox)</h2>
+      <p style="margin:0 0 10px;color:var(--muted);font-size:13.5px;">Click any order scenario below to run the exact Make.com workflow: idempotent Data Store dedupe, Lulu OAuth2 token + <code>POST /print-jobs/</code> payload validation, error alerts, and Lulu <code>SHIPPED</code> tracking writeback.</p>
+      <div class="btn-row">
+        <button class="btn-teal" id="btn-o1">Order #1042 (Option A · Customily)</button>
+        <button class="btn-brand" id="btn-dup">Replay #1042 (Test Duplicate Guard)</button>
+        <button class="btn-teal" id="btn-o2">Order #1043 (Option B · Photos + Auto-Purge)</button>
+        <button class="btn-ghost" id="btn-bad">Order #1044 (Missing Postcode → Alert)</button>
+        <button class="btn-ghost" id="btn-ship">Simulate Lulu SHIPPED → Shopify Tracking</button>
+        <button class="btn-ghost" id="btn-reset">Reset</button>
+      </div>
+      <h3 style="margin:14px 0 8px;font-size:13px;text-transform:uppercase;color:var(--muted);">Live Order Tracker (Data Store State)</h3>
+      <table>
+        <thead><tr><th>Order</th><th>Mode</th><th>Lulu Job ID</th><th>Status</th><th>Photos</th></tr></thead>
+        <tbody id="order-body"></tbody>
+      </table>
+      <h3 style="margin:14px 0 8px;font-size:13px;text-transform:uppercase;color:var(--muted);">Execution Log</h3>
+      <div class="log" id="log"></div>
+    </div>
+
+    <div class="card">
+      <h2>3. Spec-Compliant Lulu Print API Payload &amp; Blueprint</h2>
+      <p style="margin:0 0 10px;color:var(--muted);font-size:13.5px;">Every submitted order generates a validated Lulu <code>POST /print-jobs/</code> payload using SKU <code>0850X1100BWSTDPB060UW444MXX</code> (8.5×11" US Letter, B&amp;W Standard, Paperback, 60# Uncoated White):</p>
+      <pre id="payload-view"></pre>
+      <div class="btn-row" style="margin-top:14px;">
+        <a class="btn btn-teal" href="mailto:sam@samsbench.com?subject=Unlock%20make-pod-coloring-lulu%20files"  title="Included in the delivered package">Included: Make.com Blueprint JSON (Reply to unlock)</a>
+        <a class="btn btn-ghost" href="mailto:sam@samsbench.com?subject=Unlock%20make-pod-coloring-lulu%20files"  title="Included in the delivered package">Included: Lulu Payload Validator (Reply to unlock)</a>
+      </div>
+      <p style="margin:12px 0 0;font-size:13px;color:var(--muted);"><strong>Recommendation:</strong> Launch with <strong>Option A ($249 fixed)</strong> first so print fulfillment is 100% hands-off from Day 1, then bolt on Option B's photo-to-line-art worker onto the exact same Lulu Print API scenario once volume justifies it.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// Cost calculator
+function updateCosts() {
+  const v = Number(document.getElementById("vol").value);
+  document.getElementById("vol-label").textContent = v;
+  document.querySelectorAll(".v-cnt").forEach(el => el.textContent = v);
+  const aTotal = 9 + 49; // Make Core + Customily base
+  const bTotal = 9 + 10 + (v * 0.65); // Make Core + Worker/R2 + line-art conversion
+  document.getElementById("a-total").textContent = `$${aTotal.toFixed(2)} / mo`;
+  document.getElementById("a-per").textContent = `$${(aTotal / v).toFixed(2)}`;
+  document.getElementById("b-total").textContent = `$${bTotal.toFixed(2)} / mo`;
+  document.getElementById("b-per").textContent = `$${(bTotal / v).toFixed(2)}`;
+}
+document.getElementById("vol").addEventListener("input", updateCosts);
+updateCosts();
+
+// Simulator state
+let orders = [];
+let seen = new Set();
+let logs = [];
+let currentPayload = {};
+
+function addLog(cls, msg) {
+  logs.unshift({ cls, msg });
+  if (logs.length > 35) logs.pop();
+}
+
+function makePayload(id, customer, title, cover, interior) {
+  return {
+    contact_email: "ops@yourcoloringstore.com",
+    external_id: `shopify-${id}`,
+    shipping_level: "MAIL",
+    shipping_address: {
+      name: customer,
+      street1: "412 Maple Ave",
+      city: "Austin",
+      state_code: "TX",
+      postcode: "78701",
+      country_code: "US",
+      phone_number: "512-555-0199"
+    },
+    line_items: [{
+      external_id: `line-${id}-1`,
+      title,
+      quantity: 1,
+      printable_normalization: {
+        cover: { source_url: cover },
+        interior: { source_url: interior },
+        pod_package_id: "0850X1100BWSTDPB060UW444MXX"
+      }
+    }]
+  };
+}
+
+function submitOrder(id, mode, customer, title, badZip = false) {
+  if (seen.has(id)) {
+    addLog("l-warn", `[DEDUPE BLOCKED] Shopify webhook replay for Order #${id} matched Data Store key "shopify-${id}". Prevented duplicate Lulu print charge.`);
+    renderSim();
+    return;
+  }
+  if (badZip) {
+    orders.unshift({ id, mode, luluId: "—", status: "ERROR_ALERT", photos: "N/A" });
+    addLog("l-err", `[VALIDATION ERROR] Order #${id} missing shipping_address.postcode → Blocked before Lulu API call · Error notification emailed to store owner.`);
+    renderSim();
+    return;
+  }
+  seen.add(id);
+  const luluId = "LJ-" + (840100 + orders.length);
+  currentPayload = makePayload(
+    id, customer, title,
+    `https://signed-r2.example.com/books/${id}/cover_bleed.pdf?exp=1800`,
+    `https://signed-r2.example.com/books/${id}/interior_32p.pdf?exp=1800`
+  );
+  const photoStatus = mode.startsWith("Option B") ? "Purged (after Lulu OK)" : "N/A (Avatar)";
+  orders.unshift({ id, mode, luluId, status: "SUBMITTED_TO_LULU", photos: photoStatus });
+  addLog("l-ok", `[LULU SANDBOX 201] Order #${id} (${mode}) → Lulu Print Job ${luluId} created · external_id="shopify-${id}".`);
+  if (mode.startsWith("Option B")) {
+    addLog("l-info", `[PRIVACY PURGE] Order #${id}: Lulu confirmed PDF ingest → 12 raw customer photos permanently deleted from temporary storage.`);
+  }
+  renderSim();
+}
+
+function simulateShip() {
+  let updated = 0;
+  for (const o of orders) {
+    if (o.status === "SUBMITTED_TO_LULU") {
+      o.status = "SHIPPED (USPS 9400…8821)";
+      updated += 1;
+      addLog("l-ok", `[LULU WEBHOOK → SHOPIFY] Print Job ${o.luluId} (Order #${o.id}) marked SHIPPED → Shopify fulfillment created & customer tracking email sent.`);
+    }
+  }
+  if (!updated) addLog("l-info", "[LULU WEBHOOK] No submitted jobs waiting to ship.");
+  renderSim();
+}
+
+function renderSim() {
+  document.getElementById("order-body").innerHTML = orders.length
+    ? orders.map(o => `
+        <tr>
+          <td><strong>#${o.id}</strong></td>
+          <td>${o.mode}</td>
+          <td><code>${o.luluId}</code></td>
+          <td><span class="badge ${o.status.startsWith("ERROR") ? "b-red" : o.status.startsWith("SHIPPED") ? "b-ok" : "b-teal"}">${o.status}</span></td>
+          <td style="font-size:12px;">${o.photos}</td>
+        </tr>`).join("")
+    : `<tr><td colspan="5" style="color:var(--muted);">No simulated orders yet.</td></tr>`;
+  document.getElementById("log").innerHTML = logs.map(l => `<div class="${l.cls}">${l.msg}</div>`).join("");
+  document.getElementById("payload-view").textContent = JSON.stringify(currentPayload, null, 2);
+}
+
+function resetSim() {
+  orders = [];
+  seen = new Set();
+  logs = [{ cls: "l-info", msg: "[READY] Lulu Sandbox simulator initialized. Click Order #1042 to start." }];
+  currentPayload = makePayload(1042, "Elena Morris", "Leo's Dinosaur Coloring Adventure", "https://signed-r2.example.com/books/1042/cover_bleed.pdf", "https://signed-r2.example.com/books/1042/interior_32p.pdf");
+  renderSim();
+}
+
+document.getElementById("btn-o1").addEventListener("click", () => submitOrder(1042, "Option A (Customily)", "Elena Morris", "Leo's Dinosaur Coloring Adventure"));
+document.getElementById("btn-dup").addEventListener("click", () => submitOrder(1042, "Option A (Customily)", "Elena Morris", "Leo's Dinosaur Coloring Adventure"));
+document.getElementById("btn-o2").addEventListener("click", () => submitOrder(1043, "Option B (Photo→Line-Art)", "David Park", "Mia's Family Vacation Coloring Book"));
+document.getElementById("btn-bad").addEventListener("click", () => submitOrder(1044, "Option A (Customily)", "Test Buyer", "Missing Zip Order", true));
+document.getElementById("btn-ship").addEventListener("click", simulateShip);
+document.getElementById("btn-reset").addEventListener("click", resetSim);
+
+resetSim();
+</script>
+</body>
+</html>

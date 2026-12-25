@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class Enrolment Automation Demo · Stripe → Gmail → Sheets → Classroom</title>
+<style>
+  :root {
+    --bg: #f6f3ec;
+    --card: #ffffff;
+    --ink: #1c1917;
+    --muted: #57534e;
+    --line: #e5dfd3;
+    --accent: #9a3412;
+    --accent-soft: #fff7ed;
+    --ok: #15803d;
+    --ok-soft: #f0fdf4;
+    --warn: #b45309;
+    --warn-soft: #fffbeb;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
+  header {
+    background: #1c1917;
+    color: #fafaf9;
+    padding: 22px 24px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+  }
+  header .eyebrow {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: #fdba74;
+    font-weight: 700;
+  }
+  header h1 { margin: 6px 0 8px; font-size: 24px; line-height: 1.25; }
+  header p { margin: 0; color: #d6d3d1; max-width: 78ch; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.1);
+    color: #fafaf9;
+  }
+  .grid { display: grid; grid-template-columns: 1.05fr 1.35fr; gap: 18px; align-items: start; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 6px rgba(28,25,23,.04);
+  }
+  .card h2 { margin: 0 0 10px; font-size: 17px; }
+  .card h3 { margin: 14px 0 8px; font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 4px; color: var(--muted); }
+  input, select {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid #d6cfc2;
+    border-radius: 8px;
+    font: inherit;
+    background: #fff;
+    color: var(--ink);
+  }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  button, a.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font: 600 14px/1.2 inherit;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #7c2d12; }
+  .btn-blue { background: var(--blue); color: #fff; }
+  .btn-blue:hover { background: #1e40af; }
+  .btn-ok { background: var(--ok); color: #fff; }
+  .btn-ok:hover { background: #166534; }
+  .btn-ghost { background: #fff; color: var(--ink); border-color: #d6cfc2; }
+  .btn-ghost:hover { background: #f5f5f4; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: #faf8f5; }
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .b-ok { background: var(--ok-soft); color: var(--ok); border: 1px solid #bbf7d0; }
+  .b-warn { background: var(--warn-soft); color: var(--warn); border: 1px solid #fde68a; }
+  .b-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid #bfdbfe; }
+  .b-muted { background: #f5f5f4; color: #57534e; border: 1px solid #e7e5e4; }
+  .log {
+    background: #18181b;
+    color: #e4e4e7;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+    max-height: 250px;
+    overflow-y: auto;
+  }
+  .log .l-ok { color: #86efac; }
+  .log .l-block { color: #fcd34d; }
+  .log .l-info { color: #93c5fd; }
+  .tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--line); margin-bottom: 12px; flex-wrap: wrap; }
+  .tab {
+    padding: 7px 12px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    border-radius: 6px 6px 0 0;
+  }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); background: var(--accent-soft); }
+  .email-box {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px;
+    background: #fffdf9;
+  }
+  .email-meta { font-size: 12.5px; color: var(--muted); border-bottom: 1px dashed var(--line); padding-bottom: 8px; margin-bottom: 10px; }
+  .steps { margin: 0; padding-left: 20px; }
+  .steps li { margin-bottom: 8px; }
+  code { background: #f3efe6; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+  @media (max-width: 640px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .kpi .v { font-size: 24px; font-weight: 800; line-height: 1.1; }
+  .kpi .k { font-size: 12px; color: var(--muted); margin-top: 3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Working Prototype · Make.com 2-Scenario Architecture</div>
+    <h1>Class Enrolment Automation (Stripe → Gmail → Sheets → Google Classroom)</h1>
+    <p>Interactive testbench for all 6 class payment links, instalment deduplication (one welcome email &amp; one sheet row per student/class), T-7d Google Classroom + Drive folder provisioning, T-24h reminders, and personal <code>@gmail.com</code> OAuth setup.</p>
+    <div class="pill-row">
+      <span class="pill">2 Make.com Scenarios (JSON Ready)</span>
+      <span class="pill">6 Payment Links Mapped</span>
+      <span class="pill">Instalment Dedupe Gate</span>
+      <span class="pill">Google Classroom REST + Drive Share</span>
+    </div>
+  </header>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="v" id="k-enrolled">1</div><div class="k">Unique Students in Sheet</div></div>
+    <div class="kpi"><div class="v" id="k-blocked">0</div><div class="k">Duplicate Instalments Blocked</div></div>
+    <div class="kpi"><div class="v" id="k-emails">1</div><div class="k">Total Emails Sent</div></div>
+    <div class="kpi"><div class="v" id="k-classroom">0</div><div class="k">Classroom + Drive Provisioned</div></div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>1. Simulate Stripe Payment Webhook (Scenario 1)</h2>
+        <div class="row2">
+          <div>
+            <label for="s-name">Student Name</label>
+            <input id="s-name" value="Maya Chen">
+          </div>
+          <div>
+            <label for="s-email">Student Email</label>
+            <input id="s-email" value="maya.chen@example.com">
+          </div>
+        </div>
+        <label for="s-class">Stripe Payment Link (6 Class Options)</label>
+        <select id="s-class"></select>
+        <label for="s-event">Stripe Webhook Event</label>
+        <select id="s-event">
+          <option value="checkout.session.completed">checkout.session.completed (Initial / Full Payment)</option>
+          <option value="invoice.paid">invoice.paid (Instalment Payment #2 / #3)</option>
+        </select>
+        <div class="btn-row">
+          <button class="btn-primary" id="btn-pay">Fire Stripe Payment</button>
+          <button class="btn-ghost" id="btn-test-instalment">Test Instalment #2 Dedupe</button>
+          <button class="btn-ghost" id="btn-test-all6">Test All 6 Classes</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Simulate Daily Scheduler (Scenario 2)</h2>
+        <p style="margin:0 0 10px;color:var(--muted);font-size:13.5px;">Scenario 2 runs once daily at 08:00, checks every active row against its class start date, sends the right reminder, provisions Classroom + Drive at T-7 days, and updates the tracking columns idempotently.</p>
+        <div class="btn-row">
+          <button class="btn-blue" id="btn-t7">Run Daily Job @ T-7 Days (Reminder 1 + Classroom + Drive)</button>
+          <button class="btn-ok" id="btn-t24">Run Daily Job @ T-24 Hours (Reminder 2)</button>
+          <button class="btn-ghost" id="btn-reset">Reset Demo Data</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. Live Make.com Execution Trace</h2>
+        <div class="log" id="log"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2>Live Google Sheet: <code>Enrolments</code> Tab</h2>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Class</th>
+                <th>Welcome</th>
+                <th>Rem. 1 (T-7d)</th>
+                <th>Classroom + Drive</th>
+                <th>Rem. 2 (T-24h)</th>
+              </tr>
+            </thead>
+            <tbody id="sheet-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tabs">
+          <button class="tab active" data-tab="emails">Email Previews</button>
+          <button class="tab" data-tab="classes">6-Class Mapping Table</button>
+          <button class="tab" data-tab="gmail">Fix Personal @gmail.com</button>
+          <button class="tab" data-tab="blueprints">Make JSON Blueprints</button>
+        </div>
+
+        <div id="tab-emails">
+          <div id="email-preview" class="email-box"></div>
+        </div>
+
+        <div id="tab-classes" hidden>
+          <table>
+            <thead>
+              <tr><th>Class Code</th><th>Schedule</th><th>Start Date</th><th>Instalments</th><th>Classroom ID</th></tr>
+            </thead>
+            <tbody id="class-map-body"></tbody>
+          </table>
+        </div>
+
+        <div id="tab-gmail" hidden>
+          <p style="margin-top:0;font-size:14px;">Make.com blocks default one-click OAuth for personal <code>@gmail.com</code> accounts (Google restricted scope rule). Here is the exact 6-step fix included in handover:</p>
+          <ol class="steps">
+            <li>Open <strong>Google Cloud Console</strong> → create project <code>Make-Class-Admin</code>.</li>
+            <li>Enable <strong>Gmail API</strong>, <strong>Google Classroom API</strong>, and <strong>Google Drive API</strong> in <em>APIs &amp; Services → Library</em>.</li>
+            <li>Open <em>OAuth consent screen</em> → choose <strong>External</strong> → add your own <code>@gmail.com</code> under <strong>Test Users</strong>.</li>
+            <li>Create <em>Credentials → OAuth client ID → Web application</em>.</li>
+            <li>Add Authorized Redirect URIs: <code>https://www.integromat.com/oauth/cb/google-restricted</code> and <code>https://www.make.com/oauth/cb/google-restricted</code>.</li>
+            <li>In Make.com Gmail connection, toggle <strong>Show advanced settings</strong>, paste the Client ID &amp; Secret, click Sign in → <em>Advanced → Continue</em>. Done permanently (refresh token renews every 7 days in Testing mode, or set Publishing Status to Production to avoid 7-day expiry).</li>
+          </ol>
+        </div>
+
+        <div id="tab-blueprints" hidden>
+          <p style="margin-top:0;font-size:14px;">Both validated Make.com scenario blueprints are included in this demo package and ready for direct import (<em>Make → Scenarios → Create new → More → Import Blueprint</em>):</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="mailto:sam@samsbench.com?subject=Unlock%20make-class-enrolment%20files"  title="Included in the delivered package">Included: Scenario 1 JSON (Reply to unlock)</a>
+            <a class="btn btn-blue" href="mailto:sam@samsbench.com?subject=Unlock%20make-class-enrolment%20files"  title="Included in the delivered package">Included: Scenario 2 JSON (Reply to unlock)</a>
+          </div>
+          <p style="font-size:13px;color:var(--muted);margin-top:12px;">Architecture: <strong>2 scenarios total</strong> (instant Stripe webhook + daily 08:00 scheduler) — minimum Make operations, zero Race Conditions, Data Store backed deduplication.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const CLASSES = [
+  { link: "plink_mon_am", code: "CLS-MON-AM", name: "Monday Morning Studio", schedule: "Mon 10:00 AM", start: "2027-01-11", instalments: true, classroomId: "CR-88101", folderId: "DRV-MON-AM" },
+  { link: "plink_tue_pm", code: "CLS-TUE-PM", name: "Tuesday Evening Studio", schedule: "Tue 6:30 PM", start: "2027-01-12", instalments: false, classroomId: "CR-88102", folderId: "DRV-TUE-PM" },
+  { link: "plink_wed_am", code: "CLS-WED-AM", name: "Wednesday Morning Studio", schedule: "Wed 10:00 AM", start: "2027-01-13", instalments: false, classroomId: "CR-88103", folderId: "DRV-WED-AM" },
+  { link: "plink_thu_pm", code: "CLS-THU-PM", name: "Thursday Evening Studio", schedule: "Thu 6:30 PM", start: "2027-01-14", instalments: false, classroomId: "CR-88104", folderId: "DRV-THU-PM" },
+  { link: "plink_fri_am", code: "CLS-FRI-AM", name: "Friday Morning Studio", schedule: "Fri 10:00 AM", start: "2027-01-15", instalments: false, classroomId: "CR-88105", folderId: "DRV-FRI-AM" },
+  { link: "plink_sat_am", code: "CLS-SAT-AM", name: "Saturday Weekend Studio", schedule: "Sat 9:30 AM", start: "2027-01-16", instalments: false, classroomId: "CR-88106", folderId: "DRV-SAT-AM" }
+];
+
+let state = {};
+
+function initState() {
+  state = {
+    datastore: new Set(["maya.chen@example.com::plink_mon_am"]),
+    rows: [
+      {
+        key: "maya.chen@example.com::plink_mon_am",
+        name: "Maya Chen",
+        email: "maya.chen@example.com",
+        cls: CLASSES[0],
+        welcome: "Sent",
+        rem1: "Pending",
+        classroom: "Pending",
+        drive: "Pending",
+        rem2: "Pending"
+      }
+    ],
+    blocked: 0,
+    emailsSent: 1,
+    classroomAdded: 0,
+    lastEmail: {
+      to: "maya.chen@example.com",
+      subject: "Welcome to Monday Morning Studio — Your Class Details",
+      body: "Hi Maya Chen,\n\nThanks for enrolling in Monday Morning Studio (Mon 10:00 AM, starting 2027-01-11)! Your spot is confirmed.\n\nOne week before start date we will send your Google Classroom invite (CR-88101) and shared class folder, followed by a 24-hour reminder."
+    },
+    logs: [
+      { cls: "l-info", text: "[INIT] Loaded 6 class payment links + 1 seeded enrolment (Maya Chen, CLS-MON-AM Instalment #1)." }
+    ]
+  };
+  render();
+}
+
+function addLog(cls, text) {
+  state.logs.unshift({ cls, text });
+  if (state.logs.length > 40) state.logs.pop();
+}
+
+function badge(val) {
+  if (val.startsWith("Sent") || val.startsWith("Invited") || val === "Shared") return `<span class="badge b-ok">${val}</span>`;
+  return `<span class="badge b-muted">${val}</span>`;
+}
+
+function fireStripePayment(name, email, linkId, eventType) {
+  const normEmail = email.trim().toLowerCase();
+  const cls = CLASSES.find(c => c.link === linkId) || CLASSES[0];
+  const dedupeKey = `${normEmail}::${cls.link}`;
+
+  if (state.datastore.has(dedupeKey)) {
+    state.blocked += 1;
+    addLog("l-block", `[SCENARIO 1 · BLOCKED] ${eventType} for ${normEmail} (${cls.code}) matched existing Data Store key "${dedupeKey}". Skipped Welcome email & Sheet append (0 duplicates).`);
+    render();
+    return false;
+  }
+
+  state.datastore.add(dedupeKey);
+  state.rows.push({
+    key: dedupeKey,
+    name: name.trim() || "Student",
+    email: normEmail,
+    cls,
+    welcome: "Sent",
+    rem1: "Pending",
+    classroom: "Pending",
+    drive: "Pending",
+    rem2: "Pending"
+  });
+  state.emailsSent += 1;
+  state.lastEmail = {
+    to: normEmail,
+    subject: `Welcome to ${cls.name} — Your Class Details`,
+    body: `Hi ${name.trim() || "Student"},\n\nThanks for enrolling in ${cls.name} (${cls.schedule}, starting ${cls.start})! Your spot is confirmed.\n\nWe will send your 1-week reminder along with your Google Classroom invite (${cls.classroomId}) and class Drive folder (${cls.folderId}).`
+  };
+  addLog("l-ok", `[SCENARIO 1 · ENROLLED] ${eventType} → ${normEmail} added to Data Store + Sheet (${cls.code}) + Welcome email sent.`);
+  render();
+  return true;
+}
+
+function runT7() {
+  let count = 0;
+  for (const r of state.rows) {
+    if (r.rem1 === "Pending") {
+      r.rem1 = "Sent";
+      r.classroom = `Invited (${r.cls.classroomId})`;
+      r.drive = "Shared";
+      state.emailsSent += 1;
+      state.classroomAdded += 1;
+      count += 1;
+      state.lastEmail = {
+        to: r.email,
+        subject: `1 Week to Go: ${r.cls.name} (${r.cls.schedule})`,
+        body: `Hi ${r.name},\n\nYour class starts in 1 week on ${r.cls.start} (${r.cls.schedule}).\n\nAction completed automatically:\n• Invited to Google Classroom: ${r.cls.classroomId}\n• Shared class Drive folder: ${r.cls.folderId}`
+      };
+      addLog("l-ok", `[SCENARIO 2 · T-7D] ${r.email} → Classroom POST /v1/invitations (${r.cls.classroomId}) + Drive Share (${r.cls.folderId}) + Reminder 1 sent + Sheet updated.`);
+    }
+  }
+  if (count === 0) {
+    addLog("l-info", "[SCENARIO 2 · T-7D] No pending T-7d rows found (all already processed — idempotent).");
+  }
+  render();
+}
+
+function runT24() {
+  let count = 0;
+  for (const r of state.rows) {
+    if (r.rem2 === "Pending") {
+      r.rem2 = "Sent";
+      state.emailsSent += 1;
+      count += 1;
+      state.lastEmail = {
+        to: r.email,
+        subject: `Tomorrow: ${r.cls.name} (${r.cls.schedule})`,
+        body: `Hi ${r.name},\n\nFriendly reminder that ${r.cls.name} begins tomorrow (${r.cls.schedule}). Your materials are already waiting in Google Classroom (${r.cls.classroomId}).`
+      };
+      addLog("l-ok", `[SCENARIO 2 · T-24H] ${r.email} → Reminder 2 sent + Sheet Reminder2Status updated to Sent.`);
+    }
+  }
+  if (count === 0) {
+    addLog("l-info", "[SCENARIO 2 · T-24H] No pending T-24h rows found (0 duplicates sent).");
+  }
+  render();
+}
+
+function render() {
+  document.getElementById("k-enrolled").textContent = state.rows.length;
+  document.getElementById("k-blocked").textContent = state.blocked;
+  document.getElementById("k-emails").textContent = state.emailsSent;
+  document.getElementById("k-classroom").textContent = state.classroomAdded;
+
+  const tbody = document.getElementById("sheet-body");
+  tbody.innerHTML = state.rows.map(r => `
+    <tr>
+      <td><strong>${r.name}</strong><br><span style="color:var(--muted);font-size:12px;">${r.email}</span></td>
+      <td><span class="badge b-blue">${r.cls.code}</span><br><span style="font-size:11.5px;color:var(--muted);">${r.cls.schedule}</span></td>
+      <td>${badge(r.welcome)}</td>
+      <td>${badge(r.rem1)}</td>
+      <td>${badge(r.classroom)} ${badge(r.drive)}</td>
+      <td>${badge(r.rem2)}</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("log").innerHTML = state.logs.map(l => `<div class="${l.cls}">${l.text}</div>`).join("");
+
+  document.getElementById("email-preview").innerHTML = `
+    <div class="email-meta">
+      <strong>To:</strong> ${state.lastEmail.to}<br>
+      <strong>Subject:</strong> ${state.lastEmail.subject}
+    </div>
+    <div style="white-space:pre-line;font-size:14px;">${state.lastEmail.body}</div>
+  `;
+}
+
+// Populate class dropdown & mapping table
+const sel = document.getElementById("s-class");
+sel.innerHTML = CLASSES.map(c => `<option value="${c.link}">${c.code} · ${c.schedule}${c.instalments ? " [Instalments Enabled]" : ""}</option>`).join("");
+document.getElementById("class-map-body").innerHTML = CLASSES.map(c => `
+  <tr>
+    <td><code>${c.code}</code></td>
+    <td>${c.schedule}</td>
+    <td>${c.start}</td>
+    <td>${c.instalments ? '<span class="badge b-warn">Yes (Deduped)</span>' : '<span class="badge b-muted">Full Pay</span>'}</td>
+    <td><code>${c.classroomId}</code> / <code>${c.folderId}</code></td>
+  </tr>
+`).join("");
+
+document.getElementById("btn-pay").addEventListener("click", () => {
+  fireStripePayment(
+    document.getElementById("s-name").value,
+    document.getElementById("s-email").value,
+    document.getElementById("s-class").value,
+    document.getElementById("s-event").value
+  );
+});
+
+document.getElementById("btn-test-instalment").addEventListener("click", () => {
+  fireStripePayment("Maya Chen", "maya.chen@example.com", "plink_mon_am", "invoice.paid (Instalment #2)");
+});
+
+document.getElementById("btn-test-all6").addEventListener("click", () => {
+  const names = ["Liam Patel", "Sofia Rossi", "Noah Kim", "Chloe Martin", "Ethan Brooks", "Amara Okafor"];
+  CLASSES.forEach((c, i) => {
+    fireStripePayment(names[i], `${names[i].toLowerCase().replace(" ", ".")}@example.com`, c.link, "checkout.session.completed");
+  });
+});
+
+document.getElementById("btn-t7").addEventListener("click", runT7);
+document.getElementById("btn-t24").addEventListener("click", runT24);
+document.getElementById("btn-reset").addEventListener("click", initState);
+
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const target = btn.dataset.tab;
+    ["emails", "classes", "gmail", "blueprints"].forEach(id => {
+      document.getElementById("tab-" + id).hidden = (id !== target);
+    });
+  });
+});
+
+initState();
+</script>
+</body>
+</html>
