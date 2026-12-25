@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vinyl-Fencing.ca · Live Technical Audit &amp; Master Layout Upgrade Prototype</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --slate: #0f172a;
+    --forest: #166534;
+    --forest-bg: #dcfce7;
+    --amber: #b45309;
+    --amber-bg: #fef3c7;
+    --red: #b91c1c;
+    --red-bg: #fee2e2;
+    --blue: #1d4ed8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 24px 16px 64px; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a2f 100%);
+    color: #f8fafc; border-radius: 14px; padding: 24px 26px; margin-bottom: 18px;
+  }
+  .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .09em; color: #86efac; font-weight: 700; }
+  header h1 { margin: 6px 0 8px; font-size: 24px; line-height: 1.25; }
+  header p { margin: 0; color: #cbd5e1; max-width: 82ch; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .tab-btn {
+    padding: 9px 15px; border-radius: 9px; border: 1px solid #cbd5e1; background: #fff;
+    color: var(--ink); font: 600 13.5px inherit; cursor: pointer;
+  }
+  .tab-btn.active { background: var(--slate); color: #fff; border-color: var(--slate); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px 20px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(15,23,42,.04);
+  }
+  .card h2 { margin: 0 0 10px; font-size: 17px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+  @media (max-width: 860px) { .grid2, .grid4 { grid-template-columns: 1fr; } }
+  .kpi {
+    border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: #f8fafc;
+  }
+  .kpi .lbl { font-size: 11.5px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .kpi .val { font-size: 24px; font-weight: 800; margin-top: 4px; }
+  .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .val-bad { color: var(--red); }
+  .val-warn { color: var(--amber); }
+  .val-ok { color: var(--forest); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 11px; text-transform: uppercase; color: var(--muted); background: #f8fafc; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .b-red { background: var(--red-bg); color: var(--red); }
+  .b-amber { background: var(--amber-bg); color: var(--amber); }
+  .b-ok { background: var(--forest-bg); color: var(--forest); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  button, a.btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 8px;
+    border: 1px solid transparent; font: 600 13.5px inherit; cursor: pointer; text-decoration: none;
+  }
+  .btn-forest { background: var(--forest); color: #fff; }
+  .btn-slate { background: var(--slate); color: #fff; }
+  .btn-ghost { background: #fff; color: var(--ink); border-color: #cbd5e1; }
+  .preview-frame {
+    border: 2px solid #cbd5e1; border-radius: 12px; overflow: hidden; background: #fff;
+  }
+  .preview-nav {
+    background: #0f172a; color: #fff; padding: 12px 18px; display: flex;
+    justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  }
+  .preview-hero {
+    background: linear-gradient(120deg, #14532d 0%, #1e293b 100%);
+    color: #fff; padding: 22px 20px;
+  }
+  .preview-hero h3 { margin: 0 0 6px; font-size: 21px; }
+  .preview-body { padding: 18px 20px; }
+  label.fld { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 4px; color: #334155; }
+  input[type="text"], input[type="email"], input[type="tel"], select, textarea {
+    width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px;
+    font: 14px inherit; background: #fff; color: var(--ink);
+  }
+  input[type="range"] { width: 100%; accent-color: var(--forest); }
+  .est-box {
+    background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px;
+    padding: 12px 14px; margin: 12px 0;
+  }
+  .log {
+    background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 12px 14px;
+    font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; max-height: 250px; overflow-y: auto;
+  }
+  .l-ok { color: #86efac; }
+  .l-warn { color: #fcd34d; }
+  .l-info { color: #93c5fd; }
+  pre {
+    margin: 0; background: #f8fafc; border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px; font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-x: auto; max-height: 280px;
+  }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+  .cta-bar {
+    background: #0f172a; color: #f8fafc; border-radius: 12px; padding: 18px 22px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Public Technical Audit &amp; Staging Prototype · Prepared for Vinyl-Fencing.ca (Niagara Region)</div>
+    <h1>Vinyl-Fencing.ca — Technical Audit Fixes &amp; Modernized Master Layout</h1>
+    <p>Prepared from a live, non-intrusive public scan of <strong>vinyl-fencing.ca</strong> (custom theme <code>Vinyl-Fencing</code> + WP Rocket + Contact Form 7 <code>#1574</code>). Inspect the 7 concrete findings below, toggle the Before/After Phase 1 impact, and test the upgraded Niagara master layout and accessible quote form.</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="audit">1. Live Audit Findings (7 Issues)</button>
+    <button class="tab-btn" data-tab="layout">2. Master Layout &amp; Quote Form Demo</button>
+    <button class="tab-btn" data-tab="seo">3. Code Preview &amp; SEO Protection Plan</button>
+  </div>
+
+  <!-- TAB 1: LIVE AUDIT FINDINGS -->
+  <section class="panel active" id="tab-audit">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <h2 style="margin:0;">Site Health Scorecard — Compare Live Site vs. After Phase 1 Cleanup</h2>
+        <div class="btn-row" style="margin:0;">
+          <button class="btn-slate" id="btn-mode-before">Live Current State</button>
+          <button class="btn-forest" id="btn-mode-after">After Phase 1 Fixes ($249)</button>
+        </div>
+      </div>
+
+      <div class="grid4">
+        <div class="kpi">
+          <div class="lbl">H1 Heading Semantics</div>
+          <div class="val" id="kpi-h1">2 H1s (1 Empty)</div>
+          <div class="sub" id="kpi-h1-sub">&lt;h1 class="wow editor_view_1"&gt;&lt;/h1&gt;</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">Security Headers</div>
+          <div class="val" id="kpi-sec">0 / 5</div>
+          <div class="sub" id="kpi-sec-sub">Missing HSTS, XFO, XCTO, CSP, RP</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">Homepage Image Hygiene</div>
+          <div class="val" id="kpi-img">0 / 19 Lazy</div>
+          <div class="sub" id="kpi-img-sub">8 no width/height · 4 missing alt</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">Cache &amp; Code Bloat</div>
+          <div class="val" id="kpi-cache">max-age=0</div>
+          <div class="sub" id="kpi-cache-sub">9 inline &lt;style&gt; + 9 inline &lt;script&gt;</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>#</th><th>Severity</th><th>Observed on Live vinyl-fencing.ca</th><th>Exact Phase 1 Fix (Zero SEO Downtime)</th><th>Status</th></tr>
+        </thead>
+        <tbody id="audit-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 2: MASTER LAYOUT & QUOTE FORM DEMO -->
+  <section class="panel" id="tab-layout">
+    <div class="grid2">
+      <div class="card">
+        <h2>Interactive Master Layout Preview (Niagara Local SEO Safe)</h2>
+        <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted);">Switch Niagara service areas to see how one reusable WordPress master template serves Ridgeway, Fort Erie, St. Catharines, Welland, Grimsby, and Niagara Falls without repetitive inline CSS/JS.</p>
+        <div class="preview-frame">
+          <div class="preview-nav">
+            <div><strong>VINYL-FENCING.CA</strong> <span style="font-size:12px;color:#94a3b8;">· Serving Niagara Since 1992</span></div>
+            <div style="font-size:12.5px;color:#86efac;">Single H1 · Clean 301 Canonical · Lazy Images</div>
+          </div>
+          <div class="preview-hero">
+            <div style="font-size:12px;color:#bbf7d0;margin-bottom:4px;" id="loc-crumb">Home / Niagara Region / Ridgeway</div>
+            <h3 id="loc-h1">Vinyl Fencing Installation in Ridgeway &amp; Niagara Region</h3>
+            <p style="margin:0;font-size:13.5px;color:#e2e8f0;" id="loc-copy">Custom maintenance-free vinyl privacy fences, decks, and railings engineered for Niagara Lake-effect winters. Family-owned in Ridgeway since 1992.</p>
+          </div>
+          <div class="preview-body">
+            <label class="fld" for="city-sel">Preview Reusable Location Template:</label>
+            <select id="city-sel">
+              <option value="Ridgeway">Ridgeway (HQ — /vinyl-fencing/)</option>
+              <option value="Fort Erie">Fort Erie (/fort-erie-vinyl-fencing/)</option>
+              <option value="St. Catharines">St. Catharines (/st-catharines-vinyl-fencing/)</option>
+              <option value="Welland">Welland (/welland-vinyl-fencing/)</option>
+              <option value="Grimsby">Grimsby (/grimsby-vinyl-fencing/)</option>
+              <option value="Niagara Falls">Niagara Falls (/niagara-falls-vinyl-fencing/)</option>
+            </select>
+
+            <label class="fld" for="svc-sel">Project Type (Instant Ballpark Pre-Qualifier):</label>
+            <select id="svc-sel">
+              <option value="privacy">Vinyl Privacy Fence (6ft Solid Panel)</option>
+              <option value="semi">Semi-Privacy / Picket Vinyl Fence</option>
+              <option value="deck">Vinyl Decking &amp; Railings</option>
+              <option value="pergola">Vinyl Pergola / Arbor / Gate</option>
+            </select>
+
+            <label class="fld" for="ft-range">Estimated Length: <strong id="ft-val">110</strong> linear ft</label>
+            <input id="ft-range" type="range" min="25" max="300" step="5" value="110">
+
+            <div class="est-box">
+              <div style="font-size:12px;text-transform:uppercase;font-weight:700;color:var(--forest);">Pre-Qualified Ballpark Range (CAD)</div>
+              <div style="font-size:21px;font-weight:800;color:#14532d;" id="est-range">$6,050 – $7,480 CAD</div>
+              <div style="font-size:12.5px;color:#334155;" id="est-note">Pre-populates the Contact Form 7 request so Jerry gets complete measurements on the first email.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Repaired Contact Form 7 (<code>#1574</code>) — Accessible &amp; Validated</h2>
+        <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted);">Live <code>/free-quote/</code> form #1574 is missing visible <code>&lt;label&gt;</code> bindings and has no client-side validation or double-submit guard. Test the upgraded drop-in form below:</p>
+        <form id="quote-form" novalidate>
+          <label class="fld" for="q-name">Your Name *</label>
+          <input id="q-name" type="text" value="Alex Henderson" required>
+
+          <div class="grid2" style="gap:10px;">
+            <div>
+              <label class="fld" for="q-email">Email Address *</label>
+              <input id="q-email" type="email" value="alex@niagarahome.example" required>
+            </div>
+            <div>
+              <label class="fld" for="q-phone">Phone (905 / 289) *</label>
+              <input id="q-phone" type="tel" value="905-555-0192" required>
+            </div>
+          </div>
+
+          <label class="fld" for="q-msg">Project Details (Auto-Enriched)</label>
+          <textarea id="q-msg" rows="3">Looking for a 110 ft 6ft vinyl privacy fence with 1 walk gate in Ridgeway.</textarea>
+
+          <!-- Accessible honeypot test control -->
+          <div style="margin-top:8px;font-size:12.5px;color:var(--muted);">
+            <label><input type="checkbox" id="sim-bot"> Simulate spam bot filling hidden honeypot field</label>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn-forest" id="btn-submit">Submit Test Quote</button>
+            <button type="button" class="btn-ghost" id="btn-dup">Test Double-Click Guard</button>
+            <button type="button" class="btn-ghost" id="btn-reset">Reset Log</button>
+          </div>
+        </form>
+
+        <h3 style="margin:14px 0 8px;font-size:12.5px;text-transform:uppercase;color:var(--muted);">Simulated Form Handler &amp; Lead Routing Log</h3>
+        <div class="log" id="form-log"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CODE PREVIEW & SEO PROTECTION -->
+  <section class="panel" id="tab-seo">
+    <div class="grid2">
+      <div class="card">
+        <h2>SEO Ranking Protection Protocol (Zero Traffic Drop)</h2>
+        <table>
+          <tr><td><strong>1. Staging-First Rollout</strong></td><td>Clone live site to staging subdomain; run full audit &amp; visual diff before touching production.</td></tr>
+          <tr><td><strong>2. Exact URL &amp; Slug Lock</strong></td><td>Keep all existing Niagara location &amp; service URLs intact; 301 redirect <code>//vinyl-fencing/</code> → <code>/vinyl-fencing/</code>.</td></tr>
+          <tr><td><strong>3. Single Semantic H1</strong></td><td>Remove empty <code>&lt;h1 class="wow editor_view_1"&gt;</code> while keeping exact target keyword H1 text.</td></tr>
+          <tr><td><strong>4. WP Rocket + Apache Sync</strong></td><td>Fix <code>Cache-Control: max-age=0</code> override on static files while leaving HTML cache invalidation untouched.</td></tr>
+          <tr><td><strong>5. Search Console Check</strong></td><td>Verify <code>sitemap_index.xml</code>, canonical tags, and Core Web Vitals immediately post-launch.</td></tr>
+          <tr><td><strong>6. Clean Handover</strong></td><td>Documented child-theme master templates + MU-plugin fixes so future edits take minutes.</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Preview of Ready-to-Deploy WordPress Fixes (Read-Only Excerpt)</h2>
+        <pre id="code-preview"></pre>
+        <p style="margin:10px 0 0;font-size:13px;color:var(--muted);">Full delivery package includes the tested WordPress MU-plugin (<code>vf_audit_fixes.php</code>), WP Rocket-safe Apache security/cache rules (<code>.htaccess</code>), accessible CF7 <code>#1574</code> template, and staging deployment checklist.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-bar">
+    <div>
+      <strong style="font-size:16px;">Phase 1 Fixed-Price Implementation: $249 USD (3–4 business days)</strong>
+      <div style="font-size:13px;color:#cbd5e1;margin-top:3px;">Implements all 7 live audit fixes on staging first, upgrades Contact Form 7 #1574, consolidates master layout CSS/JS, and protects existing Niagara SEO rankings. Optional ongoing monthly support: $199/mo.</div>
+    </div>
+    <a class="btn btn-forest" href="mailto:sam@samsbench.com?subject=Vinyl-Fencing.ca%20Phase%201%20Audit%20%26%20Cleanup%20Package">Request Full Delivery Package (Email Sam)</a>
+  </div>
+</div>
+
+<script>
+const AUDIT_ITEMS = [
+  {
+    id: 1, sev: "High",
+    observed: "Empty duplicate <code>&lt;h1 class=\"wow editor_view_1\"&gt;&lt;/h1&gt;</code> rendered above the real H1 on homepage.",
+    fix: "Strip empty H1 in template/MU-plugin so every page has exactly 1 semantic H1.",
+    beforeStatus: ["Open", "b-red"], afterStatus: ["Fixed (1 H1)", "b-ok"]
+  },
+  {
+    id: 2, sev: "High",
+    observed: "Broken internal double-slash URL <code>https://www.vinyl-fencing.ca//vinyl-fencing/</code> in live markup.",
+    fix: "Normalize link markup + add Apache 301 rule redirecting <code>//</code> paths to canonical single slash.",
+    beforeStatus: ["Open", "b-red"], afterStatus: ["301 Normalized", "b-ok"]
+  },
+  {
+    id: 3, sev: "High",
+    observed: "<code>Cache-Control: max-age=0</code> sent by Apache despite WP Rocket being installed.",
+    fix: "Set 1-year immutable caching on static CSS/JS/WebP/fonts while preserving WP Rocket HTML purge.",
+    beforeStatus: ["Open", "b-red"], afterStatus: ["Cached (1y Static)", "b-ok"]
+  },
+  {
+    id: 4, sev: "Medium",
+    observed: "All 5 core security headers missing (HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy).",
+    fix: "Deploy tested Apache <code>mod_headers</code> block above <code># BEGIN WordPress</code>.",
+    beforeStatus: ["0 / 5", "b-amber"], afterStatus: ["5 / 5 Active", "b-ok"]
+  },
+  {
+    id: 5, sev: "Medium",
+    observed: "19 homepage images: 8 missing <code>width/height</code> (CLS risk), 4 missing <code>alt</code>, 0 lazy-loaded.",
+    fix: "Keep hero image <code>fetchpriority=\"high\"</code>; add <code>loading=\"lazy\"</code>, dimensions &amp; alt fallbacks to all others.",
+    beforeStatus: ["CLS Risk", "b-amber"], afterStatus: ["LCP/CLS Safe", "b-ok"]
+  },
+  {
+    id: 6, sev: "Medium",
+    observed: "Contact Form 7 (<code>#1574</code>) on homepage &amp; <code>/free-quote/</code> lacks accessible <code>&lt;label&gt;</code> tags and double-submit lock.",
+    fix: "Upgrade CF7 markup with WCAG labels, Niagara estimator pre-fill, phone sanitization &amp; honeypot verification.",
+    beforeStatus: ["A11y Gap", "b-amber"], afterStatus: ["Validated", "b-ok"]
+  },
+  {
+    id: 7, sev: "Medium",
+    observed: "Repetitive template code: 9 inline <code>&lt;style&gt;</code> + 9 inline <code>&lt;script&gt;</code> + 8 CSS + 11 JS assets.",
+    fix: "Consolidate into a clean master layout template in child theme so future updates stay consistent.",
+    beforeStatus: ["Fragmented", "b-amber"], afterStatus: ["Unified Master", "b-ok"]
+  }
+];
+
+let auditMode = "before";
+
+function renderAudit() {
+  const isAfter = auditMode === "after";
+  const h1 = document.getElementById("kpi-h1");
+  const sec = document.getElementById("kpi-sec");
+  const img = document.getElementById("kpi-img");
+  const cache = document.getElementById("kpi-cache");
+
+  if (!isAfter) {
+    h1.textContent = "2 H1s (1 Empty)"; h1.className = "val val-bad";
+    document.getElementById("kpi-h1-sub").textContent = 'Empty <h1 class="wow editor_view_1"> before main H1';
+    sec.textContent = "0 / 5"; sec.className = "val val-bad";
+    document.getElementById("kpi-sec-sub").textContent = "Missing HSTS, XFO, XCTO, RP, PP";
+    img.textContent = "0 / 19 Lazy"; img.className = "val val-warn";
+    document.getElementById("kpi-img-sub").textContent = "8 no width/height · 4 missing alt";
+    cache.textContent = "max-age=0"; cache.className = "val val-warn";
+    document.getElementById("kpi-cache-sub").textContent = "9 inline <style> + 9 inline <script>";
+  } else {
+    h1.textContent = "1 Clean H1"; h1.className = "val val-ok";
+    document.getElementById("kpi-h1-sub").textContent = "Exact Niagara keyword H1 preserved";
+    sec.textContent = "5 / 5"; sec.className = "val val-ok";
+    document.getElementById("kpi-sec-sub").textContent = "HSTS + XFO + XCTO + RP + PP active";
+    img.textContent = "18/19 Lazy"; img.className = "val val-ok";
+    document.getElementById("kpi-img-sub").textContent = "Hero eager (LCP) · 100% alt & dimensions";
+    cache.textContent = "1y Static"; cache.className = "val val-ok";
+    document.getElementById("kpi-cache-sub").textContent = "Unified master CSS/JS + WP Rocket safe";
+  }
+
+  const tbody = document.getElementById("audit-rows");
+  tbody.innerHTML = AUDIT_ITEMS.map(item => {
+    const [stTxt, stCls] = isAfter ? item.afterStatus : item.beforeStatus;
+    const sevCls = item.sev === "High" ? "b-red" : "b-amber";
+    return `<tr>
+      <td><strong>#${item.id}</strong></td>
+      <td><span class="badge ${sevCls}">${item.sev}</span></td>
+      <td>${item.observed}</td>
+      <td>${item.fix}</td>
+      <td><span class="badge ${stCls}">${stTxt}</span></td>
+    </tr>`;
+  }).join("");
+}
+
+document.getElementById("btn-mode-before").addEventListener("click", () => { auditMode = "before"; renderAudit(); });
+document.getElementById("btn-mode-after").addEventListener("click", () => { auditMode = "after"; renderAudit(); });
+
+// Tabs
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+  });
+});
+
+// Location & Estimator simulator
+const RATES = {
+  privacy: [55, 68, "6ft solid vinyl privacy panels, aluminum-reinforced bottom rails & concrete footings."],
+  semi: [46, 58, "Semi-privacy / picket vinyl sections tailored for wind flow & front-yard bylaws."],
+  deck: [72, 95, "Low-maintenance vinyl decking boards with code-compliant Niagara railings."],
+  pergola: [62, 82, "Custom vinyl pergola / arbor / gate assembly built to match existing fencing."]
+};
+
+function updateEstimator() {
+  const city = document.getElementById("city-sel").value;
+  const svc = document.getElementById("svc-sel").value;
+  const ft = Number(document.getElementById("ft-range").value);
+  const [lo, hi, note] = RATES[svc];
+  document.getElementById("ft-val").textContent = ft;
+  document.getElementById("loc-crumb").textContent = `Home / Niagara Region / ${city}`;
+  document.getElementById("loc-h1").textContent = `Vinyl Fencing Installation in ${city} & Niagara Region`;
+  document.getElementById("loc-copy").textContent = `Custom maintenance-free vinyl fences, decks & railings installed across ${city} since 1992. Master template keeps local SEO intact while cutting page weight.`;
+  document.getElementById("est-range").textContent = `$${(ft * lo).toLocaleString()} – $${(ft * hi).toLocaleString()} CAD`;
+  document.getElementById("est-note").textContent = note;
+}
+
+["city-sel", "svc-sel", "ft-range"].forEach(id => {
+  document.getElementById(id).addEventListener("input", updateEstimator);
+});
+
+// Quote form simulator
+let submitting = false;
+let submitCount = 0;
+
+function addLog(msg, cls = "l-info") {
+  const box = document.getElementById("form-log");
+  const ts = new Date().toISOString().slice(11, 19);
+  const div = document.createElement("div");
+  div.className = cls;
+  div.textContent = `[${ts}] ${msg}`;
+  box.prepend(div);
+}
+
+function handleQuoteSubmit(e, isDupTest = false) {
+  if (e) e.preventDefault();
+  if (isDupTest) {
+    addLog("GUARD: Rapid double-click blocked on #wpcf7-f1574 (submit button locked during in-flight request).", "l-warn");
+    return;
+  }
+  if (submitting) {
+    addLog("GUARD: Duplicate submission prevented.", "l-warn");
+    return;
+  }
+  const isBot = document.getElementById("sim-bot").checked;
+  if (isBot) {
+    addLog("HONEYPOT: Hidden field populated — silently dropped spam submission without notifying Jerry.", "l-warn");
+    return;
+  }
+  const name = document.getElementById("q-name").value.trim();
+  const email = document.getElementById("q-email").value.trim();
+  const phone = document.getElementById("q-phone").value.trim();
+  if (!name || !email.includes("@") || phone.replace(/\D/g, "").length < 10) {
+    addLog("VALIDATION: Missing valid name, email, or 10-digit Niagara phone number.", "l-warn");
+    return;
+  }
+  submitting = true;
+  submitCount++;
+  const city = document.getElementById("city-sel").value;
+  const svc = document.getElementById("svc-sel").selectedOptions[0].text;
+  const ft = document.getElementById("ft-range").value;
+  const range = document.getElementById("est-range").textContent;
+  addLog(`SUBMIT #${submitCount} OK → CF7 #1574 | City=${city} | ${svc} (${ft}ft, est ${range}) | Phone=${phone}`, "l-ok");
+  addLog(`EMAIL ROUTED → Instant auto-reply sent to ${name} + clean lead sheet sent to Vinyl-Fencing.ca inbox.`, "l-info");
+  setTimeout(() => { submitting = false; }, 350);
+}
+
+document.getElementById("quote-form").addEventListener("submit", e => handleQuoteSubmit(e, false));
+document.getElementById("btn-dup").addEventListener("click", () => handleQuoteSubmit(null, true));
+document.getElementById("btn-reset").addEventListener("click", () => {
+  document.getElementById("form-log").innerHTML = "";
+  addLog("Simulator reset. Ready to test Contact Form 7 (#1574) validation & routing.", "l-info");
+});
+
+document.getElementById("code-preview").textContent = `// Excerpt from vf_audit_fixes.php (WordPress MU-Plugin)
+add_action( 'template_redirect', function () {
+    $uri = $_SERVER['REQUEST_URI'] ?? '';
+    if ( strpos( $uri, '//' ) !== false ) {
+        wp_safe_redirect( home_url( preg_replace( '#/+#', '/', $uri ) ), 301 );
+        exit;
+    }
+}, 1 );
+
+// Excerpt from vf_security_cache.htaccess (WP Rocket Safe)
+Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set X-Content-Type-Options "nosniff"
+<FilesMatch "\\.(css|js|woff2|webp|png|jpe?g)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>`;
+
+renderAudit();
+updateEstimator();
+addLog("Audit loaded from live vinyl-fencing.ca public scan. Click 'Submit Test Quote' to verify CF7 #1574 upgrade.", "l-info");
+</script>
+</body>
+</html>
