@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Google Consent Mode v2 (gcs/gcd) &amp; dataLayer Decoder — ConsentProof by Sam's Bench</title>
+  <meta name="description" content="Free 100% browser-local Google Consent Mode v2 decoder. Paste any gcs/gcd parameter, /g/collect beacon URL, dataLayer JSON, or cookie list for instant compliance pre-check &amp; timing bug detection.">
+  <style>
+    :root {
+      --navy: #0B1220;
+      --navy-2: #152238;
+      --ink: #0F172A;
+      --ink-2: #334155;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --emerald: #059669;
+      --emerald-dk: #047857;
+      --emerald-soft: #ECFDF5;
+      --red: #DC2626;
+      --red-soft: #FEF2F2;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --blue: #2563EB;
+      --blue-soft: #EFF6FF;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+    code, pre, textarea.mono-area {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .topbar {
+      background: var(--navy);
+      color: #F8FAFC;
+      padding: 13px 20px;
+      border-bottom: 2px solid #10B981;
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #10B981, #047857);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .brand-tag {
+      background: #1E293B;
+      color: #34D399;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 13px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #CBD5E1;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: #FFFFFF; }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .hero {
+      margin-bottom: 26px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--emerald-soft);
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 34px;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+    .lead {
+      margin: 0 0 16px;
+      font-size: 16px;
+      color: var(--ink-2);
+      max-width: 780px;
+    }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .trust-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    /* Decoder Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      letter-spacing: -0.015em;
+    }
+    .sub-copy {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .sample-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .sample-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    textarea.mono-area {
+      width: 100%;
+      min-height: 128px;
+      padding: 12px 14px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink);
+      background: #F8FAFC;
+      resize: vertical;
+    }
+    textarea.mono-area:focus {
+      outline: 2px solid var(--emerald);
+      background: #FFFFFF;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-sm { padding: 6px 11px; font-size: 12px; }
+    .btn-primary { background: var(--emerald); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--emerald-dk); }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: #CBD5E1; }
+    .btn-secondary:hover { background: #F1F5F9; }
+    .btn-navy { background: var(--navy); color: #FFFFFF; }
+    .btn-navy:hover { background: var(--navy-2); }
+
+    /* Output Grid */
+    .hidden { display: none !important; }
+    .results-box {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .signal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .sig-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px;
+    }
+    .sig-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .pill-green { background: #DCFCE7; color: #166534; }
+    .pill-red { background: #FEE2E2; color: #991B1B; }
+    .pill-amber { background: #FEF3C7; color: #92400E; }
+    .pill-blue { background: #DBEAFE; color: #1E40AF; }
+    .pill-gray { background: #E2E8F0; color: #475569; }
+    .sig-meta {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .flag-item {
+      border: 1px solid var(--border);
+      border-left: 4px solid #94A3B8;
+      border-radius: 8px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .flag-critical { border-left-color: var(--red); background: var(--red-soft); }
+    .flag-warning { border-left-color: var(--amber); background: var(--amber-soft); }
+    .flag-pass { border-left-color: var(--emerald); background: var(--emerald-soft); }
+    .flag-title { font-weight: 800; margin-bottom: 3px; }
+    .cookie-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    .cookie-table th, .cookie-table td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cookie-table th {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: #F8FAFC;
+    }
+
+    /* Comparison */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-top: 14px;
+    }
+    .tier-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      background: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tier-pro {
+      background: var(--surface);
+      border: 2px solid var(--emerald);
+      box-shadow: 0 8px 24px rgba(5, 150, 105, 0.08);
+    }
+    .tier-name { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+    .tier-price { font-size: 28px; font-weight: 900; margin-bottom: 4px; }
+    .tier-price span { font-size: 13.5px; font-weight: 600; color: var(--muted); }
+    .tier-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .tier-list { margin: 0 0 18px; padding-left: 18px; font-size: 13.5px; color: var(--ink-2); }
+    .tier-list li { margin-bottom: 6px; }
+
+    /* Privacy Policy */
+    .privacy-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+      margin-top: 28px;
+    }
+    .privacy-section h2 { margin: 0 0 6px; font-size: 22px; }
+    .privacy-meta { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+    .privacy-list { margin: 0; padding-left: 20px; }
+    .privacy-list li { margin-bottom: 12px; font-size: 14px; color: var(--ink-2); }
+    .privacy-list strong { color: var(--ink); }
+
+    .disclaimer {
+      margin-top: 24px;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+    .site-footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .site-footer a { color: var(--emerald-dk); font-weight: 600; text-decoration: none; }
+    @media (max-width: 640px) {
+      h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://samsbench.com/consent-pixel-auditor/">
+        <span class="brand-mark">CP</span>
+        ConsentProof
+        <span class="brand-tag">by Sam's Bench</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#decoder">Free Web Decoder</a>
+        <a href="#extension">Chrome Extension</a>
+        <a href="#pricing">Free vs. Pro</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="https://samsbench.com/">All Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">100% Browser-Local &bull; Zero Uploads &bull; Zero External JS</div>
+      <h1>Google Consent Mode v2, Pixel &amp; Cookie Pre-Checker</h1>
+      <p class="lead">
+        Paste any Google <code>gcs</code> / <code>gcd</code> parameter, full <code>/g/collect</code> beacon URL, <code>window.dataLayer</code> JSON, or cookie list below to decode Consent Mode v2 signals, spot timing bugs, check unhashed PII leaks, and classify essential vs. marketing cookies right inside your browser.
+      </p>
+      <div class="trust-row">
+        <span class="trust-pill">Decodes gcs &amp; gcd v2</span>
+        <span class="trust-pill">Catches GTM timing bugs</span>
+        <span class="trust-pill">Essential Cookie Whitelist</span>
+        <span class="trust-pill">Local PII Redaction</span>
+      </div>
+    </section>
+
+    <!-- FREE BROWSER-LOCAL DECODER -->
+    <section id="decoder" class="card">
+      <h2>Instant Browser-Local Consent Mode v2 &amp; Cookie Decoder</h2>
+      <p class="sub-copy">
+        Paste one or more inputs: a raw <code>gcd</code> (e.g. <code>13r3q3r3r5</code>), a <code>gcs</code> (e.g. <code>G100</code>), a GA4 <code>/g/collect?...</code> URL, a JSON <code>dataLayer</code> dump, or comma/newline-separated cookie names. Nothing leaves your browser.
+      </p>
+
+      <div class="sample-row">
+        <span class="sample-label">Try a sample:</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="sampleUrlBtn">Broken /g/collect + PII Leak</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="sampleDlBtn">dataLayer Timing Bug</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="sampleCleanBtn">Clean v2 (13r3r3r3r5)</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="sampleCookiesBtn">Cookie Whitelist Test</button>
+      </div>
+
+      <textarea id="decoderInput" class="mono-area" placeholder="Paste gcd (e.g. 11p1p1p1p5), gcs (e.g. G100), full /g/collect URL, dataLayer JSON array, or cookie names..."></textarea>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="runDecodeBtn">Decode &amp; Check Locally</button>
+        <button type="button" class="btn btn-secondary" id="clearDecodeBtn">Clear</button>
+      </div>
+
+      <div id="decoderOutput" class="results-box hidden">
+        <div id="decoderSummaryLine" style="margin-bottom:14px;font-size:13.5px;"></div>
+        <div id="decoderSignalsGrid" class="signal-grid"></div>
+        <div id="decoderFlags"></div>
+        <div id="decoderCookiesWrap" class="hidden">
+          <h3 style="margin:14px 0 6px;font-size:15px;">Classified Cookie Names</h3>
+          <table class="cookie-table">
+            <thead><tr><th>Cookie Name</th><th>Category</th><th>Vendor</th><th>Whitelist Status</th></tr></thead>
+            <tbody id="decoderCookiesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXTENSION & PRICING COMPARISON -->
+    <section id="extension" class="card">
+      <h2 id="pricing">ConsentProof Chrome Extension — Free vs. Pro ($29/mo)</h2>
+      <p class="sub-copy">
+        Want 1-click live auditing on any client website directly in Chrome's native Side Panel (with <code>chrome.cookies</code> HttpOnly/Secure/SameSite inspection, multi-pixel detection, 3-State Diff evidence, and white-label client PDFs)?
+      </p>
+
+      <div class="compare-grid">
+        <div class="tier-card">
+          <div>
+            <div class="tier-name">ConsentProof Free Edition</div>
+            <div class="tier-price">$0 <span>/ forever &bull; no login required</span></div>
+            <div class="tier-sub">Full 1-click single-page Consent Mode v2, pixel &amp; cookie audit inside Chrome's Side Panel.</div>
+            <ul class="tier-list">
+              <li>Unlimited single-page audits with 0–100 Tracking &amp; Consent Health Score</li>
+              <li>Live <code>gcs</code> / <code>gcd</code> decoder, <code>dataLayer</code> timing check &amp; <code>google_tag_data.ics</code> readout</li>
+              <li>Multi-pixel inventory (GA4, GTM, Meta CAPI <code>eventID</code> &amp; duplicate PageView, TikTok, UET, LinkedIn, Pinterest, Snap, X)</li>
+              <li>Strict essential cookie whitelist + expiry (&gt;395d) &amp; <code>SameSite=None</code> hygiene checks</li>
+              <li>US CIPA session replay / chat detection, HIPAA/CIPA sensitive-page pre-check flag &amp; local PII redaction</li>
+              <li>Live State 1 (Pre-Consent) preview in the 3-State Diff tab</li>
+              <li>Summary HTML/Print-PDF (with ConsentProof attribution), Summary CSV &amp; Copy JSON</li>
+            </ul>
+          </div>
+          <div>
+            <span class="pill pill-blue">MV3 Chrome Side Panel &bull; Zero Mandatory &lt;all_urls&gt;</span>
+          </div>
+        </div>
+
+        <div class="tier-card tier-pro">
+          <div>
+            <div class="tier-name">ConsentProof Pro (Agencies &amp; Consultants)</div>
+            <div class="tier-price">$29 <span>/ month &bull; cancel anytime &bull; 30-day refund</span></div>
+            <div class="tier-sub">Built for analytics agencies, PPC managers &amp; privacy consultants delivering client audit evidence.</div>
+            <ul class="tier-list">
+              <li><strong>Everything in Free</strong>, plus:</li>
+              <li><strong>Full 3-State Consent Evidence Diff:</strong> Capture State 1 (Pre-Consent) &rarr; State 2 (After Reject All) &rarr; State 3 (After Accept All) to prove pre-consent leaks and tags ignoring Reject All</li>
+              <li><strong>Multi-Page Funnel &amp; Attribution Recorder (up to 10 pages):</strong> Track <code>utm_*</code>, <code>gclid</code>, <code>fbclid</code>, <code>ttclid</code>, <code>msclkid</code> retention &amp; GA4 e-commerce events (<code>view_item</code>, <code>add_to_cart</code>, <code>begin_checkout</code>, <code>purchase</code>)</li>
+              <li><strong>White-Label Client PDF / HTML Reports:</strong> Custom Agency Name, Auditor Name, Client Name &amp; Brand Accent Color (removes ConsentProof branding)</li>
+              <li><strong>Full Evidence CSV Export:</strong> Complete cookie flags, 3-State transitions &amp; funnel step breakdown</li>
+            </ul>
+          </div>
+          <div>
+            <a class="btn btn-primary" href="https://whop.com/checkout/plan_0o8FohOAnSSHu" target="_blank" rel="noopener noreferrer">Get ConsentProof Pro ($29/mo)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVACY POLICY -->
+    <section id="privacy" class="privacy-section">
+      <h2>Privacy Policy — ConsentProof: Consent Mode v2 &amp; Pixel Audit</h2>
+      <div class="privacy-meta">Last updated: December 26, 2026 &bull; Applies to the ConsentProof Chrome Extension (v1.0.0+) and https://samsbench.com/consent-pixel-auditor/</div>
+      <ol class="privacy-list">
+        <li>
+          <strong>100% Local-Only Auditing &amp; Zero Telemetry:</strong> Both the ConsentProof Chrome Extension and this companion web decoder perform all Google Consent Mode v2 decoding, <code>dataLayer</code> timing analysis, pixel detection, and cookie hygiene inspection exclusively inside your local browser. Webpage DOM content, resource URLs, cookie values, and browsing history are never uploaded to, stored on, or shared with our servers.
+        </li>
+        <li>
+          <strong>Minimal Chrome Permissions (<code>activeTab</code>, <code>cookies</code> &amp; Optional <code>optional_host_permissions</code>):</strong> The extension does not request broad mandatory <code>&lt;all_urls&gt;</code> permissions at install. It uses <code>activeTab</code> and <code>scripting</code> to read page signals only when you click "Audit Active Page" or capture a step, and uses Chrome's <code>cookies</code> API to inspect cookie metadata (<code>httpOnly</code>, <code>secure</code>, <code>sameSite</code>, <code>expirationDate</code>) for the audited URL (cookie values are never stored or exported). Optional multi-origin host permissions (<code>optional_host_permissions</code>) are strictly opt-in and only requested if you explicitly click "Grant Optional Multi-Origin Access" for multi-domain funnel captures.
+        </li>
+        <li>
+          <strong>Local Storage (<code>chrome.storage.local</code>):</strong> Optional white-label preferences (Agency Name, Auditor Name, Brand Accent Color), temporary report payloads used to render the MV3 CSP-safe printable report page (<code>report.html</code>), and your Pro verification state are saved strictly locally in <code>chrome.storage.local</code> on your device.
+        </li>
+        <li>
+          <strong>Optional Pro Subscription Verification:</strong> No account or login is required for Free features. Only when you voluntarily enter a Whop purchase email or license code inside the "Pro &amp; Reports" tab and click <strong>Activate Pro</strong> does the extension send a single HTTPS POST request to <code>https://app-bizz-api.whop.site/api/verify</code> containing only <code>{ "app": "consentproof-pro", "email": "..." }</code> (or the SHA-256 hash of a license code) to confirm active subscription status.
+        </li>
+        <li>
+          <strong>Strict Local PII Redaction &amp; No Data Selling:</strong> When scanning tracking beacon URLs for accidental unhashed email addresses, phone numbers, or explicit PII parameters, ConsentProof immediately redacts matched values locally (e.g. <code>[REDACTED_EMAIL]</code>, <code>[REDACTED_PHONE]</code>, <code>[REDACTED_PII]</code>) before displaying, storing, or exporting any report. We do not sell user data, run third-party advertising trackers, or build user profiles.
+        </li>
+        <li>
+          <strong>Contact &amp; Support:</strong> For privacy questions, data deletion requests regarding a Whop billing email, or technical support, email <a href="mailto:sam@samsbench.com">sam@samsbench.com</a>.
+        </li>
+      </ol>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Important Disclaimer:</strong> Automated technical pre-check only &mdash; not legal advice or a formal GDPR/CCPA/CIPA/HIPAA compliance certification.
+    </div>
+
+    <footer class="site-footer">
+      Built by <a href="https://samsbench.com/">Sam's Bench</a> &bull; <a href="#privacy">Privacy Policy</a> &bull; <a href="mailto:sam@samsbench.com">sam@samsbench.com</a>
+    </footer>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var CORE_V2 = ['ad_storage', 'analytics_storage', 'ad_user_data', 'ad_personalization'];
+    var GCD_MAP = {
+      l: { status: 'not_set', def: 'unset', upd: 'unset', label: 'Not set (default & update absent)' },
+      p: { status: 'denied', def: 'denied', upd: 'unset', label: 'Denied by default' },
+      q: { status: 'denied', def: 'denied', upd: 'denied', label: 'Denied by default, denied on update' },
+      r: { status: 'granted', def: 'denied', upd: 'granted', label: 'Denied by default \u2192 Granted on update' },
+      t: { status: 'granted', def: 'granted', upd: 'unset', label: 'Granted by default' },
+      u: { status: 'denied', def: 'granted', upd: 'denied', label: 'Granted by default \u2192 Denied on update' },
+      v: { status: 'granted', def: 'granted', upd: 'granted', label: 'Granted by default, granted on update' },
+      m: { status: 'denied', def: 'unset', upd: 'denied', label: 'Denied on update (no default)' },
+      n: { status: 'granted', def: 'unset', upd: 'granted', label: 'Granted on update (no default)' },
+      e: { status: 'granted', def: 'unset', upd: 'granted', label: 'Granted (implicit/legacy)' }
+    };
+
+    var ESSENTIAL_RE = [
+      { re: /^(__cf_bm|cf_clearance|_cfuvid|__cflb|__cfruid)$/i, vendor: 'Cloudflare' },
+      { re: /^(__stripe_mid|__stripe_sid)$/i, vendor: 'Stripe' },
+      { re: /^(_shopify_essential|cart|cart_sig|secure_customer_sig|localization|keep_alive)$/i, vendor: 'Shopify' },
+      { re: /^(woocommerce_cart_hash|woocommerce_items_in_cart|wp_woocommerce_session_.*)$/i, vendor: 'WooCommerce' },
+      { re: /^(wordpress_logged_in_.*|wp-settings-.*)$/i, vendor: 'WordPress' },
+      { re: /^(OptanonConsent|OptanonAlertBoxClosed|CookieConsent|cookieyes-consent|cmplz_.*|didomi_token|euconsent-v2|usprivacy)$/i, vendor: 'CMP State' },
+      { re: /^(JSESSIONID|PHPSESSID|ASP\.NET_SessionId|csrftoken|XSRF-TOKEN|__Host-.*|__Secure-.*)$/i, vendor: 'Core Session / CSRF' }
+    ];
+
+    var TRACKING_COOKIES = [
+      { re: /^(_ga|_ga_.*|_gid|_gat.*)$/i, cat: 'analytics', vendor: 'Google Analytics 4' },
+      { re: /^(_pk_.*)$/i, cat: 'analytics', vendor: 'Matomo' },
+      { re: /^(mp_.*|amp_.*|ajs_.*)$/i, cat: 'analytics', vendor: 'Product Analytics' },
+      { re: /^(_fbp|_fbc|fr)$/i, cat: 'marketing', vendor: 'Meta Pixel' },
+      { re: /^(_gcl_au|_gcl_aw|IDE)$/i, cat: 'marketing', vendor: 'Google Ads / DoubleClick' },
+      { re: /^(_ttp|ttclid)$/i, cat: 'marketing', vendor: 'TikTok Pixel' },
+      { re: /^(_uetsid|_uetvid)$/i, cat: 'marketing', vendor: 'Microsoft UET' },
+      { re: /^(li_fat_id|bcookie)$/i, cat: 'marketing', vendor: 'LinkedIn Insight' },
+      { re: /^(_hj.*|_clck|_clsk|fs_uid)$/i, cat: 'cipa_replay', vendor: 'Session Replay (US CIPA)' },
+      { re: /^(intercom-.*|driftt_.*|hubspotutk)$/i, cat: 'cipa_chat', vendor: 'Third-Party Chat (US CIPA)' }
+    ];
+
+    function esc(s) {
+      return String(s === null || s === undefined ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function pill(status) {
+      var s = String(status || 'not_set').toLowerCase();
+      var cls = 'pill-gray';
+      if (s === 'granted' || s === 'essential' || s === 'pass') cls = 'pill-green';
+      else if (s === 'denied' || s === 'marketing' || s === 'cipa_replay' || s === 'cipa_chat') cls = 'pill-red';
+      else if (s === 'analytics') cls = 'pill-blue';
+      else if (s === 'not_set' || s === 'unknown') cls = 'pill-amber';
+      return '<span class="pill ' + cls + '">' + esc(s.toUpperCase()) + '</span>';
+    }
+
+    function decodeGcs(raw) {
+      var m = /\b(G1([01-])([01-]))\b/i.exec(raw);
+      if (!m) return null;
+      function mapD(c) { return c === '1' ? 'granted' : (c === '0' ? 'denied' : 'not_set'); }
+      return { raw: m[1].toUpperCase(), ad_storage: mapD(m[2]), analytics_storage: mapD(m[3]) };
+    }
+
+    function decodeGcd(raw) {
+      var m = /\b(\d{2})([a-z])(\d)([a-z])(\d)([a-z])(\d)([a-z])(\d+)\b/i.exec(raw);
+      if (!m) return null;
+      var letters = [m[2].toLowerCase(), m[4].toLowerCase(), m[6].toLowerCase(), m[8].toLowerCase()];
+      var sigs = {};
+      for (var i = 0; i < 4; i++) {
+        var ch = letters[i];
+        sigs[CORE_V2[i]] = Object.assign({ code: ch }, GCD_MAP[ch] || { status: 'unknown', def: 'unknown', upd: 'unknown', label: 'Unknown' });
+      }
+      return { raw: m[0], signals: sigs };
+    }
+
+    function classifyCookie(name) {
+      for (var i = 0; i < ESSENTIAL_RE.length; i++) {
+        if (ESSENTIAL_RE[i].re.test(name)) return { name: name, cat: 'essential', vendor: ESSENTIAL_RE[i].vendor, whitelisted: true };
+      }
+      for (var j = 0; j < TRACKING_COOKIES.length; j++) {
+        if (TRACKING_COOKIES[j].re.test(name)) return { name: name, cat: TRACKING_COOKIES[j].cat, vendor: TRACKING_COOKIES[j].vendor, whitelisted: false };
+      }
+      return { name: name, cat: 'unknown', vendor: 'Unclassified', whitelisted: false };
+    }
+
+    function runDecode() {
+      var raw = document.getElementById('decoderInput').value.trim();
+      var out = document.getElementById('decoderOutput');
+      if (!raw) {
+        out.classList.add('hidden');
+        return;
+      }
+
+      var gcs = decodeGcs(raw);
+      var gcd = decodeGcd(raw);
+      var flags = [];
+      var signals = {
+        ad_storage: { status: 'not_set', def: 'unset', upd: 'unset', code: '', src: 'none' },
+        analytics_storage: { status: 'not_set', def: 'unset', upd: 'unset', code: '', src: 'none' },
+        ad_user_data: { status: 'not_set', def: 'unset', upd: 'unset', code: '', src: 'none' },
+        ad_personalization: { status: 'not_set', def: 'unset', upd: 'unset', code: '', src: 'none' }
+      };
+
+      if (gcd) {
+        CORE_V2.forEach(function (k) {
+          signals[k] = {
+            status: gcd.signals[k].status,
+            def: gcd.signals[k].def,
+            upd: gcd.signals[k].upd,
+            code: gcd.signals[k].code,
+            src: 'gcd'
+          };
+        });
+      } else if (gcs) {
+        signals.ad_storage = { status: gcs.ad_storage, def: 'unknown', upd: 'unknown', code: '', src: 'gcs' };
+        signals.analytics_storage = { status: gcs.analytics_storage, def: 'unknown', upd: 'unknown', code: '', src: 'gcs' };
+      }
+
+      // Check if JSON dataLayer array
+      var dlParsed = null;
+      if (raw[0] === '[') {
+        try { dlParsed = JSON.parse(raw); } catch (_e) {}
+      }
+      if (Array.isArray(dlParsed)) {
+        var firstDef = -1, firstGtm = -1;
+        dlParsed.forEach(function (entry, idx) {
+          if (!entry || typeof entry !== 'object') return;
+          if (entry.event === 'gtm.js' || typeof entry['gtm.start'] !== 'undefined') {
+            if (firstGtm === -1) firstGtm = idx;
+          }
+          var cmd = Array.isArray(entry) ? entry[0] : entry['0'];
+          var act = Array.isArray(entry) ? entry[1] : entry['1'];
+          var obj = Array.isArray(entry) ? entry[2] : entry['2'];
+          if (cmd === 'consent' && (act === 'default' || act === 'update') && obj && typeof obj === 'object') {
+            if (act === 'default' && firstDef === -1) firstDef = idx;
+            CORE_V2.forEach(function (k) {
+              if (obj[k] === 'granted' || obj[k] === 'denied') {
+                if (act === 'default') signals[k].def = obj[k];
+                if (act === 'update') signals[k].upd = obj[k];
+                signals[k].status = obj[k];
+                signals[k].src = 'dataLayer';
+              }
+            });
+          }
+        });
+        if (firstDef !== -1 && firstGtm !== -1 && firstDef > firstGtm) {
+          flags.push({ level: 'critical', title: 'Timing Bug: consent default fired AFTER gtm.start', body: 'Entry #' + firstDef + ' (consent default) appears after entry #' + firstGtm + ' (gtm.start). Move gtag("consent","default",...) above the GTM container snippet.' });
+        } else if (firstGtm !== -1 && firstDef === -1) {
+          flags.push({ level: 'critical', title: 'Missing consent default before GTM initialization', body: 'gtm.start was detected with no consent default entry in the pasted dataLayer.' });
+        }
+      }
+
+      // Check missing v2 keys
+      var hasAny = CORE_V2.some(function (k) { return signals[k].status !== 'not_set'; });
+      if (hasAny && (signals.ad_user_data.status === 'not_set' || signals.ad_personalization.status === 'not_set')) {
+        flags.push({ level: 'critical', title: 'Incomplete Consent Mode v2: ad_user_data / ad_personalization unset', body: 'Only legacy v1 signals were observed. Add ad_user_data and ad_personalization to your default and update calls.' });
+      }
+      if (signals.ad_storage.def === 'granted') {
+        flags.push({ level: 'warning', title: 'ad_storage granted by default (before user choice)', body: 'For EEA/UK visitors, Consent Mode v2 expects default=denied until explicit user opt-in.' });
+      }
+
+      // Check unhashed email / US phone PII in pasted text (strictly redacted)
+      var decoded = raw;
+      try { decoded = decodeURIComponent(raw); } catch (_e) {}
+      var hasEmail = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i.test(decoded);
+      var hasPhone = /(?:\+?1[\s.-]?)?\(\d{3}\)[\s.-]?\d{3}[\s.-]?\d{4}|\b\d{3}-\d{3}-\d{4}\b/.test(decoded);
+      if (hasEmail || hasPhone) {
+        var redacted = decoded
+          .replace(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi, '[REDACTED_EMAIL]')
+          .replace(/(?:\+?1[\s.-]?)?\(\d{3}\)[\s.-]?\d{3}[\s.-]?\d{4}|\b\d{3}-\d{3}-\d{4}\b/g, '[REDACTED_PHONE]');
+        flags.push({ level: 'critical', title: 'Unhashed PII detected in pasted URL/payload (Redacted)', body: 'Redacted preview: ' + redacted.slice(0, 220) });
+      }
+
+      // Cookie list detection (when user pastes comma/newline cookie names without JSON/URL)
+      var cookieRows = [];
+      if (!dlParsed && raw.indexOf('http') !== 0 && !gcd && !gcs) {
+        var tokens = raw.split(/[\s,;]+/).map(function (t) { return t.split('=')[0].trim(); }).filter(Boolean);
+        tokens.forEach(function (tok) {
+          if (/^[A-Za-z0-9_.\-]{2,80}$/.test(tok)) cookieRows.push(classifyCookie(tok));
+        });
+      }
+
+      if (hasAny && flags.length === 0) {
+        flags.push({ level: 'pass', title: 'All 4 Consent Mode v2 core signals present with no red flags detected', body: 'Verify live pre-consent vs. Reject All vs. Accept All behavior on your site using the ConsentProof Chrome Extension.' });
+      }
+
+      document.getElementById('decoderSummaryLine').innerHTML =
+        '<strong>Detected:</strong> <code>gcs=' + esc(gcs ? gcs.raw : 'none') + '</code> &nbsp; <code>gcd=' + esc(gcd ? gcd.raw : 'none') + '</code>' +
+        (dlParsed ? ' &nbsp; <code>dataLayer (' + dlParsed.length + ' entries)</code>' : '') +
+        (cookieRows.length ? ' &nbsp; <code>' + cookieRows.length + ' cookies classified</code>' : '');
+
+      var gridEl = document.getElementById('decoderSignalsGrid');
+      if (hasAny || gcd || gcs || dlParsed) {
+        gridEl.classList.remove('hidden');
+        gridEl.innerHTML = CORE_V2.map(function (k) {
+          var s = signals[k];
+          return '<div class="sig-card"><div class="sig-name">' + esc(k) + '</div><div>' + pill(s.status) + (s.code ? ' <code>' + esc(s.code) + '</code>' : '') + '</div><div class="sig-meta">default: ' + esc(s.def) + ' &bull; update: ' + esc(s.upd) + '</div></div>';
+        }).join('');
+      } else {
+        gridEl.classList.add('hidden');
+      }
+
+      document.getElementById('decoderFlags').innerHTML = flags.map(function (f) {
+        return '<div class="flag-item flag-' + f.level + '"><div class="flag-title">' + esc(f.title) + '</div><div>' + esc(f.body) + '</div></div>';
+      }).join('');
+
+      var ckWrap = document.getElementById('decoderCookiesWrap');
+      if (cookieRows.length > 0) {
+        ckWrap.classList.remove('hidden');
+        document.getElementById('decoderCookiesBody').innerHTML = cookieRows.map(function (c) {
+          return '<tr><td><code>' + esc(c.name) + '</code></td><td>' + pill(c.cat) + '</td><td>' + esc(c.vendor) + '</td><td>' + (c.whitelisted ? 'Essential (0 false flag)' : 'Requires consent review') + '</td></tr>';
+        }).join('');
+      } else {
+        ckWrap.classList.add('hidden');
+      }
+
+      out.classList.remove('hidden');
+    }
+
+    document.getElementById('runDecodeBtn').addEventListener('click', runDecode);
+    document.getElementById('clearDecodeBtn').addEventListener('click', function () {
+      document.getElementById('decoderInput').value = '';
+      document.getElementById('decoderOutput').classList.add('hidden');
+    });
+
+    document.getElementById('sampleUrlBtn').addEventListener('click', function () {
+      document.getElementById('decoderInput').value = 'https://www.google-analytics.com/g/collect?v=2&tid=G-DEMO1234&gcs=G100&gcd=13p3p3l3l5&dl=https%3A%2F%2Fclinic.example.com%2Fbook%3Femail%3Dpatient%40example.com%26phone%3D415-555-0199';
+      runDecode();
+    });
+    document.getElementById('sampleDlBtn').addEventListener('click', function () {
+      document.getElementById('decoderInput').value = JSON.stringify([
+        { 'gtm.start': 1735171200000, event: 'gtm.js' },
+        ['consent', 'default', { ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }]
+      ], null, 2);
+      runDecode();
+    });
+    document.getElementById('sampleCleanBtn').addEventListener('click', function () {
+      document.getElementById('decoderInput').value = 'gcs=G111&gcd=13r3r3r3r5';
+      runDecode();
+    });
+    document.getElementById('sampleCookiesBtn').addEventListener('click', function () {
+      document.getElementById('decoderInput').value = '__cf_bm, __stripe_mid, OptanonConsent, _ga, _fbp, _ttp, _clck, intercom-id-9a1';
+      runDecode();
+    });
+  })();
+  </script>
+</body>
+</html>
