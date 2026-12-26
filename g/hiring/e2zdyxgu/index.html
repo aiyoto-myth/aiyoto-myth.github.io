@@ -44,12 +44,29 @@ padding:8px 14px;border-radius:999px;cursor:pointer}
 padding:14px 18px;border-radius:12px;margin:14px 0 8px}
 .fine{font-size:13.5px;color:var(--soft);margin:0}
 footer{margin-top:30px;font-size:12.5px;color:var(--soft);text-align:center}footer a{color:inherit}
+
+/* g-conv-v2 */
+.jumpbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin:12px 0 16px;font:14px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;overflow-wrap:anywhere}
+.jumpbar .jmeta{color:var(--soft)}
+.jumpbar .jlinks{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.jumpbar a{color:var(--acc);font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 8px}
+.cta-row #buy,.cta-row #reply{margin:0;flex:1 1 220px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn-reply{border:2px solid var(--acc);background:transparent;color:var(--acc);border-radius:10px;padding:11px 18px;font:700 16px/1.25 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.btn-reply:hover{opacity:.85}
+.reassure{font:13.5px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--soft);margin:10px 0 8px;overflow-wrap:anywhere}
+.reassure a,footer a{color:var(--acc)}
+footer{overflow-wrap:anywhere}
+@media (max-width:560px){.cta-row{flex-direction:column;align-items:stretch}#buy,#reply,.cta-row #buy,.cta-row #reply{display:block!important;width:100%!important;text-align:center!important;min-height:48px;box-sizing:border-box}.jumpbar{padding:9px 11px;font-size:13.5px}}
+.offer .fine+.fine{margin-top:8px}
 </style>
+<!-- g-conv-v2 -->
 </head>
 <body>
 <div class="wrap">
 <p class="for">Made for Black Canyon Veterinary Clinic</p>
 <h1>Your RVT ad, with the $19-23/hour moved from the last line to the first</h1>
+<nav class="jumpbar" aria-label="Quick actions"><span class="jmeta">Free sample below &middot; Full package $99 one time</span><span class="jlinks"><a href="#offer">See package &amp; checkout &darr;</a><a href="mailto:sam@samsbench.com?subject=Job%20ad%20rewrite%20%E2%80%94%20Black%20Canyon%20%28e2zdyxgu%29&amp;body=Hi%20Sam%2C%0A%0AI%27m%20looking%20at%20the%20sample%20page%20for%20Black%20Canyon%20%28hiring/e2zdyxgu%29.%0A%0AQuestion%20or%20edit%20request%3A%0A" data-reply-link="1">Email Sam</a></span></nav>
 <div class="cmp">
   <div class="card old"><span class="tag">Your ad now</span>
     <blockquote><p>We are hiring another RVT to add to our fast-paced team!</p><p>We are a progressive 3 doctor mixed animal practice that focuses on excellent patient care, top notch customer service, and a healthy workplace culture!!</p><p>We offer competitive pay, PTO, health insurance, paid maternity leave, employee discounts, and generous profit-sharing 401K plan.</p></blockquote>
@@ -99,7 +116,7 @@ Apply: send your resume by email or Facebook, or apply in person at 1401 E. Main
 </div>
 </section>
 
-<div class="offer">
+<div class="offer" id="offer">
 <h2>Want every opening done like this?</h2>
 <ul>
 <li>Every role you're hiring for, rewritten the same way from your own ads and website</li>
@@ -108,13 +125,14 @@ Apply: send your resume by email or Facebook, or apply in person at 1401 E. Main
 <li>Delivered within 3 days of purchase</li>
 </ul>
 <div class="price">$99 <small>one time, not a subscription</small></div>
-<a class="buy" id="buy" href="https://whop.com/checkout/plan_iwzuS6k2SgbPh" rel="noopener">Get all my openings rewritten</a>
+<div class="cta-row"><a class="buy" id="buy" href="https://whop.com/checkout/plan_iwzuS6k2SgbPh" rel="noopener">Get all my openings rewritten</a><a class="btn-reply" id="reply" href="mailto:sam@samsbench.com?subject=Job%20ad%20rewrite%20%E2%80%94%20Black%20Canyon%20%28e2zdyxgu%29&amp;body=Hi%20Sam%2C%0A%0AI%27m%20looking%20at%20the%20sample%20page%20for%20Black%20Canyon%20%28hiring/e2zdyxgu%29.%0A%0AQuestion%20or%20edit%20request%3A%0A">Ask Sam or request an edit &rarr;</a></div>
+<p class="reassure">Secure card / Apple Pay checkout via Whop (no account needed). After checkout, Sam emails your checkout address within 24 hours to confirm your open roles (rewrites delivered within 3 days) &mdash; or email <a href="mailto:sam@samsbench.com?subject=Job%20ad%20rewrite%20%E2%80%94%20Black%20Canyon%20%28e2zdyxgu%29&amp;body=Hi%20Sam%2C%0A%0AI%27m%20looking%20at%20the%20sample%20page%20for%20Black%20Canyon%20%28hiring/e2zdyxgu%29.%0A%0AQuestion%20or%20edit%20request%3A%0A" data-reply-link="1">sam@samsbench.com</a> first.</p>
   <p class="fine" style="margin:8px 0 6px;font-size:13px;line-height:1.45">Want a quick edit to this draft first, or prefer to confirm your open roles before paying? Just reply to my email.</p>
 <p class="fine">30-day full refund, no questions. Questions first? Just reply to my email.</p>
 <p class="fine" style="margin-top:6px">The ad above is yours to use either way.</p>
 </div>
 
-<footer>Made by Sam · <a href="https://samsbench.com/" rel="noopener">samsbench.com</a></footer>
+<footer>Made by Sam · <a href="https://samsbench.com/" rel="noopener">samsbench.com</a> &middot; <a href="mailto:sam@samsbench.com">sam@samsbench.com</a></footer>
 </div>
 <script>
 (function(){
@@ -144,6 +162,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.copy'), function(b){
   b.addEventListener('click', function(){ copyText(document.getElementById(b.getAttribute('data-for')).textContent, b); once('copy-hiring.' + TOKEN + '.' + b.getAttribute('data-for')); });
 });
 document.getElementById('buy').addEventListener('click', function(){ track('buy-hiring.' + TOKEN, true); });
+Array.prototype.forEach.call(document.querySelectorAll('#reply,[data-reply-link]'),function(el){el.addEventListener('click',function(){track('reply-hiring.'+TOKEN,true);});});
 })();
 </script>
 </body>

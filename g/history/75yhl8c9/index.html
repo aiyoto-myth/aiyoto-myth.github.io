@@ -47,9 +47,26 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Time
 .how{font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--soft);margin-top:22px}
 footer{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--soft);margin-top:26px;text-align:center}
 @media (max-width:520px){.page{padding:22px 16px 18px 22px}.cover h1{font-size:27px}.story{font-size:17px}.cover{padding-top:44px;padding-bottom:44px}}
-</style></head>
+
+/* g-conv-v2 */
+.jumpbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin:12px 0 16px;font:14px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;overflow-wrap:anywhere}
+.jumpbar .jmeta{color:var(--soft)}
+.jumpbar .jlinks{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.jumpbar a{color:var(--acc);font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 8px}
+.cta-row #buy,.cta-row #reply{margin:0;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn-reply{border:2px solid var(--acc);background:transparent;color:var(--acc);border-radius:10px;padding:11px 18px;font:700 16px/1.25 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.btn-reply:hover{opacity:.85}
+.reassure{font:13.5px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--soft);margin:10px 0 8px;overflow-wrap:anywhere}
+.reassure a,footer a{color:var(--acc)}
+footer{overflow-wrap:anywhere}
+@media (max-width:560px){.cta-row{flex-direction:column;align-items:stretch}#buy,#reply,.cta-row #buy,.cta-row #reply{display:block!important;width:100%!important;text-align:center!important;min-height:48px;box-sizing:border-box}.jumpbar{padding:9px 11px;font-size:13.5px}}
+.book,.page,.src,.tx,.offer,.how{overflow-wrap:anywhere}@media (max-width:520px){.book{min-height:auto}}
+</style><!-- g-conv-v2 -->
+</head>
 <body><div class="wrap">
 <p class="kicker">A sample keepsake made for St. Mary Magdalene Catholic Church</p>
+<nav class="jumpbar" aria-label="Quick actions"><span class="jmeta">Free sample below &middot; Full package $390 one time</span><span class="jlinks"><a href="#offer">See package &amp; checkout &darr;</a><a href="mailto:sam@samsbench.com?subject=Newspaper%20keepsake%20%E2%80%94%20St.%20Mary%20Magdalene%20Catholic%20Church%20%2875yhl8c9%29&amp;body=Hi%20Sam%2C%0A%0AI%27m%20looking%20at%20the%20sample%20page%20for%20St.%20Mary%20Magdalene%20Catholic%20Church%20%28history/75yhl8c9%29.%0A%0AQuestion%20or%20edit%20request%3A%0A" data-reply-link="1">Email Sam</a></span></nav>
 <div class="book" id="book">
 <section class="page cover on" data-n="1">
 <div class="est">Founded 1927</div>
@@ -184,20 +201,22 @@ footer{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
 </section>
 </div>
 <div class="nav"><button id="prev" disabled>&larr; Back</button><span class="pg" id="pg">1 / 12</span><button id="next">Next &rarr;</button></div>
-<div class="offer">
+<div class="offer" id="offer">
 <h3>The full edition: 40 pages</h3>
 <p style="margin:0">The full book picks up where this sample stops: more of the 160-plus articles we found that mention the parish, from the 1951 blessing of its recreation hall to the 1960s.</p>
 <ul>
 <li>More clippings, each with the scan, a clean transcription and the Library of Congress link</li>
 <li>A printable PDF, ready for the anniversary dinner, the program or the website</li>
 <li>Your own photos and stories from 1963 to today laid out in the same style &mdash; send them by email</li>
+<li>Delivered as a print-ready PDF within 2&ndash;3 business days after you confirm any added photos</li>
 </ul>
-<a class="btn" id="buy" href="https://whop.com/checkout/plan_fgfdTgUSCQZEC" rel="noopener">Order the full edition &mdash; $390</a>
+<div class="cta-row"><a class="btn" id="buy" href="https://whop.com/checkout/plan_fgfdTgUSCQZEC" rel="noopener">Order the full edition &mdash; $390</a><a class="btn-reply" id="reply" href="mailto:sam@samsbench.com?subject=Newspaper%20keepsake%20%E2%80%94%20St.%20Mary%20Magdalene%20Catholic%20Church%20%2875yhl8c9%29&amp;body=Hi%20Sam%2C%0A%0AI%27m%20looking%20at%20the%20sample%20page%20for%20St.%20Mary%20Magdalene%20Catholic%20Church%20%28history/75yhl8c9%29.%0A%0AQuestion%20or%20edit%20request%3A%0A">Ask Sam or request an edit &rarr;</a></div>
+<p class="reassure">Secure card / Apple Pay checkout via Whop (no account needed). After checkout, Sam emails your checkout address within 24 hours to confirm details and photos (full edition delivered within 2–3 business days) &mdash; or email <a href="mailto:sam@samsbench.com?subject=Newspaper%20keepsake%20%E2%80%94%20St.%20Mary%20Magdalene%20Catholic%20Church%20%2875yhl8c9%29&amp;body=Hi%20Sam%2C%0A%0AI%27m%20looking%20at%20the%20sample%20page%20for%20St.%20Mary%20Magdalene%20Catholic%20Church%20%28history/75yhl8c9%29.%0A%0AQuestion%20or%20edit%20request%3A%0A" data-reply-link="1">sam@samsbench.com</a> first.</p>
   <p class="soft" style="margin:8px 0 0;font-size:14px;line-height:1.45">Want to check what other years we found or share your own photos first? Just reply to my email.</p>
 <p class="soft" style="margin:8px 0 0;font-size:14px">One-time payment, no subscription. 30-day full refund, no questions. Questions? Just reply to my email.</p>
 </div>
 <div class="how"><b>How this was made.</b> Every clipping comes from Chronicling America, the Library of Congress&rsquo;s free archive of digitized newspapers; the links open the original page so you can check each one. The text under each clipping was copied out from the scan and checked against it by eye; a <span class="q">[?]</span> marks a word the scan doesn&rsquo;t let us read for sure. The one-line note above each clipping is ours. This is an independent project, not made by or for St. Mary Magdalene Catholic Church&rsquo;s officers, and uses no logos.</div>
-<footer>Made by Sam &middot; samsbench.com</footer>
+<footer>Made by Sam &middot; samsbench.com &middot; <a href="mailto:sam@samsbench.com">sam@samsbench.com</a></footer>
 </div>
 <script>
 (function(){
@@ -226,7 +245,22 @@ footer{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
     setTimeout(function(){ busy = false; go(); }, 900);
   }
   ping('g/history/75yhl8c9', false);
-  var b = document.getElementById('buy'); if (b) b.addEventListener('click', function(){ ping('buy-history.75yhl8c9', true); });
+  var b = document.getElementById('buy');
+  if (b) b.addEventListener('click', function(ev){
+    var href = this.getAttribute('href');
+    if (href && !(ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || ev.button !== 0) && this.getAttribute('target') !== '_blank') {
+      ev.preventDefault();
+      if (!/[?&]via=selftest/.test(location.search)) {
+        try { var img = new Image(); img.src = 'https://familyformals.goatcounter.com/count?p=' + encodeURIComponent('buy-history.75yhl8c9') + '&t=' + encodeURIComponent('buy-history.75yhl8c9') + '&e=true&rnd=' + Math.random().toString(36).slice(2); } catch(e){}
+      }
+      setTimeout(function(){ window.location.href = href; }, 350);
+    } else {
+      ping('buy-history.75yhl8c9', true);
+    }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#reply,[data-reply-link]'), function(el){
+    el.addEventListener('click', function(){ ping('reply-history.75yhl8c9', true); });
+  });
 })();
 </script>
 </body></html>

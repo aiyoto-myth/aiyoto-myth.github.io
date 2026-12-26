@@ -4,7 +4,88 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Free PDF Accessibility Checker (ADA Title II &amp; PDF/UA) — AccessPDF by Sam's Bench</title>
-  <meta name="description" content="Free 100% browser-local PDF accessibility checker. Instantly verify /StructTreeRoot tags, /Lang, /Title, scanned image-only risk, and dead non-fillable forms for ADA Title II (April 26, 2027) and PDF/UA compliance without uploading files.">
+  <meta name="description" content="Free 100% browser-local PDF accessibility checker. Instantly verify /StructTreeRoot tags, /Lang, /Title, scanned image-only risk, and dead non-fillable forms for ADA Title II (April 24, 2026 &amp; April 26, 2027) and PDF/UA compliance without uploading files.">
+  <link rel="canonical" href="https://samsbench.com/pdf-accessibility-checker/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D4ED8'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-size='12' font-weight='800' fill='%23fff'%3EPDF%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sam's Bench">
+  <meta property="og:url" content="https://samsbench.com/pdf-accessibility-checker/">
+  <meta property="og:title" content="Free PDF Accessibility Checker (ADA Title II &amp; PDF/UA) — AccessPDF">
+  <meta property="og:description" content="Free 100% browser-local PDF accessibility pre-check. Verify /StructTreeRoot tags, /Lang, /Title, scanned OCR risk, and non-fillable dead forms in 1 second with zero uploads.">
+  <meta property="og:image" content="https://samsbench.com/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free PDF Accessibility Checker (ADA Title II &amp; PDF/UA) — AccessPDF">
+  <meta name="twitter:description" content="100% browser-local PDF accessibility pre-checker for ADA Title II &amp; PDF/UA. Zero file uploads.">
+  <meta name="twitter:image" content="https://samsbench.com/img/og.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AccessPDF & WCAG Client Auditor",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web, Chrome, WordPress",
+        "url": "https://samsbench.com/pdf-accessibility-checker/",
+        "description": "Browser-local PDF accessibility structural pre-checker and Chrome/WordPress auditing toolkit for ADA Title II, WCAG 2.1 AA, and PDF/UA readiness.",
+        "offers": [
+          { "@type": "Offer", "name": "Free Browser-Local Web Checker", "price": "0", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "AccessPDF Pro Monthly", "price": "29", "priceCurrency": "USD", "url": "https://whop.com/checkout/plan_8biXE5HdN2B7V" },
+          { "@type": "Offer", "name": "AccessPDF Pro Annual", "price": "249", "priceCurrency": "USD", "url": "https://whop.com/checkout/plan_Vxk2kMZMlfjJq" },
+          { "@type": "Offer", "name": "Agency Compliance Suite (AccessPDF Pro + ConsentProof Pro)", "price": "45", "priceCurrency": "USD", "url": "https://whop.com/checkout/plan_wAlg1iEr8qSbG" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When are the ADA Title II PDF accessibility compliance deadlines?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under the DOJ ADA Title II web and mobile accessibility rule, state and local governments serving populations of 50,000 or more must meet WCAG 2.1 Level AA (including covered public PDFs) by April 24, 2026. Public entities serving populations under 50,000 and special district governments have until April 26, 2027."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is /StructTreeRoot tagging and why do untagged PDFs fail accessibility?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "/StructTreeRoot is the PDF dictionary that stores the logical document tag tree (headings, paragraphs, lists, tables, reading order, and figure alt text). Without /StructTreeRoot and /MarkInfo /Marked true, screen readers cannot navigate headings, announce table headers, or reliably follow multi-column reading order."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does AccessPDF detect scanned image-only PDFs that require OCR?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AccessPDF inflates non-image PDF streams locally in your browser and counts real text operators (BT, Tj, TJ) strictly outside image binary payloads. If a PDF embeds page images with virtually zero selectable text operators, it flags SCANNED_IMAGE_ONLY so you know OCR plus re-tagging is required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a non-fillable dead form PDF and how can it be fixed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A dead form is an intake, application, consent, or registration PDF that draws visual underscore lines or boxes without interactive /AcroForm /Widget fields. Keyboard and screen-reader users cannot type into it. You can remediate it by adding tagged, keyboard-navigable AcroForm fields with /TU tooltips or rebuilding it as an accessible HTML form."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is covered in fixed-price PDF/UA remediation packs ($149 and $399)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Starter Pack ($149 for 1-5 digital English PDFs up to 30 total pages) and Agency Batch ($399 for 6-15 digital English PDFs up to 100 total pages) cover semantic PDF/UA tagging, logical reading order, /Lang, /Title, /DisplayDocTitle, and independent veraPDF validation. Scanned image-only OCR, encrypted files, handwritten forms, STEM/math equations, and batches over 15 files or 100 pages are scoped individually via inquiry."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script data-goatcounter="https://familyformals.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <style>
     :root {
       --ink: #0F172A;
@@ -23,6 +104,7 @@
       --amber-soft: #FEF3C7;
       --green: #15803D;
       --green-soft: #DCFCE7;
+      --wl-accent: #1D4ED8;
     }
     * { box-sizing: border-box; }
     body {
@@ -65,9 +147,10 @@
     }
     .nav-links {
       display: flex;
-      gap: 18px;
+      gap: 16px;
       font-size: 13px;
       align-items: center;
+      flex-wrap: wrap;
     }
     .nav-links a {
       color: #CBD5E1;
@@ -78,13 +161,27 @@
     .wrap {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 32px 20px 64px;
+      padding: 28px 20px 64px;
     }
+    .activate-banner {
+      background: #ECFDF5;
+      border: 2px solid #10B981;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .activate-banner h2 { margin: 0 0 4px; font-size: 17px; color: #065F46; }
+    .activate-banner p { margin: 0; font-size: 13.5px; color: #064E3B; }
     .hero {
       display: grid;
-      grid-template-columns: 1.2fr 1fr;
+      grid-template-columns: 1.15fr 1fr;
       gap: 28px;
-      align-items: center;
+      align-items: start;
       margin-bottom: 28px;
     }
     .eyebrow {
@@ -114,7 +211,7 @@
     .trust-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       font-size: 12.5px;
       color: var(--muted);
     }
@@ -126,11 +223,13 @@
       font-weight: 600;
       color: var(--ink-2);
     }
+    .drop-col { display: flex; flex-direction: column; gap: 10px; }
     .drop-card {
+      display: block;
       background: var(--surface);
       border: 2px dashed #94A3B8;
       border-radius: 12px;
-      padding: 32px 24px;
+      padding: 28px 22px;
       text-align: center;
       cursor: pointer;
       transition: border-color 0.15s ease, background 0.15s ease;
@@ -140,9 +239,9 @@
       background: var(--cobalt-soft);
     }
     .drop-icon {
-      width: 48px;
-      height: 48px;
-      margin: 0 auto 12px;
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 10px;
       border-radius: 10px;
       background: var(--ink);
       color: #FFFFFF;
@@ -153,42 +252,120 @@
       font-size: 14px;
       letter-spacing: 0.04em;
     }
-    .drop-title {
-      font-size: 16px;
+    .drop-title { font-size: 16px; font-weight: 700; margin-bottom: 5px; }
+    .drop-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .sample-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+    }
+    .sample-box-label {
+      font-size: 11.5px;
       font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .drop-sub {
-      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       color: var(--muted);
-      margin-bottom: 14px;
+      margin-bottom: 8px;
     }
+    .sample-btns { display: flex; flex-wrap: wrap; gap: 8px; }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 10px 16px;
+      padding: 9px 15px;
       border-radius: 7px;
       font-size: 13.5px;
       font-weight: 600;
       border: 1px solid transparent;
       cursor: pointer;
       text-decoration: none;
+      line-height: 1.25;
     }
+    .btn-sm { padding: 7px 11px; font-size: 12.5px; }
     .btn-primary { background: var(--cobalt); color: #FFFFFF; }
     .btn-primary:hover { background: var(--cobalt-dark); }
     .btn-secondary { background: var(--surface); color: var(--ink); border-color: #CBD5E1; }
     .btn-secondary:hover { background: #F1F5F9; }
     .btn-teal { background: var(--teal); color: #FFFFFF; }
     .btn-teal:hover { background: #115E59; }
+    .btn-dark { background: var(--ink); color: #FFFFFF; }
+    .btn-dark:hover { background: #1E293B; }
+    .btn-danger-soft { background: #FEF2F2; color: var(--red); border-color: #FECACA; }
+    .btn-danger-soft:hover { background: #FEE2E2; }
+    .btn-green-soft { background: #F0FDF4; color: var(--green); border-color: #BBF7D0; }
+    .btn-green-soft:hover { background: #DCFCE7; }
     .hidden { display: none !important; }
 
-    /* Results */
-    .results-section {
-      margin-top: 8px;
-      margin-bottom: 36px;
+    /* White-Label Header & Unlock Bar */
+    .wl-report-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--wl-accent);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
+    .wl-agency-title { font-size: 20px; font-weight: 800; color: var(--wl-accent); }
+    .wl-report-meta { font-size: 12.5px; color: var(--muted); }
+    .wl-bar {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .wl-bar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .wl-bar-head strong { font-size: 14px; color: #1E3A8A; }
+    .wl-bar-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .input-sm {
+      padding: 8px 11px;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      font-size: 13px;
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+    .wl-msg { font-size: 12.5px; margin-top: 7px; font-weight: 600; }
+    .wl-msg.ok { color: var(--green); }
+    .wl-msg.err { color: var(--red); }
+
+    /* Contextual Dual CTA Strip */
+    .dual-cta-strip {
+      background: linear-gradient(135deg, #0F172A, #1E293B);
+      color: #F8FAFC;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    .dual-cta-box {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .dual-cta-box h3 { margin: 0 0 4px; font-size: 14.5px; color: #FFFFFF; }
+    .dual-cta-box p { margin: 0 0 10px; font-size: 12.5px; color: #CBD5E1; }
+
+    /* Results */
+    .results-section { margin-top: 8px; margin-bottom: 36px; }
     .results-bar {
       display: flex;
       justify-content: space-between;
@@ -216,11 +393,7 @@
       letter-spacing: 0.05em;
       color: var(--muted);
     }
-    .kpi-val {
-      font-size: 26px;
-      font-weight: 800;
-      margin-top: 3px;
-    }
+    .kpi-val { font-size: 26px; font-weight: 800; margin-top: 3px; }
     .kpi-val.pass { color: var(--green); }
     .kpi-val.warn { color: var(--amber); }
     .kpi-val.fail { color: var(--red); }
@@ -244,16 +417,8 @@
       flex-wrap: wrap;
       margin-bottom: 14px;
     }
-    .report-name {
-      font-size: 18px;
-      font-weight: 800;
-      word-break: break-word;
-    }
-    .report-meta {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .report-name { font-size: 18px; font-weight: 800; word-break: break-word; }
+    .report-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
     .pill {
       display: inline-block;
       padding: 4px 11px;
@@ -265,6 +430,7 @@
     .pill-pass { background: var(--green-soft); color: var(--green); }
     .pill-warn, .pill-encrypted { background: var(--amber-soft); color: var(--amber); }
     .pill-fail, .pill-unreachable { background: var(--red-soft); color: var(--red); }
+    .pill-blue { background: #DBEAFE; color: #1E40AF; }
     .check-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -280,12 +446,7 @@
     .check-cell.ok { background: #F0FDF4; border-color: #BBF7D0; }
     .check-cell.bad { background: #FEF2F2; border-color: #FECACA; }
     .check-cell.warn { background: #FFFBEB; border-color: #FDE68A; }
-    .check-k {
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
+    .check-k { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
     .check-v {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12.5px;
@@ -294,11 +455,7 @@
       color: var(--ink);
       word-break: break-word;
     }
-    .issue-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
+    .issue-table { width: 100%; border-collapse: collapse; font-size: 13px; }
     .issue-table th {
       text-align: left;
       background: #F1F5F9;
@@ -306,35 +463,13 @@
       border-bottom: 1px solid #CBD5E1;
       font-size: 12px;
     }
-    .issue-table td {
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
+    .issue-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
 
-    /* Ecosystem & Pricing */
-    .section-title {
-      font-size: 22px;
-      margin: 36px 0 8px;
-      letter-spacing: -0.02em;
-    }
-    .section-sub {
-      margin: 0 0 18px;
-      color: var(--ink-2);
-      font-size: 14px;
-    }
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-    .three-col {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-bottom: 32px;
-    }
+    /* Ecosystem, Calculator & Comparison */
+    .section-title { font-size: 22px; margin: 36px 0 8px; letter-spacing: -0.02em; }
+    .section-sub { margin: 0 0 18px; color: var(--ink-2); font-size: 14px; }
+    .two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 24px; }
+    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -344,15 +479,153 @@
       flex-direction: column;
     }
     .card.featured {
-      border-color: var(--teal);
+      border: 2px solid var(--teal);
       box-shadow: 0 4px 18px rgba(15, 118, 110, 0.08);
     }
     .card h3 { margin: 0 0 6px; font-size: 17px; }
     .card p { margin: 0 0 12px; color: var(--ink-2); font-size: 13.5px; }
-    .price-big { font-size: 28px; font-weight: 800; margin: 6px 0 10px; }
+    .price-big { font-size: 28px; font-weight: 800; margin: 4px 0 8px; }
     .price-big span { font-size: 13px; font-weight: 500; color: var(--muted); }
     .feat-list { margin: 0 0 16px; padding-left: 18px; font-size: 13px; color: var(--ink-2); flex: 1; }
     .feat-list li { margin-bottom: 5px; }
+    .btn-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .sub-link-note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+    .sub-link-note a { color: var(--cobalt); font-weight: 600; text-decoration: none; }
+    .sub-link-note a:hover { text-decoration: underline; }
+
+    /* Calculator */
+    .calc-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .calc-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-2);
+      margin-bottom: 4px;
+    }
+    .calc-field input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #CBD5E1;
+      border-radius: 7px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .scope-checks {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .scope-checks-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-2);
+      margin-bottom: 8px;
+    }
+    .scope-check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+    .scope-check-item:last-child { margin-bottom: 0; }
+    .calc-result {
+      background: #F0FDF4;
+      border: 1px solid #86EFAC;
+      border-radius: 9px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .calc-result.out-of-scope {
+      background: #FFFBEB;
+      border-color: #FCD34D;
+    }
+    .calc-result h3 { margin: 0 0 4px; font-size: 16px; }
+    .calc-result p { margin: 0; font-size: 13px; color: var(--ink-2); max-width: 560px; }
+
+    /* Inquiry Drawer */
+    .inquiry-drawer {
+      background: #F8FAFC;
+      border: 2px solid var(--cobalt);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-top: 16px;
+    }
+    .inquiry-drawer h3 { margin: 0 0 6px; font-size: 16px; }
+    .inquiry-drawer textarea {
+      width: 100%;
+      min-height: 130px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      padding: 10px 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: 7px;
+      margin: 10px 0;
+      background: #FFFFFF;
+    }
+
+    /* Comparison Table */
+    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 24px; }
+    .cmp-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 680px; }
+    .cmp-table th, .cmp-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .cmp-table th { background: #F1F5F9; font-size: 12px; font-weight: 800; color: var(--ink); }
+    .cmp-table tr:last-child td { border-bottom: none; }
+    .cmp-table tr.highlight td { background: #EFF6FF; font-weight: 600; }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+    .faq-list details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 13px 16px;
+    }
+    .faq-list summary {
+      font-weight: 700;
+      font-size: 14.5px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .faq-list p { margin: 10px 0 0; font-size: 13.5px; color: var(--ink-2); }
+
+    /* Cross-Sell Stack */
+    .stack-card {
+      background: linear-gradient(135deg, #0B1220, #152238);
+      color: #F8FAFC;
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .stack-card h2 { margin: 0 0 6px; font-size: 19px; color: #FFFFFF; }
+    .stack-card p { margin: 0; font-size: 13.5px; color: #CBD5E1; max-width: 620px; }
+
     .privacy-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -370,8 +643,9 @@
       font-size: 12.5px;
       color: var(--muted);
     }
+    footer a { color: var(--cobalt); text-decoration: none; font-weight: 600; }
     @media (max-width: 820px) {
-      .hero, .two-col, .three-col, .summary-strip, .check-grid { grid-template-columns: 1fr; }
+      .hero, .two-col, .three-col, .summary-strip, .check-grid, .dual-cta-strip, .calc-grid { grid-template-columns: 1fr; }
     }
     @media print {
       .topbar, .hero, .no-print, footer { display: none !important; }
@@ -387,12 +661,26 @@
       <nav class="nav-links">
         <a href="#tools">Chrome &amp; WordPress</a>
         <a href="#pricing">PDF Remediation</a>
-        <a href="#privacy">Privacy</a>
+        <a href="#compare">Compare</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://samsbench.com/consent-pixel-auditor/?via=cross_accesspdf">ConsentProof</a>
+        <a href="https://samsbench.com/">All Tools</a>
       </nav>
     </div>
   </header>
 
   <main id="top" class="wrap">
+    <section id="activate" class="activate-banner hidden no-print" aria-live="polite">
+      <div>
+        <h2>Purchase Confirmed — Unlock AccessPDF Pro Now</h2>
+        <p>Your Whop checkout email unlocks White-Label Web Reports right now below (even while Chrome Web Store review finishes) and activates Pro inside the Chrome Side Panel once installed.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="copyActivateStepsBtn" class="btn btn-teal btn-sm" type="button">Copy Chrome Activation Steps</button>
+        <a class="btn btn-primary btn-sm" href="#whitelabelBar" id="jumpWlBtn">Unlock Web White-Label Below</a>
+      </div>
+    </section>
+
     <section class="hero">
       <div>
         <div class="eyebrow">ADA Title II: Apr 24, 2026 (&ge;50k) &middot; Apr 26, 2027 (&lt;50k, <span id="adaDays">--</span>d left)</div>
@@ -405,22 +693,83 @@
         </div>
       </div>
 
-      <label id="dropZone" class="drop-card" for="pdfFileInput">
-        <div class="drop-icon">PDF</div>
-        <div class="drop-title">Drop PDF files here to inspect</div>
-        <div class="drop-sub">Select one or multiple <code>.pdf</code> files. Nothing is uploaded to any server.</div>
-        <span class="btn btn-primary">Choose PDF File(s)</span>
-        <input id="pdfFileInput" type="file" accept=".pdf,application/pdf" multiple hidden>
-      </label>
+      <div class="drop-col">
+        <label id="dropZone" class="drop-card" for="pdfFileInput">
+          <div class="drop-icon">PDF</div>
+          <div class="drop-title">Drop PDF files here to inspect</div>
+          <div class="drop-sub">Select one or multiple <code>.pdf</code> files. Nothing is uploaded to any server.</div>
+          <span class="btn btn-primary">Choose PDF File(s)</span>
+          <input id="pdfFileInput" type="file" accept=".pdf,application/pdf" multiple hidden>
+        </label>
+        <div class="sample-box no-print">
+          <div class="sample-box-label">No PDF handy? Try an instant in-browser sample (zero network):</div>
+          <div class="sample-btns">
+            <button id="sampleFailBtn" class="btn btn-danger-soft btn-sm" type="button">Try Failing Clinic Form (Untagged + Dead Form)</button>
+            <button id="samplePassBtn" class="btn btn-green-soft btn-sm" type="button">Try Passing PDF/UA Sample</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="resultsSection" class="results-section hidden">
+      <div id="wlReportHeader" class="wl-report-header hidden">
+        <div>
+          <div id="wlAgencyDisplay" class="wl-agency-title">Agency PDF Accessibility Report</div>
+          <div class="wl-report-meta">Automated Structural Pre-Check &middot; Generated <span id="wlReportDate"></span></div>
+        </div>
+        <span class="pill pill-blue">White-Label Client Export</span>
+      </div>
+
       <div class="results-bar no-print">
         <h2 style="margin:0;font-size:20px;">Instant PDF Accessibility Audit</h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button id="printBtn" class="btn btn-secondary" type="button">Print / Save PDF Report</button>
           <button id="csvBtn" class="btn btn-secondary" type="button">Export CSV</button>
-          <a id="autoFixCta" class="btn btn-teal hidden" href="#">Email Failed PDFs for Remediation Quote</a>
+          <button id="clearResultsBtn" class="btn btn-secondary" type="button">Clear</button>
+          <a id="autoFixCta" class="btn btn-teal hidden" href="#pricing">Get Remediation Quote for Failed PDFs</a>
+        </div>
+      </div>
+
+      <!-- White-Label Unlock Bar -->
+      <div id="whitelabelBar" class="wl-bar no-print">
+        <div class="wl-bar-head">
+          <strong>White-Label Client Report Unlock (Pro &amp; Agency Suite)</strong>
+          <span style="font-size:12px;color:#1E40AF;">Works today in-browser for $29/mo, $249/yr &amp; $45/mo Suite buyers</span>
+        </div>
+        <div id="wlLockedControls" class="wl-bar-row">
+          <input id="wlEmailInput" class="input-sm" type="email" placeholder="Enter Whop checkout email..." style="min-width:240px;flex:1;">
+          <button id="wlVerifyBtn" class="btn btn-primary btn-sm" type="button">Unlock White-Label</button>
+          <a class="btn btn-secondary btn-sm track-checkout" data-plan="accesspdf-pro-monthly" href="https://whop.com/checkout/plan_8biXE5HdN2B7V" target="_blank" rel="noopener noreferrer">Get Pro ($29/mo)</a>
+        </div>
+        <div id="wlUnlockedControls" class="wl-bar-row hidden">
+          <input id="wlAgencyInput" class="input-sm" type="text" placeholder="Your Agency / Consultancy Name" style="min-width:220px;flex:1;">
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#1E3A8A;">
+            Accent
+            <input id="wlAccentInput" type="color" value="#1D4ED8" style="width:34px;height:30px;border:1px solid #CBD5E1;border-radius:5px;padding:2px;background:#fff;cursor:pointer;">
+          </label>
+          <button id="wlApplyBrandBtn" class="btn btn-teal btn-sm" type="button">Apply Branding</button>
+          <button id="wlResetBtn" class="btn btn-secondary btn-sm" type="button">Sign Out</button>
+        </div>
+        <div id="wlMsg" class="wl-msg hidden" role="status"></div>
+      </div>
+
+      <!-- Contextual Dual-CTA Strip (shown when failing PDFs >= 1) -->
+      <div id="failingCtaStrip" class="dual-cta-strip hidden no-print">
+        <div class="dual-cta-box">
+          <h3>Deliver White-Label Client Audits</h3>
+          <p>Export unbranded HTML/Print-PDF reports here &amp; crawl up to 50 linked PDFs per page in Chrome Side Panel.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn btn-primary btn-sm track-checkout" data-plan="accesspdf-pro-monthly-strip" href="https://whop.com/checkout/plan_8biXE5HdN2B7V" target="_blank" rel="noopener noreferrer">AccessPDF Pro ($29/mo)</a>
+            <a class="btn btn-teal btn-sm track-checkout" data-plan="agency-suite-strip" href="https://whop.com/checkout/plan_wAlg1iEr8qSbG" target="_blank" rel="noopener noreferrer">Agency Suite ($45/mo)</a>
+          </div>
+        </div>
+        <div class="dual-cta-box">
+          <h3 id="failingFixHeading">Have Us Fix These PDFs to veraPDF-Verified PDF/UA</h3>
+          <p>Fixed-price Starter ($149) &amp; Agency Batch ($399) remediation packs with independent veraPDF verification &amp; 30-day refund.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="scrollToCalcBtn" class="btn btn-secondary btn-sm" type="button">Open Pre-Filled Quote Calculator</button>
+            <button id="openInquiryFromStripBtn" class="btn btn-secondary btn-sm" type="button">Copy / Gmail Inquiry Summary</button>
+          </div>
         </div>
       </div>
 
@@ -435,58 +784,252 @@
     </section>
 
     <section id="tools" class="no-print">
-      <h2 class="section-title">Audit Entire Websites &amp; WordPress Media Libraries Automatically</h2>
-      <p class="section-sub">Checking one PDF at a time is great for spot checks. Use our free browser extension and WordPress plugin to uncover every hidden non-compliant PDF across an entire site.</p>
+      <h2 class="section-title">Audit Entire Websites, WordPress Libraries &amp; CI Pipelines Automatically</h2>
+      <p class="section-sub">Spot-check PDFs here for free, or deploy our Chrome Extension, GPLv2+ WordPress Plugin, and MIT CLI across client sites.</p>
       <div class="two-col">
-        <div class="card">
+        <div class="card featured">
           <h3>Chrome Extension: AccessPDF &amp; WCAG Client Auditor</h3>
           <p>Runs locally in Chrome Side Panel (zero DOM overlays). Audits live web pages with <strong>axe-core WCAG 2.1 AA</strong> AND inspects linked <code>.pdf</code> files in one click.</p>
           <ul class="feat-list">
-            <li>Free: single-page WCAG 2.1 AA + first 5 linked PDFs + summary report</li>
-            <li>Pro ($29/mo): up to 50 linked PDFs per page + unbranded white-label HTML/Print/CSV reports</li>
+            <li><strong>Free:</strong> single-page WCAG 2.1 AA + first 5 linked PDFs + summary report</li>
+            <li><strong>Pro ($29/mo or $249/yr — save $99):</strong> up to 50 linked PDFs per page + unbranded white-label HTML/Print/CSV reports (also unlocks web white-label above immediately!)</li>
+            <li><strong>Agency Compliance Suite ($45/mo):</strong> unlocks BOTH AccessPDF Pro + ConsentProof Pro (save $13/mo)</li>
             <li>Minimal default permissions with optional per-origin cross-origin PDF access &mdash; 100% local parsing</li>
           </ul>
-          <a class="btn btn-primary" href="mailto:sam@samsbench.com?subject=Notify%20me%20when%20AccessPDF%20Chrome%20Extension%20launches">Notify Me on Launch</a>
+          <div class="btn-stack">
+            <a class="btn btn-primary btn-sm track-checkout" data-plan="accesspdf-pro-monthly" href="https://whop.com/checkout/plan_8biXE5HdN2B7V" target="_blank" rel="noopener noreferrer">Get AccessPDF Pro ($29/mo)</a>
+            <a class="btn btn-secondary btn-sm track-checkout" data-plan="accesspdf-pro-annual" href="https://whop.com/checkout/plan_Vxk2kMZMlfjJq" target="_blank" rel="noopener noreferrer">Annual ($249/yr &mdash; Save $99)</a>
+            <a class="btn btn-teal btn-sm track-checkout" data-plan="agency-suite" href="https://whop.com/checkout/plan_wAlg1iEr8qSbG" target="_blank" rel="noopener noreferrer">Agency Suite ($45/mo)</a>
+          </div>
+          <div class="sub-link-note">
+            Chrome Web Store: <a href="https://chromewebstore.google.com/detail/dfciaodklbjgbanombpaabbpfkgebmal" target="_blank" rel="noopener noreferrer">AccessPDF Listing (Pending Review)</a> &middot; 30-day refund on all plans (<a href="/refund/">Refunds</a>)
+          </div>
         </div>
         <div class="card">
-          <h3>WordPress Plugin: AccessPDF Media Library Auditor</h3>
-          <p>Scans uploaded PDFs in your WordPress Media Library directly inside PHP &mdash; adds a compliance dashboard under <strong>Media &rarr; PDF Accessibility</strong> with zero login wall.</p>
+          <h3>WordPress Plugin &amp; Open-Source MIT CLI</h3>
+          <p>Scan every uploaded PDF in your WordPress Media Library directly inside PHP (<strong>Media &rarr; PDF Accessibility</strong>) or enforce PDF accessibility in CI/CD via GitHub Actions.</p>
           <ul class="feat-list">
-            <li>100% free &amp; open-source GPLv2+ local Media Library scanner with batched AJAX (1,000+ PDF ready), full CSV &amp; printable HTML export</li>
-            <li>Zero license locks, zero external HTTP calls &mdash; submitting to WordPress.org</li>
+            <li><strong>WordPress Plugin (v1.0.2, GPLv2+):</strong> 100% free &amp; open-source local Media Library scanner with batched AJAX (1,000+ PDF ready), full CSV &amp; printable HTML export, zero license locks</li>
+            <li><strong>MIT CLI &amp; GitHub Action (<code>pdf-ua-precheck</code>):</strong> zero-dependency Node CLI for CI pipelines, agency build checks, and batch local folder audits</li>
+            <li>Zero external HTTP calls &mdash; safe for municipal, education, and clinic deployments</li>
           </ul>
-          <a class="btn btn-secondary" href="mailto:sam@samsbench.com?subject=AccessPDF%20WordPress%20Plugin%20Early%20Access">Request WordPress Plugin ZIP</a>
+          <div class="btn-stack">
+            <a class="btn btn-dark btn-sm" href="https://github.com/aiyoto-myth/accesspdf-wp-plugin/releases/download/v1.0.2/accesspdf-auditor-wp-1.0.2.zip" target="_blank" rel="noopener noreferrer">Download WordPress Plugin ZIP (v1.0.2)</a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/aiyoto-myth/accesspdf-wp-plugin" target="_blank" rel="noopener noreferrer">WP Plugin GitHub</a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/aiyoto-myth/pdf-ua-precheck" target="_blank" rel="noopener noreferrer">MIT CLI + GitHub Action</a>
+          </div>
+          <div class="sub-link-note">
+            Install in WP Admin via <strong>Plugins &rarr; Add New &rarr; Upload Plugin</strong>.
+          </div>
         </div>
       </div>
     </section>
 
     <section id="pricing" class="no-print">
-      <h2 class="section-title">Need Failing PDFs Fixed to PDF/UA?</h2>
-      <p class="section-sub">Manual PDF remediation agencies charge $5&ndash;$35 per page. While our Chrome &amp; WordPress plugins complete store review, we offer fixed-price veraPDF-verified PDF/UA remediation by email.</p>
-      <div class="two-col">
+      <h2 class="section-title">Instant PDF/UA Remediation Quote &amp; Scope Calculator</h2>
+      <p class="section-sub">Manual remediation agencies charge $5&ndash;$35 per page plus multi-week wait times. Check your batch scope below for instant fixed-price veraPDF-verified PDF/UA remediation or fillable dead-form conversion.</p>
+
+      <div class="calc-panel">
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="calcPdfs">Failing PDFs (files)</label>
+            <input id="calcPdfs" type="number" min="0" max="500" value="3">
+          </div>
+          <div class="calc-field">
+            <label for="calcPages">Total Pages</label>
+            <input id="calcPages" type="number" min="0" max="5000" value="18">
+          </div>
+          <div class="calc-field">
+            <label for="calcDeadForms">Dead Forms to Make Fillable</label>
+            <input id="calcDeadForms" type="number" min="0" max="100" value="0">
+          </div>
+          <div class="calc-field">
+            <label for="calcScanned">Scanned Image / Encrypted PDFs</label>
+            <input id="calcScanned" type="number" min="0" max="500" value="0">
+          </div>
+        </div>
+
+        <div class="scope-checks">
+          <div class="scope-checks-title">Honest Scope Check (Required for Instant Flat-Pack Checkout)</div>
+          <label class="scope-check-item">
+            <input type="checkbox" id="scopeDigital" checked>
+            <span><strong>English-only digital PDFs:</strong> files have selectable digital text (not image scans requiring OCR).</span>
+          </label>
+          <label class="scope-check-item">
+            <input type="checkbox" id="scopeNoMath" checked>
+            <span><strong>Standard business / clinic / civic layouts:</strong> no handwritten scans, complex STEM/math equations, or dense CAD blueprints.</span>
+          </label>
+          <label class="scope-check-item">
+            <input type="checkbox" id="scopeLimits" checked>
+            <span><strong>Within flat-pack limits:</strong> Starter Pack (1&ndash;5 PDFs, &le;30 pages) or Agency Batch (6&ndash;15 PDFs, &le;100 pages).</span>
+          </label>
+        </div>
+
+        <div id="calcResult" class="calc-result">
+          <div>
+            <h3 id="calcRecTitle">Recommended: PDF/UA Remediation Starter Pack &mdash; $149</h3>
+            <p id="calcRecDesc">Covers 1&ndash;5 digital PDFs (&le;30 pages total) with semantic tag tree, reading order, /Lang, /Title, and independent veraPDF validation report. 30-day full refund.</p>
+          </div>
+          <div id="calcActions" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+        </div>
+
+        <div id="deadFormAddon" class="calc-result hidden" style="margin-top:12px;background:#EFF6FF;border-color:#93C5FD;">
+          <div>
+            <h3 id="deadFormRecTitle">Add Fillable Dead-Form Conversion</h3>
+            <p id="deadFormRecDesc">Convert flat non-fillable intake/registration PDFs into keyboard-navigable interactive AcroForm fields with /TU tooltips.</p>
+          </div>
+          <div id="deadFormActions" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+        </div>
+
+        <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12.5px;color:var(--muted);">
+          <span>Have scanned PDFs, encrypted files, or a larger batch?</span>
+          <button id="toggleInquiryBtn" class="btn btn-secondary btn-sm" type="button">Open Custom Quote / Audit Summary Drawer</button>
+        </div>
+
+        <div id="inquiryDrawer" class="inquiry-drawer hidden">
+          <h3>Custom Scope Inquiry (No Silent Mailto)</h3>
+          <p style="margin:0 0 8px;font-size:13px;color:var(--ink-2);">Copy the pre-filled audit summary below into any email client, open it directly in Gmail Web, or use your default mail app. Please only attach public or blank templates (no PHI).</p>
+          <textarea id="inquiryText" readonly></textarea>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button id="copyInquiryBtn" class="btn btn-primary btn-sm" type="button">Copy Audit Summary</button>
+            <a id="gmailInquiryLink" class="btn btn-teal btn-sm" href="#" target="_blank" rel="noopener noreferrer">Open in Gmail Web</a>
+            <a id="mailtoInquiryLink" class="btn btn-secondary btn-sm" href="#">Default Mail App (mailto)</a>
+            <span id="copyInquiryStatus" style="font-size:12.5px;font-weight:700;color:var(--green);"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="three-col">
         <div class="card">
-          <h3>Single Document Pack (Up to 10 Pages)</h3>
-          <div class="price-big">$35<span> one-time</span></div>
-          <p>Digital PDFs (non-scanned) remediated to tagged PDF/UA with independent veraPDF check + human QA.</p>
+          <h3>PDF/UA Starter Pack</h3>
+          <div class="price-big">$149<span> one-time</span></div>
+          <p><strong>1&ndash;5 digital PDFs (&le;30 total pages).</strong> Fixed-price remediation to tagged PDF/UA with independent veraPDF pass report.</p>
           <ul class="feat-list">
-            <li>Semantic tag tree, reading order, /Lang &amp; /Title metadata</li>
-            <li>veraPDF PDF/UA validation report included</li>
-            <li>24&ndash;48h async email turnaround &middot; 30-day full refund</li>
+            <li>Semantic tag tree (H1&ndash;H6, lists, tables), logical reading order</li>
+            <li>/Lang, /Title, /DisplayDocTitle &amp; alt text structure</li>
+            <li>veraPDF PDF/UA validation report &middot; 30-day full refund</li>
           </ul>
-          <a class="btn btn-primary" href="mailto:sam@samsbench.com?subject=PDF%2FUA%20Remediation%20Quote%20(Up%20to%2010%20Pages)">Email Document for Free 1-Page Sample</a>
+          <a class="btn btn-primary track-checkout" data-plan="remediation-starter-149" href="https://whop.com/checkout/plan_bcModXLMOWy57" target="_blank" rel="noopener noreferrer">Order Starter Pack ($149)</a>
         </div>
 
         <div class="card featured">
-          <h3>Multi-Document / Agency Batch</h3>
-          <div class="price-big">$95<span> / up to 30 pages</span></div>
-          <p>For clinics, schools, municipalities &amp; web agencies preparing for ADA Title II deadlines (Apr 24, 2026 for populations &ge;50k; Apr 26, 2027 for &lt;50k &amp; special districts).</p>
+          <h3>PDF/UA Agency Batch</h3>
+          <div class="price-big">$399<span> one-time</span></div>
+          <p><strong>6&ndash;15 digital PDFs (&le;100 total pages).</strong> Built for agencies, clinics, schools &amp; municipalities facing ADA Title II deadlines.</p>
           <ul class="feat-list">
-            <li>Up to 30 pages across multiple digital PDFs</li>
-            <li>Interactive fillable form fields optional</li>
-            <li>Independent QA + veraPDF pass certificate &middot; 30-day refund</li>
+            <li>Up to 15 digital PDFs / 100 total pages remediated to PDF/UA</li>
+            <li>Per-document veraPDF pass certificate + executive summary</li>
+            <li>Priority async turnaround &middot; 30-day full refund</li>
           </ul>
-          <a class="btn btn-teal" href="mailto:sam@samsbench.com?subject=PDF%2FUA%20Batch%20Remediation%20Request">Request Batch Quote &amp; Sample</a>
+          <a class="btn btn-teal track-checkout" data-plan="remediation-agency-399" href="https://whop.com/checkout/plan_FmyawrEjsxEW8" target="_blank" rel="noopener noreferrer">Order Agency Batch ($399)</a>
         </div>
+
+        <div class="card">
+          <h3>Fillable Dead-Form Conversion</h3>
+          <div class="price-big">$99<span> (1 form) &middot; $179 (4)</span></div>
+          <p>Turn flat intake, consent, or registration PDFs with underscore lines into accessible, fillable AcroForm PDFs.</p>
+          <ul class="feat-list">
+            <li>Interactive keyboard-tabbed text, checkbox &amp; signature fields</li>
+            <li>Accessible field tooltips (<code>/TU</code>) &amp; clean tab order</li>
+            <li>Ready for patients &amp; clients to fill digitally &middot; 30-day refund</li>
+          </ul>
+          <div class="btn-stack">
+            <a class="btn btn-secondary btn-sm track-checkout" data-plan="deadform-1-99" href="https://whop.com/checkout/plan_OAnQZnvlyJRCu" target="_blank" rel="noopener noreferrer">1 Form ($99)</a>
+            <a class="btn btn-primary btn-sm track-checkout" data-plan="deadform-4-179" href="https://whop.com/checkout/plan_xrfq7JhaFXyhu" target="_blank" rel="noopener noreferrer">Up to 4 Forms ($179)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="no-print">
+      <h2 class="section-title">How AccessPDF Compares to PAC 2024, Acrobat Pro &amp; veraPDF</h2>
+      <p class="section-sub">Use AccessPDF to triage entire websites and PDF batches in seconds, then pair with veraPDF for final ISO 14289-1 sign-off.</p>
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Tool / Service</th>
+              <th>Platform &amp; Privacy</th>
+              <th>Website &amp; Bulk PDF Discovery</th>
+              <th>Dead Form &amp; OCR Triage</th>
+              <th>Pricing / Remediation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight">
+              <td><strong>AccessPDF (Web + Chrome + WP + CLI)</strong></td>
+              <td>Any OS / Browser &middot; 100% local, zero uploads</td>
+              <td>Yes &mdash; scans live webpage WCAG + up to 50 linked PDFs or 1,000+ WP Media PDFs</td>
+              <td>Yes &mdash; flags scanned image-only &amp; non-fillable dead forms in 1s</td>
+              <td>Free checker &amp; WP/CLI; Pro $29/mo ($249/yr); Flat packs $149 / $399</td>
+            </tr>
+            <tr>
+              <td><strong>PAC 2024</strong></td>
+              <td>Windows desktop only (local)</td>
+              <td>Single local PDF at a time (no webpage crawler)</td>
+              <td>Deep Matterhorn Protocol checks; no dead-form UX triage</td>
+              <td>Free desktop validator; no remediation service</td>
+            </tr>
+            <tr>
+              <td><strong>Adobe Acrobat Pro</strong></td>
+              <td>Windows / macOS desktop app</td>
+              <td>Single file or Action Wizard batch on local disk</td>
+              <td>Built-in Accessibility Checker &amp; manual tag editor</td>
+              <td>~$20&ndash;$24/mo seat; steep manual remediation time</td>
+            </tr>
+            <tr>
+              <td><strong>veraPDF</strong></td>
+              <td>Java CLI / desktop (local)</td>
+              <td>Local batch CLI (no web crawl or WCAG HTML audit)</td>
+              <td>Gold-standard full ISO 14289-1 PDF/UA validation</td>
+              <td>Free open-source validator (we run it on every remediation pack)</td>
+            </tr>
+            <tr>
+              <td><strong>Traditional Remediation Agencies</strong></td>
+              <td>File upload / manual quoting</td>
+              <td>Separate paid site audit</td>
+              <td>Manual quoting (3&ndash;7 day wait)</td>
+              <td>$5&ndash;$35 per page ($150&ndash;$1,050+ for 30 pages) vs. our $149 / $399 flat packs</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq" class="no-print">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>When are the ADA Title II PDF accessibility deadlines (April 24, 2026 &amp; April 26, 2027)?</summary>
+          <p>Under the DOJ ADA Title II web and mobile accessibility rule, state and local governments serving populations of 50,000 or more must comply with WCAG 2.1 Level AA (including covered public PDFs) by <strong>April 24, 2026</strong>. Entities serving populations under 50,000 and special district governments must comply by <strong>April 26, 2027</strong>.</p>
+        </details>
+        <details>
+          <summary>What does <code>/StructTreeRoot</code> tagging mean, and why do untagged PDFs fail screen readers?</summary>
+          <p><code>/StructTreeRoot</code> is the internal PDF dictionary containing the logical tag tree (headings, paragraphs, lists, tables, reading order, and figure alt text). Without <code>/StructTreeRoot</code> and <code>/MarkInfo &lt;&lt; /Marked true &gt;&gt;</code>, screen readers cannot jump by headings, announce table headers, or reliably follow multi-column layouts.</p>
+        </details>
+        <details>
+          <summary>How does AccessPDF detect scanned image-only PDFs that require OCR?</summary>
+          <p>AccessPDF inflates non-image streams (including PDF 1.5+ <code>/ObjStm</code> object streams) locally inside your browser and counts real text operators (<code>BT</code>, <code>Tj</code>, <code>TJ</code>) strictly outside raw image binary payloads. When page images exist with virtually zero selectable text operators, it flags <code>SCANNED_IMAGE_ONLY</code>.</p>
+        </details>
+        <details>
+          <summary>What is a non-fillable "dead form" PDF and how do I fix it?</summary>
+          <p>A dead form is an intake, consent, or registration PDF that draws visual underscore lines or boxes without interactive <code>/AcroForm</code> <code>/Widget</code> fields. Keyboard and screen-reader users cannot type into it. Fix it by converting fields into tagged interactive AcroForm inputs with <code>/TU</code> tooltips ($99 for 1 form / $179 for up to 4 forms) or replacing it with an accessible HTML form.</p>
+        </details>
+        <details>
+          <summary>What is included in your fixed-price PDF/UA remediation packs ($149 / $399)?</summary>
+          <p>Our Starter Pack ($149 for 1&ndash;5 digital English PDFs, &le;30 total pages) and Agency Batch ($399 for 6&ndash;15 digital English PDFs, &le;100 total pages) include full semantic tagging, logical reading order, <code>/Lang</code>, <code>/Title</code>, <code>/DisplayDocTitle</code>, and an independent veraPDF validation pass report, backed by our <a href="/refund/">30-day full refund policy</a>. Scanned OCR PDFs, encrypted files, handwritten forms, STEM/math equations, and batches over 15 files or 100 pages are scoped individually via the inquiry drawer above.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="stack-card no-print">
+      <div>
+        <h2>Complete Client Compliance Stack: Accessibility + Privacy</h2>
+        <p>Auditing client sites for ADA Title II / WCAG PDF accessibility? Pair AccessPDF with <strong>ConsentProof</strong> (Google Consent Mode v2 <code>gcs</code>/<code>gcd</code>, 3-State Diff Evidence Matrix &amp; pixel/cookie audit). Get BOTH Pro Chrome extensions + white-label reports in the <strong>Agency Compliance Suite for $45/mo (save $13/mo)</strong>.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-teal track-checkout" data-plan="agency-suite-stack" href="https://whop.com/checkout/plan_wAlg1iEr8qSbG" target="_blank" rel="noopener noreferrer">Get Agency Suite ($45/mo)</a>
+        <a class="btn btn-secondary" href="https://samsbench.com/consent-pixel-auditor/?via=cross_accesspdf">Open ConsentProof Decoder &rarr;</a>
       </div>
     </section>
 
@@ -496,17 +1039,17 @@
       <ol style="margin:0 0 12px;padding-left:20px;">
         <li style="margin-bottom:6px;"><strong>Local-Only Document &amp; Page Auditing:</strong> Both this web checker and the <strong>AccessPDF &amp; WCAG Client Auditor</strong> Chrome Extension perform all WCAG HTML accessibility checks (via locally bundled <code>axe-core</code>) and all PDF binary structure pre-checks directly inside your browser. Neither webpage DOM content nor PDF files are uploaded to, stored on, or shared with our servers.</li>
         <li style="margin-bottom:6px;"><strong>Optional Per-Origin Host Permission (Chrome Extension):</strong> When a scanned page links to cross-origin PDFs blocked by CORS, the Chrome extension may ask your explicit permission (via Chrome's <code>optional_host_permissions</code>) for only those specific PDF host origins so it can read the PDF bytes locally for inspection. Zero host permissions are requested at install.</li>
-        <li style="margin-bottom:6px;"><strong>Local Preferences Storage (Chrome Extension):</strong> Custom agency branding fields (agency name, accent color), temporary printable report state, and Pro license state are stored locally on your device using Chrome's <code>chrome.storage.local</code>.</li>
-        <li style="margin-bottom:6px;"><strong>Optional Pro Subscription Verification (Chrome Extension):</strong> Only when you voluntarily enter a Whop purchase email or license code to unlock Pro features does the Chrome extension contact our verification endpoint (<code>https://app-bizz-api.whop.site/api/verify</code>) sending only <code>{ app: "accesspdf-pro", email }</code> (or the SHA-256 hash of a license code) to confirm active membership.</li>
-        <li style="margin-bottom:6px;"><strong>No Sale of Data / No Tracking:</strong> We do not sell user data, run third-party ad trackers, or collect browsing history.</li>
-        <li style="margin-bottom:6px;"><strong>Contact &amp; Sensitive Documents:</strong> Questions or deletion requests: <a href="mailto:sam@samsbench.com">sam@samsbench.com</a>. Please do not email protected health information (PHI) or sensitive personal records; only submit blank or public templates if requesting remediation.</li>
+        <li style="margin-bottom:6px;"><strong>Local Preferences Storage:</strong> Custom agency branding fields (agency name, accent color), temporary printable report state, and Pro license state are stored locally on your device using browser storage / <code>chrome.storage.local</code>.</li>
+        <li style="margin-bottom:6px;"><strong>Optional Pro Subscription Verification:</strong> Only when you voluntarily enter a Whop purchase email or license code to unlock Pro/White-Label features does this tool contact our verification endpoint (<code>https://app-bizz-api.whop.site/api/verify</code>) sending only <code>{ app: "accesspdf-pro", email }</code> (or the SHA-256 hash of a license code) to confirm active membership.</li>
+        <li style="margin-bottom:6px;"><strong>Privacy-Friendly Page Counters / No Ad Tracking:</strong> This web landing page uses cookieless GoatCounter aggregate page counts; we do not sell user data, run third-party ad trackers, or log inspected PDF contents.</li>
+        <li style="margin-bottom:6px;"><strong>Contact &amp; Sensitive Documents:</strong> Questions, refunds (<a href="/refund/">30-day refund policy</a>), or deletion requests: <a href="mailto:sam@samsbench.com">sam@samsbench.com</a>. Please do not email protected health information (PHI) or sensitive personal records; only submit blank or public templates if requesting remediation.</li>
       </ol>
       <p style="margin-bottom:0;"><strong>Technical Pre-Check Only (Not Legal Advice):</strong> Automated structural pre-checks (tag trees, language, title, encryption, scanned-image detection, and form fields) are not a substitute for full veraPDF validation, manual screen-reader testing, or legal counsel regarding ADA Title II / Section 508 compliance.</p>
     </section>
   </main>
 
   <footer>
-    AccessPDF &amp; WCAG Client Auditor &middot; Built by Sam's Bench &middot; 100% client-side PDF binary inspection
+    AccessPDF &amp; WCAG Client Auditor &middot; Built by <a href="https://samsbench.com/">Sam's Bench</a> &middot; <a href="https://samsbench.com/consent-pixel-auditor/?via=cross_accesspdf">ConsentProof</a> &middot; <a href="/refund/">30-Day Refunds</a> &middot; <a href="#privacy">Privacy</a> &middot; 100% client-side PDF binary inspection
   </footer>
 
   <script>
@@ -1256,6 +1799,18 @@
   <script>
     (function () {
       'use strict';
+
+      var VERIFY_API = 'https://app-bizz-api.whop.site/api/verify';
+      var WHOP = {
+        starter: 'https://whop.com/checkout/plan_bcModXLMOWy57',
+        agency: 'https://whop.com/checkout/plan_FmyawrEjsxEW8',
+        deadform1: 'https://whop.com/checkout/plan_OAnQZnvlyJRCu',
+        deadform4: 'https://whop.com/checkout/plan_xrfq7JhaFXyhu',
+        proMonthly: 'https://whop.com/checkout/plan_8biXE5HdN2B7V',
+        proAnnual: 'https://whop.com/checkout/plan_Vxk2kMZMlfjJq',
+        suite: 'https://whop.com/checkout/plan_wAlg1iEr8qSbG'
+      };
+
       var inspected = [];
 
       function $(id) { return document.getElementById(id); }
@@ -1263,11 +1818,374 @@
         return String(s == null ? '' : s)
           .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
+      function trackEvent(path, title) {
+        try {
+          if (window.localStorage && window.localStorage.getItem('skipgc')) return;
+          if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+            window.goatcounter.count({ path: path, title: title || path, event: true });
+          }
+        } catch (_e) {}
+      }
+      function strToBytes(str) {
+        var out = new Uint8Array(str.length);
+        for (var i = 0; i < str.length; i++) out[i] = str.charCodeAt(i) & 0xff;
+        return out;
+      }
+
+      /* Synthetic zero-network sample PDFs for 1-click testing */
+      function buildFailingSamplePdf() {
+        var content = 'BT /F1 12 Tf 72 720 Td (Clinic Patient Intake Form) Tj 0 -24 Td (Patient Name: ________________________) Tj 0 -20 Td (Date of Birth: _______________) Tj 0 -20 Td (Signature: ________________________) Tj ET';
+        var pdf = [
+          '%PDF-1.7',
+          '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj',
+          '2 0 obj << /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >> endobj',
+          '3 0 obj << /Type /Page /Parent 2 0 R /Contents 5 0 R >> endobj',
+          '4 0 obj << /Type /Page /Parent 2 0 R /Contents 5 0 R >> endobj',
+          '5 0 obj << /Length ' + content.length + ' >>',
+          'stream',
+          content,
+          'endstream',
+          'endobj',
+          '%%EOF'
+        ].join('\n');
+        return strToBytes(pdf);
+      }
+
+      function buildPassingSamplePdf() {
+        var content = 'BT /F1 12 Tf 72 720 Td (Clinic Accessibility Compliance Notice) Tj 0 -20 Td (This document includes semantic structure tags, language, and title metadata.) Tj 0 -20 Td (All sections follow logical screen-reader reading order.) Tj ET';
+        var xmp = '<?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:pdfuaid="http://www.aiim.org/pdfua/ns/id/"><rdf:Description><pdfuaid:part>1</pdfuaid:part><dc:title><rdf:Alt><rdf:li xml:lang="x-default">Clinic Accessibility Compliance Notice</rdf:li></rdf:Alt></dc:title><dc:language><rdf:Bag><rdf:li>en-US</rdf:li></rdf:Bag></dc:language></rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="w"?>';
+        var pdf = [
+          '%PDF-1.7',
+          '1 0 obj << /Type /Catalog /Pages 2 0 R /Lang (en-US) /MarkInfo << /Marked true >> /StructTreeRoot 6 0 R /ViewerPreferences << /DisplayDocTitle true >> /Metadata 7 0 R >> endobj',
+          '2 0 obj << /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >> endobj',
+          '3 0 obj << /Type /Page /Parent 2 0 R /Contents 5 0 R >> endobj',
+          '4 0 obj << /Type /Page /Parent 2 0 R /Contents 5 0 R >> endobj',
+          '5 0 obj << /Length ' + content.length + ' >>',
+          'stream',
+          content,
+          'endstream',
+          'endobj',
+          '6 0 obj << /Type /StructTreeRoot /K [] >> endobj',
+          '7 0 obj << /Type /Metadata /Subtype /XML /Length ' + xmp.length + ' >>',
+          'stream',
+          xmp,
+          'endstream',
+          'endobj',
+          '8 0 obj << /Title (Clinic Accessibility Compliance Notice) /Producer (AccessPDF Sample Builder) >> endobj',
+          '%%EOF'
+        ].join('\n');
+        return strToBytes(pdf);
+      }
+
+      /* Export sample builders on window for automated self-testing */
+      window.AccessPDFSamples = {
+        buildFailingSamplePdf: buildFailingSamplePdf,
+        buildPassingSamplePdf: buildPassingSamplePdf
+      };
 
       var days = Math.max(0, Math.ceil((new Date('2027-04-26T00:00:00Z').getTime() - Date.now()) / 86400000));
       $('adaDays').textContent = String(days);
 
+      /* ?bought=1 activation banner */
+      var sp = new URLSearchParams(window.location.search);
+      if (sp.get('bought') === '1' || window.location.hash === '#activate') {
+        $('activate').classList.remove('hidden');
+        $('resultsSection').classList.remove('hidden');
+        trackEvent('accesspdf/activate-banner', 'AccessPDF bought activation banner');
+      }
+      $('jumpWlBtn').addEventListener('click', function () {
+        $('resultsSection').classList.remove('hidden');
+      });
+      $('copyActivateStepsBtn').addEventListener('click', function () {
+        var steps = 'AccessPDF Pro Activation Steps:\n1. Open the AccessPDF Web Checker (https://samsbench.com/pdf-accessibility-checker/) or Chrome Side Panel.\n2. Enter the Whop checkout email you paid with in the White-Label / Pro Unlock bar and click Unlock.\n3. Set your Agency Name and Brand Accent Color for unbranded client PDF/HTML reports.\nNeed help? Email sam@samsbench.com.';
+        copyText(steps, function () {
+          $('copyActivateStepsBtn').textContent = 'Copied Steps!';
+          setTimeout(function () { $('copyActivateStepsBtn').textContent = 'Copy Chrome Activation Steps'; }, 2200);
+        });
+      });
+
+      /* White-Label Unlock state */
+      function lsGet(k) { try { return window.localStorage.getItem(k); } catch (_e) { return null; } }
+      function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (_e) {} }
+      function lsDel(k) { try { window.localStorage.removeItem(k); } catch (_e) {} }
+
+      function renderWhiteLabelState() {
+        var unlocked = lsGet('apdf.pro') === '1';
+        var agency = lsGet('apdf.wl.agency') || 'Client PDF Accessibility Audit';
+        var accent = lsGet('apdf.wl.accent') || '#1D4ED8';
+        document.documentElement.style.setProperty('--wl-accent', accent);
+        if (unlocked) {
+          $('wlLockedControls').classList.add('hidden');
+          $('wlUnlockedControls').classList.remove('hidden');
+          $('wlAgencyInput').value = agency;
+          $('wlAccentInput').value = accent;
+          $('wlAgencyDisplay').textContent = agency;
+          $('wlReportDate').textContent = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+          $('wlReportHeader').classList.remove('hidden');
+        } else {
+          $('wlLockedControls').classList.remove('hidden');
+          $('wlUnlockedControls').classList.add('hidden');
+          $('wlReportHeader').classList.add('hidden');
+        }
+      }
+      renderWhiteLabelState();
+
+      function showWlMsg(text, ok) {
+        var m = $('wlMsg');
+        m.textContent = text;
+        m.className = 'wl-msg ' + (ok ? 'ok' : 'err');
+        m.classList.remove('hidden');
+      }
+
+      $('wlVerifyBtn').addEventListener('click', async function () {
+        var email = ($('wlEmailInput').value || '').trim();
+        if (!email || email.indexOf('@') === -1) {
+          showWlMsg('Enter the email address you used at Whop checkout.', false);
+          return;
+        }
+        $('wlVerifyBtn').disabled = true;
+        $('wlVerifyBtn').textContent = 'Verifying...';
+        trackEvent('accesspdf/whitelabel-verify', 'AccessPDF white-label verify attempt');
+        try {
+          var res = await fetch(VERIFY_API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ app: 'accesspdf-pro', email: email })
+          });
+          var data = await res.json().catch(function () { return {}; });
+          if (res.ok && (data.valid || data.active || data.ok || data.pro)) {
+            lsSet('apdf.pro', '1');
+            lsSet('apdf.wl.email', email);
+            if (!lsGet('apdf.wl.agency')) lsSet('apdf.wl.agency', 'Client PDF Accessibility Audit');
+            renderWhiteLabelState();
+            showWlMsg('White-Label Pro unlocked for ' + email + '. Customize your agency name & accent color above.', true);
+          } else {
+            showWlMsg(data.error || 'No active AccessPDF Pro or Agency Suite membership found for that email. Just purchased? Wait 30 seconds and retry.', false);
+          }
+        } catch (_err) {
+          showWlMsg('Could not reach verification server. Check your connection and try again.', false);
+        } finally {
+          $('wlVerifyBtn').disabled = false;
+          $('wlVerifyBtn').textContent = 'Unlock White-Label';
+        }
+      });
+
+      $('wlApplyBrandBtn').addEventListener('click', function () {
+        var agency = ($('wlAgencyInput').value || '').trim() || 'Client PDF Accessibility Audit';
+        var accent = $('wlAccentInput').value || '#1D4ED8';
+        lsSet('apdf.wl.agency', agency);
+        lsSet('apdf.wl.accent', accent);
+        renderWhiteLabelState();
+        showWlMsg('Updated white-label report header for "' + agency + '". Click Print / Save PDF Report to export.', true);
+      });
+
+      $('wlResetBtn').addEventListener('click', function () {
+        lsDel('apdf.pro');
+        lsDel('apdf.wl.email');
+        renderWhiteLabelState();
+        showWlMsg('Signed out of white-label branding on this browser.', true);
+      });
+
+      /* Remediation Quote & Scope Calculator + Inquiry Drawer */
+      function buildInquirySummary() {
+        var pdfs = Math.max(0, parseInt($('calcPdfs').value, 10) || 0);
+        var pages = Math.max(0, parseInt($('calcPages').value, 10) || 0);
+        var dead = Math.max(0, parseInt($('calcDeadForms').value, 10) || 0);
+        var scanned = Math.max(0, parseInt($('calcScanned').value, 10) || 0);
+        var failing = inspected.filter(function (r) { return r.status === 'fail' || r.status === 'warn' || r.status === 'encrypted'; });
+
+        var lines = [
+          'Hi Sam,',
+          '',
+          'PDF/UA Remediation / Scope Inquiry from AccessPDF Web Checker:',
+          '- Failing PDFs: ' + pdfs,
+          '- Total Pages: ' + pages,
+          '- Non-Fillable Dead Forms: ' + dead,
+          '- Scanned / Encrypted PDFs: ' + scanned,
+          '- Digital English PDFs only: ' + ($('scopeDigital').checked ? 'Yes' : 'No / Mixed'),
+          '- No handwritten scans or STEM/math equations: ' + ($('scopeNoMath').checked ? 'Yes' : 'No / Contains complex content')
+        ];
+        if (failing.length > 0) {
+          lines.push('', 'Scanned Pre-Check Breakdown (' + failing.length + ' file(s)):');
+          failing.forEach(function (f, idx) {
+            var codes = (f.issues || []).map(function (i) { return i.code; }).join(', ') || f.status.toUpperCase();
+            lines.push((idx + 1) + '. ' + f.filename + ' (' + (f.pageCount || 0) + ' pg, ' + (f.score == null ? f.status.toUpperCase() : (f.score + '/100')) + '): ' + codes);
+          });
+        }
+        lines.push('', '(I will attach only public/blank templates — no PHI or sensitive records.)');
+        return lines.join('\n');
+      }
+
+      function updateInquiryDrawer() {
+        var subject = 'PDF/UA Remediation Quote (' + (parseInt($('calcPdfs').value, 10) || 0) + ' PDFs, ' + (parseInt($('calcPages').value, 10) || 0) + ' pages)';
+        var body = buildInquirySummary();
+        $('inquiryText').value = body;
+        $('gmailInquiryLink').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=sam@samsbench.com&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        $('mailtoInquiryLink').href = 'mailto:sam@samsbench.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      }
+
+      function openInquiryDrawer() {
+        updateInquiryDrawer();
+        $('inquiryDrawer').classList.remove('hidden');
+        $('inquiryDrawer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        trackEvent('accesspdf/inquiry-open', 'AccessPDF inquiry drawer opened');
+      }
+
+      function updateCalculator() {
+        var pdfs = Math.max(0, parseInt($('calcPdfs').value, 10) || 0);
+        var pages = Math.max(0, parseInt($('calcPages').value, 10) || 0);
+        var dead = Math.max(0, parseInt($('calcDeadForms').value, 10) || 0);
+        var scanned = Math.max(0, parseInt($('calcScanned').value, 10) || 0);
+        var okDigital = $('scopeDigital').checked;
+        var okNoMath = $('scopeNoMath').checked;
+        var okLimits = $('scopeLimits').checked;
+
+        var box = $('calcResult');
+        var title = $('calcRecTitle');
+        var desc = $('calcRecDesc');
+        var actions = $('calcActions');
+
+        var withinLimits = pdfs >= 1 && pdfs <= 15 && pages >= 1 && pages <= 100 && scanned === 0;
+        var allChecked = okDigital && okNoMath && okLimits;
+
+        if (pdfs === 0 && dead === 0) {
+          box.classList.add('out-of-scope');
+          title.textContent = 'Enter at least 1 failing PDF or dead form to calculate a quote';
+          desc.textContent = 'Drop PDFs into the checker above to auto-populate counts, or enter your file and page numbers manually.';
+          actions.innerHTML = '';
+        } else if (pdfs > 0 && withinLimits && allChecked) {
+          box.classList.remove('out-of-scope');
+          var isStarter = pdfs <= 5 && pages <= 30;
+          if (isStarter) {
+            title.textContent = 'In Scope: PDF/UA Remediation Starter Pack — $149 one-time';
+            desc.textContent = 'Covers your ' + pdfs + ' digital PDF(s) (' + pages + ' pages, within 1–5 files & <=30 pages). Includes semantic PDF/UA tagging, reading order, /Lang, /Title, and independent veraPDF validation. 30-day full refund.';
+            actions.innerHTML = '<a class="btn btn-primary track-checkout" data-plan="calc-starter-149" href="' + WHOP.starter + '" target="_blank" rel="noopener noreferrer">Checkout Starter Pack ($149)</a>';
+          } else {
+            title.textContent = 'In Scope: PDF/UA Remediation Agency Batch — $399 one-time';
+            desc.textContent = 'Covers your ' + pdfs + ' digital PDF(s) (' + pages + ' pages, within 6–15 files & <=100 pages). Includes semantic PDF/UA tagging, reading order, and per-file veraPDF validation certificates. 30-day full refund.';
+            actions.innerHTML = '<a class="btn btn-teal track-checkout" data-plan="calc-agency-399" href="' + WHOP.agency + '" target="_blank" rel="noopener noreferrer">Checkout Agency Batch ($399)</a>';
+          }
+        } else if (pdfs > 0 && withinLimits && !allChecked) {
+          box.classList.add('out-of-scope');
+          title.textContent = 'Confirm the 3 scope checkboxes above for instant flat-pack checkout (or request a custom quote)';
+          desc.textContent = 'Flat packs ($149 / $399) apply strictly to digital English PDFs without handwritten scans or complex STEM/math equations. If your batch has exceptions, use the custom inquiry summary below.';
+          actions.innerHTML = '<button class="btn btn-primary btn-sm" type="button" id="calcOpenInquiryBtn">Open Custom Inquiry Summary</button>';
+        } else if (pdfs > 0) {
+          box.classList.add('out-of-scope');
+          var reasons = [];
+          if (scanned > 0) reasons.push(scanned + ' scanned/encrypted PDF(s) needing OCR/decryption');
+          if (pdfs > 15) reasons.push(pdfs + ' files exceeds the 15-file Agency Batch cap');
+          if (pages > 100) reasons.push(pages + ' pages exceeds the 100-page Agency Batch cap');
+          title.textContent = 'Custom Scope Quote Needed (' + (reasons.join('; ') || 'out of flat-pack limits') + ')';
+          desc.textContent = 'We do not let you pay for a flat pack when your batch needs custom OCR or exceeds flat-pack limits. Open the pre-filled inquiry summary to copy or send via Gmail Web for an honest fixed quote.';
+          actions.innerHTML = '<button class="btn btn-primary btn-sm" type="button" id="calcOpenInquiryBtn">Copy / Gmail Custom Quote Summary</button>';
+        } else {
+          box.classList.remove('out-of-scope');
+          title.textContent = 'Dead-Form Conversion Only';
+          desc.textContent = 'Use the Fillable Dead-Form Conversion option below.';
+          actions.innerHTML = '';
+        }
+
+        var openBtn = $('calcOpenInquiryBtn');
+        if (openBtn) openBtn.addEventListener('click', openInquiryDrawer);
+
+        /* Dead form addon routing */
+        var dfBox = $('deadFormAddon');
+        if (dead >= 1) {
+          dfBox.classList.remove('hidden');
+          if (dead === 1) {
+            $('deadFormRecTitle').textContent = 'Fillable Dead-Form Conversion (1 Form) — $99 one-time';
+            $('deadFormRecDesc').textContent = 'Converts your 1 non-fillable form into accessible, keyboard-navigable AcroForm fields with /TU tooltips.';
+            $('deadFormActions').innerHTML = '<a class="btn btn-primary btn-sm track-checkout" data-plan="calc-deadform-1-99" href="' + WHOP.deadform1 + '" target="_blank" rel="noopener noreferrer">Checkout 1 Fillable Form ($99)</a>';
+          } else if (dead <= 4) {
+            $('deadFormRecTitle').textContent = 'Fillable Dead-Form Pack (Up to 4 Forms) — $179 one-time';
+            $('deadFormRecDesc').textContent = 'Covers your ' + dead + ' non-fillable forms with accessible interactive AcroForm fields, tab order, and /TU tooltips.';
+            $('deadFormActions').innerHTML = '<a class="btn btn-primary btn-sm track-checkout" data-plan="calc-deadform-4-179" href="' + WHOP.deadform4 + '" target="_blank" rel="noopener noreferrer">Checkout Up to 4 Forms ($179)</a>';
+          } else {
+            $('deadFormRecTitle').textContent = 'Custom Dead-Form Batch (' + dead + ' forms)';
+            $('deadFormRecDesc').textContent = 'More than 4 fillable forms — open the inquiry drawer for a custom batch quote.';
+            $('deadFormActions').innerHTML = '<button class="btn btn-secondary btn-sm" type="button" id="dfOpenInquiryBtn">Open Custom Inquiry Summary</button>';
+            var dfBtn = $('dfOpenInquiryBtn');
+            if (dfBtn) dfBtn.addEventListener('click', openInquiryDrawer);
+          }
+        } else {
+          dfBox.classList.add('hidden');
+        }
+
+        updateInquiryDrawer();
+      }
+
+      ['calcPdfs', 'calcPages', 'calcDeadForms', 'calcScanned', 'scopeDigital', 'scopeNoMath', 'scopeLimits'].forEach(function (id) {
+        $(id).addEventListener('input', updateCalculator);
+        $(id).addEventListener('change', updateCalculator);
+      });
+
+      /* Pre-fill calculator from query params if provided */
+      if (sp.has('pdfs') || sp.has('pages') || sp.has('deadforms') || sp.has('scanned')) {
+        if (sp.has('pdfs')) $('calcPdfs').value = Math.max(0, parseInt(sp.get('pdfs'), 10) || 0);
+        if (sp.has('pages')) $('calcPages').value = Math.max(0, parseInt(sp.get('pages'), 10) || 0);
+        if (sp.has('deadforms')) $('calcDeadForms').value = Math.max(0, parseInt(sp.get('deadforms'), 10) || 0);
+        if (sp.has('scanned')) $('calcScanned').value = Math.max(0, parseInt(sp.get('scanned'), 10) || 0);
+      }
+      updateCalculator();
+
+      $('toggleInquiryBtn').addEventListener('click', function () {
+        if ($('inquiryDrawer').classList.contains('hidden')) {
+          openInquiryDrawer();
+        } else {
+          $('inquiryDrawer').classList.add('hidden');
+        }
+      });
+
+      function copyText(text, onOk) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onOk, fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+        function fallbackCopy() {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); onOk(); } catch (_e) {}
+          ta.remove();
+        }
+      }
+
+      $('copyInquiryBtn').addEventListener('click', function () {
+        updateInquiryDrawer();
+        copyText($('inquiryText').value, function () {
+          $('copyInquiryStatus').textContent = 'Copied! Paste into any email to sam@samsbench.com.';
+          trackEvent('accesspdf/inquiry-copy', 'AccessPDF inquiry summary copied');
+          setTimeout(function () { $('copyInquiryStatus').textContent = ''; }, 3500);
+        });
+      });
+      $('gmailInquiryLink').addEventListener('click', function () {
+        trackEvent('accesspdf/inquiry-gmail', 'AccessPDF inquiry opened in Gmail');
+      });
+
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest && e.target.closest('.track-checkout');
+        if (link) {
+          trackEvent('accesspdf/checkout/' + (link.getAttribute('data-plan') || 'whop'), 'AccessPDF checkout click');
+        }
+      });
+
       function isBlocked(st) { return st === 'encrypted' || st === 'unreachable'; }
+
+      function syncCalcFromInspected() {
+        var failing = inspected.filter(function (r) { return r.status === 'fail' || r.status === 'warn' || r.status === 'encrypted'; });
+        if (!failing.length) return;
+        var totalPages = failing.reduce(function (acc, r) { return acc + (r.pageCount || 1); }, 0);
+        var deadForms = failing.filter(function (r) { return r.checks && r.checks.isDeadFormRisk; }).length;
+        var scannedOrEnc = failing.filter(function (r) { return r.status === 'encrypted' || (r.checks && r.checks.isScannedImageOnly); }).length;
+        $('calcPdfs').value = String(failing.length);
+        $('calcPages').value = String(totalPages);
+        $('calcDeadForms').value = String(deadForms);
+        $('calcScanned').value = String(scannedOrEnc);
+        updateCalculator();
+      }
 
       function renderResults() {
         $('resultsSection').classList.remove('hidden');
@@ -1280,16 +2198,17 @@
         $('sumFail').textContent = String(failOrWarn);
         $('sumBlocked').textContent = String(blockedCount);
 
-        var failing = inspected.filter(function (r) { return r.status === 'fail' || r.status === 'warn'; });
+        var failing = inspected.filter(function (r) { return r.status === 'fail' || r.status === 'warn' || r.status === 'encrypted'; });
         var cta = $('autoFixCta');
+        var strip = $('failingCtaStrip');
         if (failing.length > 0) {
-          var body = 'Hi Sam,\n\nI checked ' + inspected.length + ' PDF(s) on AccessPDF Web Checker and need PDF/UA remediation for ' + failing.length + ' file(s):\n\n'
-            + failing.map(function (f, i) { return (i + 1) + '. ' + f.filename + ' (' + f.pageCount + ' pg, score ' + f.score + '/100): ' + f.issues.map(function (x) { return x.code; }).join(', '); }).join('\n')
-            + '\n\n(I will attach the PDF file(s) to this email.)';
-          cta.href = 'mailto:sam@samsbench.com?subject=' + encodeURIComponent('PDF/UA Remediation Inquiry (' + failing.length + ' PDFs)') + '&body=' + encodeURIComponent(body);
           cta.classList.remove('hidden');
+          strip.classList.remove('hidden');
+          $('failingFixHeading').textContent = 'Have Us Fix These ' + failing.length + ' PDF' + (failing.length === 1 ? '' : 's') + ' to veraPDF-Verified PDF/UA ($149 / $399)';
+          syncCalcFromInspected();
         } else {
           cta.classList.add('hidden');
+          strip.classList.add('hidden');
         }
 
         var list = $('resultsList');
@@ -1335,6 +2254,7 @@
 
       async function handleFiles(fileList) {
         if (!fileList || !fileList.length) return;
+        trackEvent('accesspdf/file-drop', 'AccessPDF file inspected');
         for (var i = 0; i < fileList.length; i++) {
           var f = fileList[i];
           var buf = await f.arrayBuffer();
@@ -1343,6 +2263,29 @@
         }
         renderResults();
       }
+
+      $('sampleFailBtn').addEventListener('click', async function () {
+        trackEvent('accesspdf/sample-fail', 'AccessPDF synthetic failing sample');
+        var res = await window.AccessPDFInspector.inspectPdfBytes(buildFailingSamplePdf(), { filename: 'clinic-patient-intake-form.pdf' });
+        inspected.unshift(res);
+        renderResults();
+      });
+
+      $('samplePassBtn').addEventListener('click', async function () {
+        trackEvent('accesspdf/sample-pass', 'AccessPDF synthetic passing sample');
+        var res = await window.AccessPDFInspector.inspectPdfBytes(buildPassingSamplePdf(), { filename: 'accessible-clinic-notice-pdfua.pdf' });
+        inspected.unshift(res);
+        renderResults();
+      });
+
+      $('scrollToCalcBtn').addEventListener('click', function () {
+        $('pricing').scrollIntoView({ behavior: 'smooth' });
+      });
+      $('openInquiryFromStripBtn').addEventListener('click', openInquiryDrawer);
+      $('clearResultsBtn').addEventListener('click', function () {
+        inspected = [];
+        $('resultsSection').classList.add('hidden');
+      });
 
       $('pdfFileInput').addEventListener('change', function (e) {
         var files = Array.from(e.target.files || []);

@@ -4,24 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>samsbench / fix · fixed-price workflow builds, demo first</title>
-<meta name="description" content="Fixed-price Make.com, n8n, and small web workflow builds ($149–$299). Try a working prototype before you pay. Async handover, full source files, 7-day bug-fix warranty.">
+<meta name="description" content="Fixed-price Make.com, n8n, WordPress, and API workflow builds ($149–$599). Try a live working prototype before you pay. Async handover, full source files, 7-day bug-fix warranty, 30-day refund policy.">
 <link rel="canonical" href="https://samsbench.com/fix/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23241A11'/%3E%3Crect x='5' y='5' width='54' height='54' rx='8' fill='%23C9A272'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Impact,Arial Black,sans-serif' font-size='32' font-weight='800' fill='%23241A11'%3ESB%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#C9A272">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="samsbench">
+<meta property="og:url" content="https://samsbench.com/fix/">
+<meta property="og:title" content="samsbench / fix · Try the working demo first. Pay only if it fits.">
+<meta property="og:description" content="7 live interactive Make.com, n8n, and WordPress workflow prototypes ($149–$599 fixed price). Async delivery, full source files, 7-day bug-fix warranty, 30-day refund policy.">
+<meta property="og:image" content="https://samsbench.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="samsbench / fix · Fixed-price workflow builds, demo first">
+<meta name="twitter:description" content="Try 7 live Make.com, n8n &amp; WordPress prototypes before you pay. Fixed pricing $149–$599, full source files, zero Zoom calls.">
+<meta name="twitter:image" content="https://samsbench.com/img/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script data-goatcounter="https://familyformals.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>
 :root{
   --board:#C9A272; --hole:#6E4F2E; --ink:#241A11; --paint:#8A2B1D;
   --paper:#F4EBDD; --paper-ink:#211A14; --rule:#D8C7AC; --accent:#A23B2A;
   --tag:#EAD7A6; --tag-ink:#241A11; --tag-edge:#C9B07A;
   --clipboard:#7A4B25; --metal:#B9BDC2; --metal-dark:#6F757C;
+  --ok:#166534; --ok-bg:#DCFCE7;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--paper-ink);
   font:17px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-.narrow{max-width:780px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.narrow{max-width:860px}
+code{background:rgba(36,26,17,.08);padding:1px 5px;border-radius:4px;font-size:.88em;overflow-wrap:anywhere}
+
+/* Checkout return banner */
+.bought-banner{display:none;background:var(--ok-bg);color:#14532D;border-bottom:3px solid #166534;padding:14px 0}
+.bought-banner.show{display:block}
+.bought-banner p{margin:0;font-size:15.5px;line-height:1.5}
+.bought-banner a{color:#14532D;font-weight:700}
 
 /* Pegboard header */
 .board{background-color:var(--board);
@@ -37,57 +59,86 @@ body{margin:0;background:var(--paper);color:var(--paper-ink);
   padding:5px 12px;border:2px solid var(--ink);border-radius:999px}
 .topnav a:hover,.topnav a[aria-current="page"]{background:var(--ink);color:var(--board)}
 
-.hero{margin-top:34px;max-width:760px}
-.hero h1{font:800 clamp(40px,6.5vw,66px)/.98 "Big Shoulders Stencil Display",Impact,sans-serif;
+.hero{margin-top:30px;max-width:790px}
+.hero h1{font:800 clamp(38px,6.5vw,66px)/.98 "Big Shoulders Stencil Display",Impact,sans-serif;
   letter-spacing:.015em;margin:0 0 12px;background:var(--board);display:inline-block;padding:2px 8px 4px 0}
-.lede{font-size:clamp(18px,2.2vw,21px);font-weight:600;margin:0;background:var(--board);display:inline-block;padding:4px 8px 4px 0}
+.lede{font-size:clamp(17px,2.2vw,20.5px);font-weight:600;margin:0;background:var(--board);display:inline-block;padding:4px 8px 4px 0}
 
 /* Shipping tag showcase cards */
-.rack{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 24px;margin-top:40px;align-items:stretch}
-@media (max-width:900px){.rack{grid-template-columns:1fr}}
+.rack{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 22px;margin-top:36px;align-items:stretch}
+@media (max-width:940px){.rack{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.rack{grid-template-columns:1fr}}
 .slot{position:relative;display:flex;flex-direction:column;padding-top:18px}
 .peg{position:absolute;top:0;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;
   background:radial-gradient(circle at 35% 35%,#E4E7EA,var(--metal-dark));box-shadow:0 2px 0 rgba(0,0,0,.35);z-index:2}
 .tag{position:relative;flex:1;display:flex;flex-direction:column;
-  padding:20px 20px 18px 30px;background:var(--tag);color:var(--tag-ink);
+  padding:20px 18px 18px 28px;background:var(--tag);color:var(--tag-ink);
   clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 calc(100% - 16px),0 16px);
   box-shadow:inset 0 0 0 1px var(--tag-edge)}
 .tag::before{content:"";position:absolute;left:7px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;
   background:var(--board);box-shadow:0 0 0 2px var(--tag-edge)}
-.tag .kicker{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#7C2A1C;margin-bottom:4px}
-.tag h2{font:800 28px/1.02 "Big Shoulders Stencil Display",Impact,sans-serif;letter-spacing:.02em;margin:0 0 10px}
-.tag p{margin:0 0 12px;font-size:15.5px;line-height:1.5}
-.tag ul{margin:0 0 14px;padding-left:18px;font-size:14.5px;line-height:1.45}
-.tag ul li{margin-bottom:4px}
+.tag .kicker{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#7C2A1C;margin-bottom:4px}
+.tag h2{font:800 27px/1.02 "Big Shoulders Stencil Display",Impact,sans-serif;letter-spacing:.02em;margin:0 0 10px}
+.tag p{margin:0 0 12px;font-size:15px;line-height:1.5}
+.tag ul{margin:0 0 14px;padding-left:18px;font-size:14px;line-height:1.45}
+.tag ul li{margin-bottom:5px}
 .tag .meta{margin-top:auto;border-top:1px dashed var(--tag-edge);padding-top:10px;font-size:14.5px}
 .tag .price{font-weight:700;margin-bottom:10px}
-.btn{display:inline-block;font:700 15px/1 "Instrument Sans",sans-serif;color:#FCFAF5;background:#7C2A1C;
-  border:2px solid #7C2A1C;border-radius:8px;padding:10px 15px;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font:700 14.5px/1.15 "Instrument Sans",sans-serif;color:#FCFAF5;background:#7C2A1C;
+  border:2px solid #7C2A1C;border-radius:8px;padding:10px 15px;text-decoration:none;text-align:center}
 .btn:hover{background:#5E1F14;border-color:#5E1F14}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
 .btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn.ok{background:#166534;border-color:#166534;color:#fff}
+.btn.ok:hover{background:#14532D;border-color:#14532D}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 
 /* Paper section */
-.paper{padding:56px 0 44px}
+.paper{padding:52px 0 44px}
 .h{font:800 clamp(34px,5vw,46px)/1.02 "Big Shoulders Stencil Display",Impact,sans-serif;letter-spacing:.01em;margin:0 0 22px}
 .rules{list-style:none;counter-reset:r;margin:0;padding:0}
-.rules li{counter-increment:r;position:relative;padding:16px 0 16px 60px;border-top:2px solid var(--rule)}
+.rules li{counter-increment:r;position:relative;padding:16px 0 16px 58px;border-top:2px solid var(--rule)}
 .rules li:last-child{border-bottom:2px solid var(--rule)}
 .rules li::before{content:counter(r);position:absolute;left:0;top:8px;
-  font:800 48px/1 "Big Shoulders Stencil Display",Impact,sans-serif;color:var(--accent)}
+  font:800 46px/1 "Big Shoulders Stencil Display",Impact,sans-serif;color:var(--accent)}
 .rules b{display:block;font-size:18px;margin-bottom:2px}
-.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:28px 0 36px}
-@media (max-width:680px){.pricing-grid{grid-template-columns:1fr}}
-.tier{background:#FCF6E8;border:2px solid var(--tag-edge);border-top:10px solid #7C2A1C;border-radius:6px 6px 10px 10px;padding:18px 20px}
-.tier .amt{font:800 42px/1 "Big Shoulders Stencil Display",Impact,sans-serif;color:#7C2A1C;margin:4px 0 8px}
-.tier p{margin:0 0 8px;font-size:15.5px}
-.contact-box{background:#FCF6E8;border:2px solid var(--tag-edge);border-radius:10px;padding:20px 22px;margin-top:28px}
+
+.pricing-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:24px 0 24px}
+@media (max-width:720px){.pricing-grid{grid-template-columns:1fr}}
+.tier{display:flex;flex-direction:column;background:#FCF6E8;border:2px solid var(--tag-edge);
+  border-top:10px solid #7C2A1C;border-radius:6px 6px 10px 10px;padding:18px 20px}
+.tier .amt{font:800 40px/1 "Big Shoulders Stencil Display",Impact,sans-serif;color:#7C2A1C;margin:6px 0 8px}
+.tier p{margin:0 0 10px;font-size:15px;line-height:1.5}
+.tier .subnote{font-size:13.5px;color:#574B3E;margin-bottom:12px}
+.tier .tier-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;border-top:1px dashed var(--tag-edge)}
+
+.handover-strip{background:#EFE3CA;border:2px solid var(--tag-edge);border-radius:10px;padding:16px 18px;margin-bottom:26px;font-size:14.5px;line-height:1.55}
+.handover-strip strong{display:block;font-size:15.5px;margin-bottom:4px;color:var(--ink)}
+.handover-strip a{color:var(--accent);font-weight:700}
+
+.contact-box{background:#FCF6E8;border:2px solid var(--tag-edge);border-radius:10px;padding:20px 22px;margin-top:24px}
 .contact-box a{color:var(--accent);font-weight:700}
 .foot{padding:24px 0 48px;font-size:15px;color:#574B3E}
 .foot a{color:var(--accent);font-weight:700}
+
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  .board{padding:20px 0 42px}
+  .tag .btn, .tier .tier-actions .btn, .btn-row .btn{width:100%}
+  .tier .tier-actions{flex-direction:column}
+  .rules li{padding:14px 0 14px 46px}
+  .rules li::before{font-size:38px}
+}
 </style>
 </head>
 <body>
+
+<div class="bought-banner" id="bought-banner" role="status" aria-live="polite">
+  <div class="wrap">
+    <p><strong>Payment received — thank you!</strong> Your fixed-price build slot is reserved. Forward your Whop receipt and workflow notes (or account details) to <a href="mailto:sam@samsbench.com?subject=Whop%20Order%20Received%20—%20Handover%20Specs" data-gc="fix/email-click" data-label="bought-banner-email">sam@samsbench.com</a> and I will begin async delivery right away.</p>
+  </div>
+</div>
 
 <header class="board">
   <div class="wrap">
@@ -102,10 +153,10 @@ body{margin:0;background:var(--paper);color:var(--paper-ink);
 
     <div class="hero">
       <h1>TRY THE WORKING DEMO FIRST. PAY ONLY IF IT FITS.</h1>
-      <p class="lede">Small automation builds and broken-workflow rescues (Make.com, n8n, webhooks, Sheets, Stripe, APIs). Fixed price $149–$299, delivered asynchronously with full source files and a 7-day bug-fix guarantee. No discovery calls.</p>
+      <p class="lede">Fixed-price Make.com, n8n, WordPress, and API workflow builds ($149–$599). Click through 7 live working prototypes below before spending a cent. Async handover, full source files, 7-day bug-fix warranty, zero Zoom calls.</p>
     </div>
 
-    <div class="rack" aria-label="Recent working prototypes">
+    <div class="rack" aria-label="7 live working prototypes">
       <article class="slot">
         <span class="peg" aria-hidden="true"></span>
         <div class="tag">
@@ -113,13 +164,13 @@ body{margin:0;background:var(--paper);color:var(--paper-ink);
           <h2>Class Enrolment Automation</h2>
           <p>6 Stripe payment links mapped to 6 class schedules, Google Sheet status tracking, and scheduled T-7d / T-24h reminders.</p>
           <ul>
-            <li>Data Store dedupe stops instalment #2 from resending welcome emails</li>
+            <li><strong>0 duplicate triggers across 6 payment links</strong> (Data Store dedupe stops instalment #2 welcome resends)</li>
             <li>Auto-invites to matching Google Classroom + Drive folder at T-7 days</li>
-            <li>Includes 6-step personal <code>@gmail.com</code> OAuth fix &amp; 2 JSON blueprints</li>
+            <li>Includes 6-step personal <code>@gmail.com</code> OAuth fix &amp; 2 importable JSON blueprints</li>
           </ul>
           <div class="meta">
-            <div class="price">Fixed build: $299 USD · 2 Make.com scenarios</div>
-            <a class="btn" href="./demos/make-class-enrolment/index.html">Open Live Demo &rarr;</a>
+            <div class="price">Fixed build: $249 USD · 2 Make.com scenarios</div>
+            <a class="btn" href="./demos/make-class-enrolment/index.html" data-gc="fix/demo-open" data-label="make-class-enrolment">Open Live Demo &rarr;</a>
           </div>
         </div>
       </article>
@@ -131,13 +182,13 @@ body{margin:0;background:var(--paper);color:var(--paper-ink);
           <h2>Audit Microservice &amp; Speed-to-Lead</h2>
           <p>Isolated Ubuntu VPS stack (5.0 GB RAM cap, <code>127.0.0.1</code> port binds) with mobile Lighthouse/WCAG scorecards and sub-60s n8n lead routing.</p>
           <ul>
-            <li>Live <code>/r/hartman-injury-law</code> scorecard vs 100/100/100/100 benchmark</li>
-            <li>Unit-tested DNS SSRF guard (HTTP 400 on private/loopback IPs) + 3/hr limit</li>
-            <li>Includes <code>docker-compose.yml</code>, <code>schema.sql</code>, and n8n router JSON</li>
+            <li><strong>11/11 SSRF vectors blocked</strong> (HTTP 400 on private/loopback IPs) + 3/hr Redis IP rate limit</li>
+            <li><strong>&lt;60s SMS &amp; <code>consent === true</code> guard</strong> + live <code>/r/hartman-injury-law</code> scorecard</li>
+            <li>Ships with <code>docker-compose.yml</code>, <code>schema.sql</code>, <code>ssrf_guard.py</code> &amp; n8n router JSON</li>
           </ul>
           <div class="meta">
             <div class="price">Fixed Phase 1: $299 USD · Zero-downtime deploy</div>
-            <a class="btn" href="./demos/n8n-audit-speed-to-lead/index.html">Open Live Demo &rarr;</a>
+            <a class="btn" href="./demos/n8n-audit-speed-to-lead/index.html" data-gc="fix/demo-open" data-label="n8n-audit-speed-to-lead">Open Live Demo &rarr;</a>
           </div>
         </div>
       </article>
@@ -149,13 +200,13 @@ body{margin:0;background:var(--paper);color:var(--paper-ink);
           <h2>POD Coloring Book Fulfillment</h2>
           <p>Hands-off Shopify order routing to Lulu Print API with duplicate-order protection, shipment tracking writeback, and child-photo auto-purge.</p>
           <ul>
-            <li>Interactive Option A (Customily) vs Option B (Photo→Line-Art) cost calculator</li>
-            <li>Spec-compliant Lulu <code>/print-jobs/</code> payload validator &amp; sandbox simulator</li>
-            <li>Includes importable Make.com blueprint JSON &amp; error alert handling</li>
+            <li>Live Option A (Customily) vs Option B (Photo&rarr;Line-Art) unit-economics calculator</li>
+            <li>Spec-compliant Lulu <code>/print-jobs/</code> SKU validator + 0 duplicate print charges on webhook replay</li>
+            <li>Signed-URL auto-delete purges raw customer photos immediately on Lulu ingest</li>
           </ul>
           <div class="meta">
-            <div class="price">Fixed build: $249–$299 USD · Sandbox tested</div>
-            <a class="btn" href="./demos/make-pod-coloring-lulu/index.html">Open Live Demo &rarr;</a>
+            <div class="price">Fixed build: $249 USD (Option A) · Sandbox tested</div>
+            <a class="btn" href="./demos/make-pod-coloring-lulu/index.html" data-gc="fix/demo-open" data-label="make-pod-coloring-lulu">Open Live Demo &rarr;</a>
           </div>
         </div>
       </article>
@@ -165,15 +216,15 @@ body{margin:0;background:var(--paper);color:var(--paper-ink);
         <div class="tag">
           <span class="kicker">WordPress · Technical SEO + Quote Form</span>
           <h2>Regional Contractor Audit &amp; Layout</h2>
-          <p>Sample technical cleanup &amp; modernized master template for a multi-city home-improvement WordPress site, paired with an accessible quote pre-qualifier.</p>
+          <p>Technical SEO cleanup &amp; reusable multi-city master template for a home-improvement WordPress site, paired with an accessible quote pre-qualifier.</p>
           <ul>
-            <li>Interactive Before/After scorecard covering headers, caching, image CLS &amp; form validation</li>
-            <li>Multi-city location template switcher + linear-foot quote estimator sandbox</li>
-            <li>Zero-downtime staging checklist protecting established local SEO rankings</li>
+            <li>Before/After scorecard covering duplicate H1s, <code>//</code> 301s, 5/5 security headers &amp; WP Rocket caching</li>
+            <li>6-city location template switcher + linear-foot quote estimator sandbox</li>
+            <li>WCAG-labeled Contact Form 7 upgrade with honeypot &amp; double-submit lock</li>
           </ul>
           <div class="meta">
             <div class="price">Fixed Phase 1: $249 USD · Staging-first</div>
-            <a class="btn" href="mailto:sam@samsbench.com?subject=WordPress%20Technical%20Cleanup%20Demo">Request Live Walkthrough &rarr;</a>
+            <a class="btn" href="./demos/wp-contractor-audit/index.html" data-gc="fix/demo-open" data-label="wp-contractor-audit">Open Live Demo &rarr;</a>
           </div>
         </div>
       </article>
@@ -183,15 +234,15 @@ body{margin:0;background:var(--paper);color:var(--paper-ink);
         <div class="tag">
           <span class="kicker">WordPress · Gravity Forms + Stripe + CRM</span>
           <h2>Member Registration &amp; Renewal Engine</h2>
-          <p>Sample Gravity Forms + Stripe backend cleanup for a multi-state membership association, with filtered CSV exports and duplicate-proof renewal reminders.</p>
+          <p>Gravity Forms + Stripe backend cleanup for a multi-region membership association, with filtered CSV exports and duplicate-proof renewal reminders.</p>
           <ul>
-            <li>Plugin dependency mapper &amp; safe staging cleanup plan</li>
-            <li>One-click Event / State / Division member CSV export preview</li>
-            <li>Deterministic CRM tags &amp; duplicate-proof 30d / 7d renewal reminder queue</li>
+            <li>8-plugin dependency map protecting live Stripe checkout forms before cleanup</li>
+            <li>2-click Event / Region / Division deduplicated UTF-8 CSV export preview</li>
+            <li>Deterministic CRM tags &amp; idempotent 30d / 7d renewal queue (0 duplicate sends)</li>
           </ul>
           <div class="meta">
-            <div class="price">Fixed Phase 1: $249 USD · Staging-first</div>
-            <a class="btn" href="mailto:sam@samsbench.com?subject=Gravity%20Forms%20CRM%20Demo">Request Live Walkthrough &rarr;</a>
+            <div class="price">Fixed Phase 1: $299 USD · Staging-first</div>
+            <a class="btn" href="./demos/wp-association-crm/index.html" data-gc="fix/demo-open" data-label="wp-association-crm">Open Live Demo &rarr;</a>
           </div>
         </div>
       </article>
@@ -200,16 +251,34 @@ body{margin:0;background:var(--paper);color:var(--paper-ink);
         <span class="peg" aria-hidden="true"></span>
         <div class="tag">
           <span class="kicker">Make.com · QuickBooks Online + Reviews</span>
-          <h2>Paid Invoice → Google Review Flow</h2>
+          <h2>Paid Invoice &rarr; Google Review Flow</h2>
           <p>Two-scenario Make.com flow using native QuickBooks Online modules to send delayed Email/SMS Google review invites without spamming repeat clients.</p>
           <ul>
-            <li>Blocks partial deposits via <code>Invoice.Balance === 0</code> &amp; <code>TotalAmt &gt; 0</code></li>
+            <li>Blocks partial deposits &amp; voids via <code>Invoice.Balance === 0</code> &amp; <code>TotalAmt &gt; 0</code></li>
             <li>180-day customer cooldown Data Store + business-hours dispatcher (no 300s Sleep timeout)</li>
-            <li>Compliant 1–5★ feedback pulse with instant private manager escalation</li>
+            <li>Google-policy-compliant 1–5&starf; feedback pulse with instant private manager escalation</li>
           </ul>
           <div class="meta">
             <div class="price">Fixed build: $229 USD · 2 Make.com scenarios</div>
-            <a class="btn" href="./demos/make-qb-google-review/index.html">Open Live Demo &rarr;</a>
+            <a class="btn" href="./demos/make-qb-google-review/index.html" data-gc="fix/demo-open" data-label="make-qb-google-review">Open Live Demo &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="slot">
+        <span class="peg" aria-hidden="true"></span>
+        <div class="tag">
+          <span class="kicker">n8n · Twilio SMS + Retention + Scoring</span>
+          <h2>Home Services Lead &amp; Retention Ops</h2>
+          <p>Multi-location n8n automation layer for HVAC, plumbing &amp; roofing agencies: missed-call SMS loop, quote drip auto-halt, maintenance sweeps &amp; weekly call scoring.</p>
+          <ul>
+            <li><strong>&lt;60s SMS &amp; <code>consent === true</code> guard</strong> + instant <code>STOP</code> opt-out &amp; no-price-invention guardrail</li>
+            <li>Auto-halting D2/D5/D10 quote drip (cancels instantly on reply or booking) + Monday call scorecard</li>
+            <li><strong>Pure n8n modules, zero third-party SaaS lock-in</strong> (Sheets + generic webhook adapters included)</li>
+          </ul>
+          <div class="meta">
+            <div class="price">Fixed build: $349 (Pkg A) / $599 (Full A+B)</div>
+            <a class="btn" href="./demos/n8n-home-services-ops/index.html" data-gc="fix/demo-open" data-label="n8n-home-services-ops">Open Live Demo &rarr;</a>
           </div>
         </div>
       </article>
@@ -222,50 +291,113 @@ body{margin:0;background:var(--paper);color:var(--paper-ink);
     <h2 class="h">How a fixed-price fix works</h2>
     <ol class="rules">
       <li>
-        <b>You get a clickable demo before paying a cent</b>
-        Send your spec or broken workflow description. I build a working interactive prototype using test data so you can click through edge cases (duplicates, bad payloads, reminders) yourself.
+        <b>You test a clickable demo before paying a cent</b>
+        Click any of the 7 live demos above — or send your own spec / broken workflow. I build an interactive prototype on test data so you can verify duplicates, bad payloads, and guardrails yourself.
       </li>
       <li>
-        <b>One flat price, full source files</b>
-        If the demo matches what you want, you pay once and receive the complete importable Make.com / n8n JSON blueprints, SQL/Docker/script files, and a plain-English setup checklist.
+        <b>One flat price, full source files you own</b>
+        Pay once via Whop (no subscriptions or agency retainers) and receive the complete importable Make.com / n8n JSON blueprints, WordPress/SQL/Docker source files, and a plain-English setup checklist.
       </li>
       <li>
         <b>Purely async — zero Zoom overhead</b>
-        Everything happens over email or thread replies with clear written steps and short screen recordings where helpful. No calendar ping-pong.
+        Everything happens over email with clear written steps and staging verification logs. No calendar ping-pong.
       </li>
       <li>
-        <b>7-day bug-fix warranty included</b>
-        Once wired to your accounts, if anything misfires against the agreed spec within 7 days, I fix it at no extra charge.
+        <b>7-day bug-fix warranty + 30-day refund policy</b>
+        Once wired to your accounts, if anything misfires against the agreed spec within 7 days, I fix it free. Covered by our straightforward <a href="/refund/" style="color:var(--accent);font-weight:700;">30-day refund policy</a>.
       </li>
     </ol>
 
-    <h2 class="h" style="margin-top:46px;">Straightforward pricing</h2>
+    <h2 class="h" style="margin-top:46px;" id="pricing">Self-serve fixed-price tiers</h2>
     <div class="pricing-grid">
       <div class="tier">
-        <strong>Single Workflow / Fix</strong>
+        <strong>Single Workflow / Rescue Fix</strong>
         <div class="amt">$149</div>
-        <p>One focused scenario or repair: webhook deduplication, QuickBooks/Stripe-to-email trigger, form-to-Sheet/CRM sync, or broken module rescue.</p>
-        <p style="font-size:14px;color:#574B3E;">Includes importable JSON + test run + 7-day bug fixes.</p>
+        <p>One focused scenario or broken-flow repair: webhook deduplication, Stripe/form-to-Sheet sync, OAuth fix, or failing module rescue.</p>
+        <p class="subnote">Need the 2-scenario <strong>QuickBooks &rarr; Google Review</strong> build instead? Direct checkout is <a href="https://whop.com/checkout/plan_Wfy4BJqnkJuZE" target="_blank" rel="noopener" data-gc="fix/buy-click" data-label="whop-229-qbo-review" style="color:var(--accent);font-weight:700;">$229 via Whop &rarr;</a></p>
+        <div class="tier-actions">
+          <a class="btn ok" href="https://whop.com/checkout/plan_tTYQW5E5abBNg" target="_blank" rel="noopener" data-gc="fix/buy-click" data-label="whop-149-single-fix">Pay $149 via Whop &rarr;</a>
+          <a class="btn ghost" href="mailto:sam@samsbench.com?subject=Single%20Workflow%20Fix%20(%24149)" data-gc="fix/email-click" data-label="email-149">Email spec / ask first</a>
+        </div>
       </div>
+
       <div class="tier">
-        <strong>Multi-Step Pipeline / Microservice</strong>
-        <div class="amt">$249 – $299</div>
-        <p>Multi-scenario automations (Stripe + Classroom + scheduled reminders, Shopify → Lulu Print API, self-hosted n8n + Docker/Postgres Phase 1 stacks).</p>
-        <p style="font-size:14px;color:#574B3E;">Includes full source package + handover notes + 7-day bug fixes.</p>
+        <strong>Standard Automation Build</strong>
+        <div class="amt">$249</div>
+        <p>Complete multi-step build: Class Enrolment (Stripe + Gmail + Classroom), Shopify &rarr; Lulu POD Option A, or WordPress Contractor Technical Cleanup.</p>
+        <p class="subnote">Includes importable JSON/source files + plain-English setup guide + staging test + 7-day bug fixes.</p>
+        <div class="tier-actions">
+          <a class="btn ok" href="https://whop.com/checkout/plan_PKlHW69LxRqhY" target="_blank" rel="noopener" data-gc="fix/buy-click" data-label="whop-249-standard">Pay $249 via Whop &rarr;</a>
+          <a class="btn ghost" href="mailto:sam@samsbench.com?subject=Standard%20Automation%20Build%20(%24249)" data-gc="fix/email-click" data-label="email-249">Email spec / ask first</a>
+        </div>
+      </div>
+
+      <div class="tier">
+        <strong>Multi-Scenario / Full-Stack Phase 1</strong>
+        <div class="amt">$299</div>
+        <p>Heavier multi-module stacks: Audit Microservice + n8n Speed-to-Lead (Docker/Postgres/SSRF), Gravity Forms + Stripe + CRM Renewal Engine, or POD Option B photo pipeline.</p>
+        <p class="subnote">Includes full source package + staging verification + handover checklist + 7-day bug fixes.</p>
+        <div class="tier-actions">
+          <a class="btn ok" href="https://whop.com/checkout/plan_qYDh1jwEbKoCc" target="_blank" rel="noopener" data-gc="fix/buy-click" data-label="whop-299-fullstack">Pay $299 via Whop &rarr;</a>
+          <a class="btn ghost" href="mailto:sam@samsbench.com?subject=Full-Stack%20Automation%20Build%20(%24299)" data-gc="fix/email-click" data-label="email-299">Email spec / ask first</a>
+        </div>
+      </div>
+
+      <div class="tier">
+        <strong>Home Services n8n Ops Stack</strong>
+        <div class="amt">$349 / $599</div>
+        <p><strong>Package A ($349):</strong> &lt;60s missed-call SMS loop, strict <code>consent === true</code> web-lead callback router &amp; call-summary fan-out.<br><strong>Full Stack A+B ($599):</strong> Adds auto-halting quote drip, 6m/12m maintenance sweeps &amp; Monday call-scoring rollup.</p>
+        <p class="subnote">Pure n8n modules inside your own account — zero third-party SaaS lock-in.</p>
+        <div class="tier-actions">
+          <a class="btn ok" href="https://whop.com/checkout/plan_qE3UGnHIAQb9d" target="_blank" rel="noopener" data-gc="fix/buy-click" data-label="whop-349-hs-a">Pay $349 (Pkg A) &rarr;</a>
+          <a class="btn" href="https://whop.com/checkout/plan_889iGBBDgpYEv" target="_blank" rel="noopener" data-gc="fix/buy-click" data-label="whop-599-hs-ab">Pay $599 (Full A+B) &rarr;</a>
+          <a class="btn ghost" href="mailto:sam@samsbench.com?subject=Home%20Services%20n8n%20Stack" data-gc="fix/email-click" data-label="email-hs">Email spec / ask first</a>
+        </div>
       </div>
     </div>
 
+    <div class="handover-strip">
+      <strong>How handover &amp; 30-day refund work</strong>
+      Every build is delivered <strong>100% asynchronously</strong> (no Zoom required): you get the complete source blueprints/code, a plain-English setup &amp; OAuth guide, a staging verification pass, and a <strong>7-day bug-fix warranty</strong> once connected to your accounts. If a delivered build doesn't match the agreed spec and we can't fix it, you're covered by our <a href="/refund/">30-day refund policy</a>. Learn more on <a href="/about/">About Sam's Bench</a>.
+    </div>
+
     <div class="contact-box">
-      <h2 class="h" style="font-size:32px;margin-bottom:8px;">Need a workflow built or rescued?</h2>
-      <p style="margin:0 0 10px;">Send a short description of what triggers it, what should happen, and the one edge case that keeps breaking. Write directly to <a href="mailto:sam@samsbench.com">sam@samsbench.com</a>.</p>
+      <h2 class="h" style="font-size:32px;margin-bottom:8px;">Need a custom workflow built or rescued?</h2>
+      <p style="margin:0 0 10px;">Send a short description of what triggers it, what should happen, and the one edge case that keeps breaking. Write directly to <a href="mailto:sam@samsbench.com?subject=Custom%20Workflow%20Spec" data-gc="fix/email-click" data-label="contact-box-email">sam@samsbench.com</a>.</p>
       <p style="margin:0;font-size:14.5px;color:#574B3E;">I reply the same day with either a working demo link or a straight answer if it isn't a fit.</p>
     </div>
   </div>
 </main>
 
 <footer class="foot">
-  <div class="wrap narrow">samsbench · <a href="/">All tools</a> · <a href="/about/">About</a> · <a href="mailto:sam@samsbench.com">sam@samsbench.com</a></div>
+  <div class="wrap narrow">samsbench · <a href="/">All tools</a> · <a href="/about/">About</a> · <a href="/refund/">Refunds</a> · <a href="mailto:sam@samsbench.com" data-gc="fix/email-click" data-label="footer-email">sam@samsbench.com</a></div>
 </footer>
+
+<script>
+(function () {
+  try {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("bought") === "1") {
+      var banner = document.getElementById("bought-banner");
+      if (banner) banner.classList.add("show");
+    }
+  } catch (_) {}
+
+  document.addEventListener("click", function (e) {
+    var link = e.target && e.target.closest ? e.target.closest("[data-gc]") : null;
+    if (!link) return;
+    try {
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({
+          path: link.getAttribute("data-gc"),
+          title: link.getAttribute("data-label") || link.textContent.trim(),
+          event: true
+        });
+      }
+    } catch (_) {}
+  });
+})();
+</script>
 
 </body>
 </html>

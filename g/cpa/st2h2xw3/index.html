@@ -55,7 +55,22 @@ td.new{white-space:normal;font-size:17px}td.new .srcnote,td.old .srcnote{display
 td.old{white-space:normal}
 .doc h3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;margin:20px 0 2px}
 .doc h3+p{margin-top:2px}
+
+/* g-conv-v2 */
+.jumpbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin:12px 0 16px;font:14px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;overflow-wrap:anywhere}
+.jumpbar .jmeta{color:var(--muted)}
+.jumpbar .jlinks{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.jumpbar a{color:var(--acc);font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 8px}
+.cta-row #buy,.cta-row #reply{margin:0;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn-reply{border:2px solid var(--acc);background:transparent;color:var(--acc);border-radius:10px;padding:11px 18px;font:700 16px/1.25 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.btn-reply:hover{opacity:.85}
+.reassure{font:13.5px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--muted);margin:10px 0 8px;overflow-wrap:anywhere}
+.reassure a,footer a{color:var(--acc)}
+footer{overflow-wrap:anywhere}
+@media (max-width:560px){.cta-row{flex-direction:column;align-items:stretch}#buy,#reply,.cta-row #buy,.cta-row #reply{display:block!important;width:100%!important;text-align:center!important;min-height:48px;box-sizing:border-box}.jumpbar{padding:9px 11px;font-size:13.5px}}
 </style>
+<!-- g-conv-v2 -->
 </head>
 <body>
 <div class="wrap">
@@ -65,6 +80,7 @@ td.old{white-space:normal}
   <h1>Your <a href="https://northparktax.com/posts/corporate-tax-returns-rockford-5-year-end-moves-to-cut-your-2026-bill/" target="_blank" rel="noopener">December 11 post</a> uses the old $600 line for 1099s</h1>
   <p class="lede">Its year-end checklist says &ldquo;If you paid a contractor $600 or more and didn&rsquo;t issue a 1099, that&rsquo;s a problem to fix now.&rdquo; For payments made in 2026 the IRS line is $2,000. Below is a January client letter in North Park Tax&rsquo;s name with that and the other two changes clients will ask about.</p>
 </header>
+<nav class="jumpbar" aria-label="Quick actions"><span class="jmeta">Free sample below &middot; Full package $49 one time</span><span class="jlinks"><a href="#offer">See package &amp; checkout &darr;</a><a href="mailto:sam@samsbench.com?subject=CPA%20client%20letters%20%E2%80%94%20North%20Park%20Tax%20%28st2h2xw3%29&amp;body=Hi%20Sam%2C%0A%0AI%27m%20looking%20at%20the%20sample%20page%20for%20North%20Park%20Tax%20%28cpa/st2h2xw3%29.%0A%0AQuestion%20or%20edit%20request%3A%0A" data-reply-link="1">Email Sam</a></span></nav>
 <section class="redline wide" aria-label="Your page versus the current rule">
   <table><thead><tr><th></th><th>Your post says</th><th>Now (irs.gov, Dec 24, 2026)</th><th>Source</th></tr></thead><tbody><tr><th scope="row">Form 1099-NEC threshold, 2026 payments</th><td class="said" data-l="Your post says: ">&ldquo;If you paid a contractor $600 or more and didn&rsquo;t issue a 1099, that&rsquo;s a problem to fix now.&rdquo;</td><td class="new" data-l="Now: ">$2,000 <span class='srcnote'>payments made in 2026; forms due Feb 1, 2027 (Jan 31 is a Sunday)</span><span class='srcnote'>$2,100 for payments made in 2027</span></td><td class="s"><a class="srcchip" href="https://www.irs.gov/businesses/small-businesses-self-employed/am-i-required-to-file-a-form-1099-or-other-information-return" target="_blank" rel="noopener">IRS: Form 1099 thresholds</a> <a class="srcchip" href="https://www.irs.gov/pub/irs-pdf/p15.pdf" target="_blank" rel="noopener">Pub. 15 (2027)</a></td></tr></tbody></table>
   <p class="fine"><a href="https://northparktax.com/posts/corporate-tax-returns-rockford-5-year-end-moves-to-cut-your-2026-bill/" target="_blank" rel="noopener">Your page</a> as read on December 24, 2026. The other two changes your clients will ask about are in the letter below.</p>
@@ -86,15 +102,16 @@ td.old{white-space:normal}
 <p class="fine">Public IRS rules only, each linked. Nothing here is about any particular client; that part is yours.</p>
 <h2 class="sec">The rest of tax season, done the same way</h2>
 <p class="fine" style="margin-top:0">Four client letters for North Park Tax, written in your firm&rsquo;s name and voice.</p>
-<ul class="year"><li><b>January</b> What changed for 2026 returns <span class="srcnote">&larr; below</span></li><li><b>February</b> The paperwork checklist: what to send and when</li><li><b>March</b> The April 15 deadline, extensions, and estimated payments</li><li><b>April and after</b> Planning the rest of 2027 so next year is easier</li></ul>
-<div class="offer">
+<ul class="year"><li><b>January</b> What changed for 2026 returns <span class="srcnote">&uarr; above</span></li><li><b>February</b> The paperwork checklist: what to send and when</li><li><b>March</b> The April 15 deadline, extensions, and estimated payments</li><li><b>April and after</b> Planning the rest of 2027 so next year is easier</li></ul>
+<div class="offer" id="offer">
   <p class="price">$49 <span style="font-size:16px;font-weight:400;color:var(--muted)">one time, all four letters</span></p>
   <ul><li>Written for North Park Tax, every rule sourced like the ones above</li><li>Delivered within 3 days of purchase</li><li>One payment, nothing recurring</li><li>Full refund within 30 days, no questions</li></ul>
-  <a class="btn primary" id="buy" href="https://whop.com/checkout/plan_iuHHA0DU3bTGY" rel="noopener">Get all four letters &mdash; $49</a>
+  <div class="cta-row"><a class="btn primary" id="buy" href="https://whop.com/checkout/plan_iuHHA0DU3bTGY" rel="noopener">Get all four letters &mdash; $49</a><a class="btn-reply" id="reply" href="mailto:sam@samsbench.com?subject=CPA%20client%20letters%20%E2%80%94%20North%20Park%20Tax%20%28st2h2xw3%29&amp;body=Hi%20Sam%2C%0A%0AI%27m%20looking%20at%20the%20sample%20page%20for%20North%20Park%20Tax%20%28cpa/st2h2xw3%29.%0A%0AQuestion%20or%20edit%20request%3A%0A">Ask Sam or request an edit &rarr;</a></div>
+<p class="reassure">Secure card / Apple Pay checkout via Whop (no account needed). After checkout, Sam emails your checkout address within 24 hours to confirm details (all four letters delivered within 3 days) &mdash; or email <a href="mailto:sam@samsbench.com?subject=CPA%20client%20letters%20%E2%80%94%20North%20Park%20Tax%20%28st2h2xw3%29&amp;body=Hi%20Sam%2C%0A%0AI%27m%20looking%20at%20the%20sample%20page%20for%20North%20Park%20Tax%20%28cpa/st2h2xw3%29.%0A%0AQuestion%20or%20edit%20request%3A%0A" data-reply-link="1">sam@samsbench.com</a> first.</p>
   <p class="fine" style="margin:8px 0 6px;font-size:13px;line-height:1.45">Want a quick edit to the tone or numbers first? Just reply to my email before ordering.</p>
   <p class="fine">Questions? Just reply to my email. The January letter is yours to use either way.</p>
 </div>
-<footer>Made by Sam &middot; samsbench.com</footer>
+<footer>Made by Sam &middot; samsbench.com &middot; <a href="mailto:sam@samsbench.com">sam@samsbench.com</a></footer>
 </div>
 <script>
 var TOKEN = "st2h2xw3";
@@ -116,6 +133,8 @@ document.getElementById('buy').addEventListener('click', function(ev){
     setTimeout(function(){ location.href = href; }, 400);
   } else gc('buy-cpa.' + TOKEN);
 });
+
+Array.prototype.forEach.call(document.querySelectorAll('#reply,[data-reply-link]'),function(el){el.addEventListener('click',function(){gc('reply-cpa.'+TOKEN);});});
 </script>
 <script data-goatcounter="https://familyformals.goatcounter.com/count" data-goatcounter-settings='{"path": "g/cpa/st2h2xw3"}' async src="//gc.zgo.at/count.js"></script>
 </body>

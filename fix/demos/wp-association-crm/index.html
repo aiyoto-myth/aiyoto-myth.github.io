@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Summit Valley Athletics Association · Gravity Forms (#6/#7) &amp; CRM Cleanup Prototype</title>
+<script data-goatcounter="https://familyformals.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root {
+    --bg: #f5f5f4;
+    --card: #ffffff;
+    --ink: #1c1917;
+    --muted: #57534e;
+    --line: #e7e5e4;
+    --dark: #111827;
+    --gold: #b45309;
+    --gold-bg: #fef3c7;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --red: #b91c1c;
+    --red-bg: #fee2e2;
+    --blue: #1d4ed8;
+    --blue-bg: #dbeafe;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  .sb-top { background: #241A11; color: #F4EBDD; border-bottom: 2px solid #7A4B25; font: 600 13.5px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .sb-top-in { max-width: 1180px; margin: 0 auto; padding: 9px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .sb-top a { color: #EAD7A6; text-decoration: none; }
+  .sb-top a:hover { color: #fff; text-decoration: underline; }
+  .sb-top .sb-brand { font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #F4EBDD; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 16px 64px; }
+  header {
+    background: linear-gradient(135deg, #111827 0%, #292524 70%, #78350f 100%);
+    color: #fafaf9; border-radius: 14px; padding: 24px 26px; margin-bottom: 18px;
+  }
+  .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .09em; color: #fcd34d; font-weight: 700; }
+  header h1 { margin: 6px 0 8px; font-size: 24px; line-height: 1.25; }
+  header p { margin: 0; color: #d6d3d1; max-width: 82ch; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px 20px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,.04);
+  }
+  .card h2 { margin: 0 0 10px; font-size: 17px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 860px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+  .kpi { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: #fafaf9; }
+  .kpi .lbl { font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .kpi .val { font-size: 21px; font-weight: 800; margin-top: 3px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 11px; text-transform: uppercase; color: var(--muted); background: #fafaf9; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .b-ok { background: var(--ok-bg); color: var(--ok); }
+  .b-gold { background: var(--gold-bg); color: var(--gold); }
+  .b-red { background: var(--red-bg); color: var(--red); }
+  .b-blue { background: var(--blue-bg); color: var(--blue); }
+  .tag { display: inline-block; background: #f3f4f6; border: 1px solid #d1d5db; border-radius: 6px; padding: 1px 6px; font: 11.5px ui-monospace, monospace; margin: 1px 2px 1px 0; }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 12px; }
+  .filters label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; }
+  select { padding: 8px 10px; border: 1px solid #d6d3d1; border-radius: 8px; font: 13.5px inherit; background: #fff; min-width: 155px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  button, a.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 14px; border-radius: 8px;
+    border: 1px solid transparent; font: 600 13.5px inherit; cursor: pointer; text-decoration: none;
+  }
+  .btn-gold { background: var(--gold); color: #fff; }
+  .btn-ok { background: var(--ok); color: #fff; }
+  .btn-ok:hover { background: #166534; }
+  .btn-dark { background: var(--dark); color: #fff; }
+  .btn-ghost { background: #fff; color: var(--ink); border-color: #d6d3d1; }
+  .btn-email { background: transparent; color: #fafaf9; border: 1.5px solid #a8a29e; }
+  .btn-email:hover { background: rgba(255,255,255,.1); }
+  .log {
+    background: #111827; color: #e5e7eb; border-radius: 10px; padding: 12px 14px;
+    font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; max-height: 230px; overflow-y: auto;
+    overflow-wrap: anywhere;
+  }
+  .l-ok { color: #86efac; }
+  .l-warn { color: #fcd34d; }
+  .l-info { color: #93c5fd; }
+  pre {
+    margin: 0; background: #fafaf9; border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px; font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-x: auto; max-height: 210px;
+  }
+  .email-preview {
+    border: 1px solid #d6d3d1; border-radius: 10px; overflow: hidden; background: #fff; overflow-wrap: anywhere;
+  }
+  .email-head { background: #111827; color: #fcd34d; padding: 10px 14px; font-size: 13px; font-weight: 700; }
+  .email-body { padding: 14px; font-size: 13.5px; color: #292524; }
+  details.proof-box {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 18px; margin-bottom: 16px;
+  }
+  details.proof-box summary { cursor: pointer; font-weight: 700; font-size: 15px; color: var(--ink); }
+  .proof-list { margin: 10px 0 0; padding-left: 20px; font-size: 13.5px; color: var(--muted); }
+  .proof-list li { margin-bottom: 5px; }
+  .cta-bar {
+    background: #111827; color: #fafaf9; border-radius: 12px; padding: 18px 22px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+  }
+  .cta-copy { flex: 1 1 320px; }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .cta-sub { font-size: 12.5px; color: #d6d3d1; margin-top: 6px; }
+  .cta-sub a { color: #fcd34d; font-weight: 600; }
+  code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; overflow-wrap: anywhere; }
+  @media (max-width: 640px) {
+    .filters > div, .filters select, .filters button { width: 100%; min-width: 0; }
+    .cta-bar { flex-direction: column; align-items: stretch; }
+    .cta-actions { flex-direction: column; width: 100%; }
+    .cta-actions a.btn { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<nav class="sb-top" aria-label="Sam's Bench navigation">
+  <div class="sb-top-in">
+    <a href="https://samsbench.com/fix/" data-gc="fix/demo-back" data-label="wp-association-crm">&larr; All working demos</a>
+    <a class="sb-brand" href="https://samsbench.com/">Sam's Bench</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">WordPress &amp; Gravity Forms Backend Cleanup Prototype · Sample Showcase: Summit Valley Athletics Association</div>
+    <h1>Member Data Map, Gravity Forms (#6/#7) → CRM Sync &amp; Renewal Engine</h1>
+    <p>Anonymized public showcase based on a multi-region WordPress membership backend (<strong>summitathletics.example</strong> · Gravity Forms <strong>#6 Event Registration</strong>, <strong>#7 Annual Membership + Stripe</strong>, and <strong>#18 Newsletter</strong>). Test the plugin dependency audit, filter/export members by Event, Region &amp; Division, and simulate idempotent CRM tagging &amp; renewal reminders.</p>
+  </header>
+
+  <!-- 1. WORDPRESS & PLUGIN DEPENDENCY MAP -->
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+      <h2 style="margin:0;">1. WordPress Plugin Dependency Map (Protect Registrations First)</h2>
+      <div class="btn-row" style="margin:0;">
+        <button class="btn-dark" data-pfilter="all">All 8 Detected Plugins</button>
+        <button class="btn-ghost" data-pfilter="critical">Critical (Forms/Stripe)</button>
+        <button class="btn-ghost" data-pfilter="cleanup">Cleanup Candidates</button>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="kpi"><div class="lbl">Active Gravity Forms</div><div class="val">#6, #7, #18</div><div style="font-size:12px;color:var(--muted);">Event Reg · Membership Stripe · Footer</div></div>
+      <div class="kpi"><div class="lbl">Frontend Asset Footprint</div><div class="val" style="color:var(--gold);">46 CSS / 32 JS</div><div style="font-size:12px;color:var(--muted);">3 overlapping Elementor addon packs + CF7</div></div>
+      <div class="kpi"><div class="lbl">Server Header Leak</div><div class="val" style="color:var(--red);">PHP/8.2.x</div><div style="font-size:12px;color:var(--muted);"><code>X-Powered-By</code> exposed · Easy 1-line fix</div></div>
+    </div>
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+      <table>
+        <thead><tr><th>Plugin</th><th>Relied On By</th><th>Assessment</th><th>Safe Action</th></tr></thead>
+        <tbody id="plugin-rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 2. MEMBER DATA EXPLORER & EXPORT BY EVENT / REGION / DIVISION -->
+  <div class="card">
+    <h2>2. Member Data Explorer — Filter &amp; Export by Event, Region, or Division</h2>
+    <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">Shows staff exactly where Gravity Forms #6 &amp; #7 member data lives and lets admins export clean, duplicate-free Excel CSV sheets in two clicks without digging through raw Gravity Forms tables.</p>
+    <div class="filters">
+      <div>
+        <label for="f-event">Competition Event</label>
+        <select id="f-event">
+          <option value="ALL">All Events</option>
+          <option value="2027 North Regional Meet">2027 North Regional Meet</option>
+          <option value="2027 South Regional Meet">2027 South Regional Meet</option>
+          <option value="2027 SVAA Annual Championships">2027 SVAA Annual Championships</option>
+        </select>
+      </div>
+      <div>
+        <label for="f-state">Region</label>
+        <select id="f-state">
+          <option value="ALL">All Regions</option>
+          <option value="North">North</option>
+          <option value="South">South</option>
+          <option value="East">East</option>
+          <option value="West">West</option>
+        </select>
+      </div>
+      <div>
+        <label for="f-div">Division</label>
+        <select id="f-div">
+          <option value="ALL">All Divisions</option>
+          <option value="Track &amp; Sprint">Track &amp; Sprint</option>
+          <option value="Endurance 10K">Endurance 10K</option>
+          <option value="Masters Open">Masters Open</option>
+          <option value="Relay Team">Relay Team</option>
+        </select>
+      </div>
+      <div>
+        <label for="f-mem">Membership Status</label>
+        <select id="f-mem">
+          <option value="ALL">All Statuses</option>
+          <option value="Active">Active</option>
+          <option value="Expiring (7d)">Expiring (7d)</option>
+          <option value="Expiring (30d)">Expiring (30d)</option>
+          <option value="Lapsed">Lapsed</option>
+        </select>
+      </div>
+      <button class="btn-gold" id="btn-export-csv">Preview Clean CSV Export</button>
+    </div>
+
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+      <table>
+        <thead><tr><th>Entry</th><th>Member</th><th>Region</th><th>Event</th><th>Division(s)</th><th>Membership</th><th>CRM Tags</th></tr></thead>
+        <tbody id="athlete-rows"></tbody>
+      </table>
+    </div>
+
+    <div id="csv-wrap" style="margin-top:12px;display:none;">
+      <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Excel-Ready UTF-8 CSV Preview (Filtered &amp; Deduplicated)</div>
+      <pre id="csv-preview"></pre>
+    </div>
+  </div>
+
+  <!-- 3. GRAVITY FORMS -> CRM & RENEWAL REMINDER SANDBOX -->
+  <div class="grid2">
+    <div class="card">
+      <h2>3. Simulate Gravity Forms → CRM Sync &amp; Renewal Reminders</h2>
+      <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted);">Test real registration/renewal submissions and run the daily membership renewal job twice to verify zero duplicate reminders.</p>
+      <div class="btn-row">
+        <button class="btn-gold" id="btn-sim-f6">Submit Form #6 (North Member)</button>
+        <button class="btn-dark" id="btn-sim-f7">Submit Form #7 (Stripe Renewal)</button>
+        <button class="btn-ghost" id="btn-run-cron">Run Daily Renewal Cron (30d/7d)</button>
+        <button class="btn-ghost" id="btn-rerun-cron">Re-Run Cron (Verify 0 Dupes)</button>
+        <button class="btn-ghost" id="btn-reset">Reset Sandbox</button>
+      </div>
+      <h3 style="margin:14px 0 8px;font-size:12px;text-transform:uppercase;color:var(--muted);">CRM Sync &amp; Reminder Execution Log</h3>
+      <div class="log" id="crm-log"></div>
+    </div>
+
+    <div class="card">
+      <h2>4. Branded SVAA Confirmation &amp; Renewal Email Preview</h2>
+      <div class="btn-row" style="margin:0 0 10px;">
+        <button class="btn-dark" id="btn-tpl-comp">Event Confirmation (#6)</button>
+        <button class="btn-ghost" id="btn-tpl-ren">7-Day Renewal Reminder</button>
+        <button class="btn-ghost" id="btn-tpl-thx">Membership Thank-You (#7)</button>
+      </div>
+      <div class="email-preview">
+        <div class="email-head" id="em-subj">Subject: Summit Valley Athletics — 2027 North Regional Meet Registration Confirmed</div>
+        <div class="email-body" id="em-body"></div>
+      </div>
+      <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);">Every email fires only on verified <code>payment_status == 'Paid'</code> (Stripe webhook confirmed) or an un-sent renewal meta flag (<code>_svaa_reminder_7d_sent_2027</code>), eliminating double emails and unpaid ghost entries.</p>
+    </div>
+  </div>
+
+  <details class="proof-box">
+    <summary>Exact Deliverables &amp; Verification Proof (Click to inspect package manifest &amp; handover checklist)</summary>
+    <ul class="proof-list">
+      <li><strong>Full source files:</strong> WordPress MU-plugin for Gravity Forms #6/#7 CRM tag sync &amp; idempotent 30d/7d renewal cron, admin UTF-8 CSV exporter (filtered by Event/Region/Division), and branded HTML email templates.</li>
+      <li><strong>Plain-English setup guide:</strong> Plugin dependency map (protecting live Stripe feeds), staging cleanup plan, and staff CSV export walkthrough.</li>
+      <li><strong>Staging verification:</strong> Tested Stripe Paid-only webhook gating, 0 duplicate reminders across repeated cron runs, and UTF-8 Excel export formatting.</li>
+      <li><strong>7-day bug-fix warranty:</strong> Free adjustments against the agreed Phase 1 spec for 7 days post-deployment.</li>
+    </ul>
+  </details>
+
+  <div class="cta-bar">
+    <div class="cta-copy">
+      <strong style="font-size:16px;">Phase 1 Fixed-Price Implementation: $299 USD · Turnaround 3–4 Business Days</strong>
+      <div class="cta-sub">Includes plugin dependency map, Form #6/#7 member CSV exporter, CRM tag cleanup, idempotent renewal reminders, staging test, 7-day bug-fix warranty &amp; <a href="https://samsbench.com/refund/">30-day refund policy</a>.</div>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-ok" href="https://whop.com/checkout/plan_qYDh1jwEbKoCc" target="_blank" rel="noopener" data-gc="fix/buy-click" data-label="wp-association-crm-299">Pay $299 via Whop &rarr;</a>
+      <a class="btn btn-email" href="mailto:sam@samsbench.com?subject=Association%20Gravity%20Forms%20%26%20CRM%20Cleanup%20(%24299)" data-gc="fix/email-click" data-label="wp-association-crm-email">Email spec / tweak first</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const PLUGINS = [
+  { name: "gravityforms", usedBy: "Forms #6, #7, #18 (Events, Memberships, Newsletter)", cat: "critical", badge: ["Critical — Keep", "b-ok"], action: "Keep updated; document entry tables & custom meta keys." },
+  { name: "gravityformsstripe", usedBy: "Form #6 & #7 Stripe checkout feeds", cat: "critical", badge: ["Critical — Keep", "b-ok"], action: "Verify webhook signing & trigger emails only on Paid status." },
+  { name: "elementor + elementor-pro", usedBy: "Core page layouts & site templates", cat: "critical", badge: ["Critical — Keep", "b-ok"], action: "Keep; audit unused widgets before touching production." },
+  { name: "contact-form-7", usedBy: "Redundant second form engine", cat: "cleanup", badge: ["Cleanup Candidate", "b-gold"], action: "Scan for any active [contact-form-7] shortcodes; migrate to GF & deactivate." },
+  { name: "essential-addons-for-elementor-lite", usedBy: "Extra Elementor widgets (adds CSS/JS weight)", cat: "cleanup", badge: ["Overlap Audit", "b-gold"], action: "Check active widgets; disable unused modules on staging." },
+  { name: "powerpack-elements", usedBy: "Overlapping Elementor addon pack", cat: "cleanup", badge: ["Overlap Audit", "b-gold"], action: "Consolidate duplicated widgets with Elementor Pro in Phase 2." },
+  { name: "header-footer-elementor", usedBy: "Header/footer wrapper (overlaps Elementor Pro Theme Builder)", cat: "cleanup", badge: ["Overlap Audit", "b-gold"], action: "Verify header/footer templates before any change." },
+  { name: "wp-paginate", usedBy: "Archive pagination", cat: "cleanup", badge: ["Low Impact", "b-blue"], action: "Keep if blog/events pagination uses it; otherwise replaceable." }
+];
+
+const BASE_MEMBERS = [
+  { id: 4102, name: "Jordan Alvarez", email: "jordan.alvarez@member.example", state: "North", event: "2027 North Regional Meet", divs: ["Track & Sprint", "Relay Team"], mem: "Expiring (30d)", tags: ["role:member", "region:north", "event:2027-north-regional"] },
+  { id: 4103, name: "Priya Nair", email: "priya.nair@member.example", state: "South", event: "2027 South Regional Meet", divs: ["Endurance 10K"], mem: "Expiring (7d)", tags: ["role:member", "region:south", "division:endurance-10k"] },
+  { id: 4104, name: "Devon Brooks", email: "devon.brooks@member.example", state: "East", event: "2027 SVAA Annual Championships", divs: ["Masters Open", "Endurance 10K"], mem: "Active", tags: ["role:member", "region:east", "membership:active-2027"] },
+  { id: 4105, name: "Kira Solis", email: "kira.solis@member.example", state: "West", event: "2027 South Regional Meet", divs: ["Relay Team"], mem: "Lapsed", tags: ["role:member", "region:west", "membership:lapsed"] },
+  { id: 4106, name: "Caleb Foster", email: "caleb.foster@member.example", state: "North", event: "2027 SVAA Annual Championships", divs: ["Masters Open"], mem: "Active", tags: ["role:member", "region:north", "event:2027-svaa-championships"] }
+];
+
+let members = JSON.parse(JSON.stringify(BASE_MEMBERS));
+let sentReminders = new Set();
+let pluginFilter = "all";
+
+function renderPlugins() {
+  const rows = PLUGINS.filter(p => pluginFilter === "all" || p.cat === pluginFilter);
+  document.getElementById("plugin-rows").innerHTML = rows.map(p => `<tr>
+    <td><code>${p.name}</code></td>
+    <td>${p.usedBy}</td>
+    <td><span class="badge ${p.badge[1]}">${p.badge[0]}</span></td>
+    <td>${p.action}</td>
+  </tr>`).join("");
+}
+
+function getFilteredMembers() {
+  const ev = document.getElementById("f-event").value;
+  const st = document.getElementById("f-state").value;
+  const dv = document.getElementById("f-div").value;
+  const mm = document.getElementById("f-mem").value;
+  return members.filter(a =>
+    (ev === "ALL" || a.event === ev) &&
+    (st === "ALL" || a.state === st) &&
+    (dv === "ALL" || a.divs.includes(dv)) &&
+    (mm === "ALL" || a.mem === mm)
+  );
+}
+
+function renderMembers() {
+  const rows = getFilteredMembers();
+  const tbody = document.getElementById("athlete-rows");
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);">No member entries match the selected filters.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = rows.map(a => {
+    const mCls = a.mem === "Active" ? "b-ok" : (a.mem === "Lapsed" ? "b-red" : "b-gold");
+    return `<tr>
+      <td><strong>#${a.id}</strong></td>
+      <td><strong>${a.name}</strong><div style="font-size:12px;color:var(--muted);">${a.email}</div></td>
+      <td>${a.state}</td>
+      <td>${a.event}</td>
+      <td>${a.divs.join(", ")}</td>
+      <td><span class="badge ${mCls}">${a.mem}</span></td>
+      <td>${a.tags.map(t => `<span class="tag">${t}</span>`).join("")}</td>
+    </tr>`;
+  }).join("");
+}
+
+function addLog(msg, cls = "l-info") {
+  const box = document.getElementById("crm-log");
+  const ts = new Date().toISOString().slice(11, 19);
+  const el = document.createElement("div");
+  el.className = cls;
+  el.textContent = `[${ts}] ${msg}`;
+  box.prepend(el);
+}
+
+document.querySelectorAll("[data-pfilter]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    pluginFilter = btn.dataset.pfilter;
+    document.querySelectorAll("[data-pfilter]").forEach(b => b.className = "btn-ghost");
+    btn.className = "btn-dark";
+    renderPlugins();
+  });
+});
+
+["f-event", "f-state", "f-div", "f-mem"].forEach(id => {
+  document.getElementById(id).addEventListener("change", () => {
+    renderMembers();
+    document.getElementById("csv-wrap").style.display = "none";
+  });
+});
+
+document.getElementById("btn-export-csv").addEventListener("click", () => {
+  const rows = getFilteredMembers();
+  const lines = ["Entry ID,Member Name,Email,Region,Competition Event,Primary Division,Secondary Division,Membership Status"];
+  rows.forEach(a => {
+    lines.push(`${a.id},"${a.name}",${a.email},${a.state},"${a.event}","${a.divs[0] || ""}","${a.divs[1] || ""}",${a.mem}`);
+  });
+  document.getElementById("csv-preview").textContent = lines.join("\n");
+  document.getElementById("csv-wrap").style.display = "block";
+  addLog(`CSV EXPORT: Generated ${rows.length} deduplicated member row(s) with UTF-8 BOM for Excel.`, "l-ok");
+});
+
+document.getElementById("btn-sim-f6").addEventListener("click", () => {
+  const newId = 4100 + members.length + 2;
+  const rec = {
+    id: newId, name: "Morgan Reyes", email: `morgan.${newId}@member.example`,
+    state: "North", event: "2027 North Regional Meet", divs: ["Track & Sprint"],
+    mem: "Active", tags: ["source:gravity-forms-6", "role:member", "region:north", "event:2027-north-regional", "division:track-sprint"]
+  };
+  members.unshift(rec);
+  renderMembers();
+  addLog(`FORM #6 PAID (Stripe): Upserted CRM contact ${rec.email} with 5 normalized tags + sent Event Confirmation.`, "l-ok");
+});
+
+document.getElementById("btn-sim-f7").addEventListener("click", () => {
+  const target = members.find(a => a.mem.startsWith("Expiring") || a.mem === "Lapsed");
+  if (!target) {
+    addLog("FORM #7 RENEWAL: All members in sandbox are already Active for 2027.", "l-info");
+    return;
+  }
+  target.mem = "Active";
+  if (!target.tags.includes("membership:active-2027")) target.tags.push("membership:active-2027");
+  if (!target.tags.includes("membership:renewal")) target.tags.push("membership:renewal");
+  renderMembers();
+  addLog(`FORM #7 RENEWAL (Stripe Paid): Upgraded ${target.name} (${target.state}) → Active 2027, removed lapsed/reminder flags, sent Branded Thank-You.`, "l-ok");
+});
+
+function runCron() {
+  let sent = 0;
+  members.forEach(a => {
+    if (a.mem === "Expiring (30d)" || a.mem === "Expiring (7d)") {
+      const win = a.mem.includes("7d") ? "7d" : "30d";
+      const key = `${a.email}|${win}|2027`;
+      if (!sentReminders.has(key)) {
+        sentReminders.add(key);
+        sent++;
+        addLog(`REMINDER SENT (${win}): ${a.name} <${a.email}> (${a.state}) — meta flag _svaa_reminder_${win}_sent_2027 saved.`, "l-ok");
+      }
+    }
+  });
+  if (sent === 0) {
+    addLog("IDEMPOTENCY GUARD: 0 duplicate renewal emails sent — all due members already marked sent for this window.", "l-warn");
+  }
+}
+
+document.getElementById("btn-run-cron").addEventListener("click", runCron);
+document.getElementById("btn-rerun-cron").addEventListener("click", runCron);
+document.getElementById("btn-reset").addEventListener("click", () => {
+  members = JSON.parse(JSON.stringify(BASE_MEMBERS));
+  sentReminders = new Set();
+  renderMembers();
+  document.getElementById("crm-log").innerHTML = "";
+  addLog("Sandbox reset. Ready to test Gravity Forms #6/#7 CRM sync & idempotent renewal reminders.", "l-info");
+});
+
+const EMAIL_TEMPLATES = {
+  comp: {
+    subj: "Subject: Summit Valley Athletics — 2027 North Regional Meet Registration Confirmed",
+    body: `<p>Hi Jordan,</p><p>Your entry for <strong>2027 North Regional Meet</strong> (<em>Track &amp; Sprint, Relay Team</em>) has been confirmed via Stripe.</p><p><strong>Entry Reference:</strong> #4102 · <strong>Region:</strong> North · <strong>Membership:</strong> Verified</p><p>Check-in schedule and event guidelines will arrive 10 days before meet day.</p><p><strong>Summit Valley Athletics Association</strong></p>`
+  },
+  ren: {
+    subj: "Subject: Summit Valley Athletics — Your Annual Membership Renews in 7 Days",
+    body: `<p>Hi Priya,</p><p>Your Summit Valley Athletics annual membership expires in <strong>7 days</strong>. Renew online in under 2 minutes so your South Regional Meet eligibility stays uninterrupted.</p><p><strong>Direct Renewal Link:</strong> <code>summitathletics.example/membership-payment/</code></p><p><em>Already renewed? You can safely ignore this reminder—Form #7 automatically clears renewal flags once Stripe confirms payment.</em></p>`
+  },
+  thx: {
+    subj: "Subject: Thank You — Your 2027 Summit Valley Athletics Membership Is Active",
+    body: `<p>Hi Priya,</p><p>Thank you for renewing your annual Summit Valley Athletics membership. Your profile has been tagged <code>membership:active-2027</code> and your Stripe receipt is attached.</p><p>You are cleared to register for all 2027 regional and championship events.</p><p><strong>Summit Valley Athletics Association</strong></p>`
+  }
+};
+
+function showTpl(key) {
+  document.getElementById("em-subj").textContent = EMAIL_TEMPLATES[key].subj;
+  document.getElementById("em-body").innerHTML = EMAIL_TEMPLATES[key].body;
+}
+
+document.getElementById("btn-tpl-comp").addEventListener("click", () => showTpl("comp"));
+document.getElementById("btn-tpl-ren").addEventListener("click", () => showTpl("ren"));
+document.getElementById("btn-tpl-thx").addEventListener("click", () => showTpl("thx"));
+
+document.addEventListener("click", (e) => {
+  const el = e.target && e.target.closest ? e.target.closest("[data-gc]") : null;
+  if (!el) return;
+  try {
+    if (window.goatcounter && typeof window.goatcounter.count === "function") {
+      window.goatcounter.count({ path: el.getAttribute("data-gc"), title: el.getAttribute("data-label") || el.textContent.trim(), event: true });
+    }
+  } catch (_) {}
+});
+
+renderPlugins();
+renderMembers();
+showTpl("comp");
+addLog("Loaded sample SVAA form schema (#6 Event Reg, #7 Membership Payment, #18 Footer). Try filtering or simulating a run.", "l-info");
+</script>
+</body>
+</html>

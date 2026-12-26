@@ -55,7 +55,22 @@ td.new{white-space:normal;font-size:17px}td.new .srcnote,td.old .srcnote{display
 td.old{white-space:normal}
 .doc h3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;margin:20px 0 2px}
 .doc h3+p{margin-top:2px}
+
+/* g-conv-v2 */
+.jumpbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin:12px 0 16px;font:14px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;overflow-wrap:anywhere}
+.jumpbar .jmeta{color:var(--muted)}
+.jumpbar .jlinks{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.jumpbar a{color:var(--acc);font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 8px}
+.cta-row #buy,.cta-row #reply{margin:0;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn-reply{border:2px solid var(--acc);background:transparent;color:var(--acc);border-radius:10px;padding:11px 18px;font:700 16px/1.25 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.btn-reply:hover{opacity:.85}
+.reassure{font:13.5px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--muted);margin:10px 0 8px;overflow-wrap:anywhere}
+.reassure a,footer a{color:var(--acc)}
+footer{overflow-wrap:anywhere}
+@media (max-width:560px){.cta-row{flex-direction:column;align-items:stretch}#buy,#reply,.cta-row #buy,.cta-row #reply{display:block!important;width:100%!important;text-align:center!important;min-height:48px;box-sizing:border-box}.jumpbar{padding:9px 11px;font-size:13.5px}}
 </style>
+<!-- g-conv-v2 -->
 </head>
 <body>
 <div class="wrap">
@@ -65,6 +80,7 @@ td.old{white-space:normal}
   <h1>Three changes your clients will ask about this season</h1>
   <p class="lede">What is different on the 2026 returns you&rsquo;ll file this spring, each linked to the irs.gov page it comes from, and a January client letter in McMahon, Schleifer &amp; Wood&rsquo;s name that explains them.</p>
 </header>
+<nav class="jumpbar" aria-label="Quick actions"><span class="jmeta">Free sample below &middot; Full package $49 one time</span><span class="jlinks"><a href="#offer">See package &amp; checkout &darr;</a><a href="mailto:sam@samsbench.com?subject=CPA%20client%20letters%20%E2%80%94%20McMahon%2C%20Schleifer%20%26%20Wood%20%28lwmps3lz%29&amp;body=Hi%20Sam%2C%0A%0AI%27m%20looking%20at%20the%20sample%20page%20for%20McMahon%2C%20Schleifer%20%26%20Wood%20%28cpa/lwmps3lz%29.%0A%0AQuestion%20or%20edit%20request%3A%0A" data-reply-link="1">Email Sam</a></span></nav>
 <section class="redline" aria-label="Three changes for 2026 returns">
   <table><thead><tr><th></th><th>Before</th><th>2026 returns (filed in 2027)</th><th>Source</th></tr></thead><tbody><tr><th scope="row">Form 1099-NEC threshold<span class="who">Clients who pay contractors</span></th><td class="old" data-l="Before: ">$600 <span class='srcnote'>payments through 2025</span></td><td class="new" data-l="2026 returns: ">$2,000 <span class='srcnote'>payments made in 2026, forms due Feb 1, 2027</span><span class='srcnote'>$2,100 for payments made in 2027</span></td><td class="s"><a class="srcchip" href="https://www.irs.gov/businesses/small-businesses-self-employed/am-i-required-to-file-a-form-1099-or-other-information-return" target="_blank" rel="noopener">IRS: Form 1099 thresholds</a> <a class="srcchip" href="https://www.irs.gov/pub/irs-pdf/p15.pdf" target="_blank" rel="noopener">Pub. 15 (2027)</a></td></tr><tr><th scope="row">Charity deduction if you don&rsquo;t itemize<span class="who">Standard-deduction filers</span></th><td class="old" data-l="Before: ">&mdash; <span class='srcnote'>new from tax year 2026</span></td><td class="new" data-l="2026 returns: ">$1,000 <span class='srcnote'>($2,000 married filing jointly), cash gifts only</span></td><td class="s"><a class="srcchip" href="https://www.irs.gov/newsroom/irs-reminder-permanent-charitable-contribution-deduction-begins-for-returns-filed-next-year-for-taxpayers-who-do-not-itemize" target="_blank" rel="noopener">IRS IR-2026-135</a></td></tr><tr><th scope="row">Tips and overtime deductions<span class="who">Servers, salon staff, hourly workers</span></th><td class="old" data-l="Before: ">Tax year 2025 <span class='srcnote'>first year</span></td><td class="new" data-l="2026 returns: ">Continue for 2026 <span class='srcnote'>tips up to $25,000; overtime up to $12,500 ($25,000 joint); W-2 box 12 codes TP and TT are new</span></td><td class="s"><a class="srcchip" href="https://www.irs.gov/newsroom/one-big-beautiful-bill-act-tax-deductions-for-working-americans-and-seniors" target="_blank" rel="noopener">IRS FS-2025-03</a> <a class="srcchip" href="https://www.irs.gov/pub/irs-pdf/iw2w3.pdf" target="_blank" rel="noopener">W-2 instructions (2026)</a></td></tr></tbody></table>
   <p class="fine">Checked on irs.gov on December 24, 2026. If the IRS changes anything before you send, reply and I&rsquo;ll update the draft the same day.</p>
@@ -86,15 +102,16 @@ td.old{white-space:normal}
 <p class="fine">Public IRS rules only, each linked. Nothing here is about any particular client; that part is yours.</p>
 <h2 class="sec">The rest of tax season, done the same way</h2>
 <p class="fine" style="margin-top:0">Four client letters for McMahon, Schleifer &amp; Wood, LLC, written in your firm&rsquo;s name and voice.</p>
-<ul class="year"><li><b>January</b> What changed for 2026 returns <span class="srcnote">&larr; below</span></li><li><b>February</b> The paperwork checklist: what to send and when</li><li><b>March</b> The April 15 deadline, extensions, and estimated payments</li><li><b>April and after</b> Planning the rest of 2027 so next year is easier</li></ul>
-<div class="offer">
+<ul class="year"><li><b>January</b> What changed for 2026 returns <span class="srcnote">&uarr; above</span></li><li><b>February</b> The paperwork checklist: what to send and when</li><li><b>March</b> The April 15 deadline, extensions, and estimated payments</li><li><b>April and after</b> Planning the rest of 2027 so next year is easier</li></ul>
+<div class="offer" id="offer">
   <p class="price">$49 <span style="font-size:16px;font-weight:400;color:var(--muted)">one time, all four letters</span></p>
   <ul><li>Written for McMahon, Schleifer &amp; Wood, LLC, every rule sourced like the ones above</li><li>Delivered within 3 days of purchase</li><li>One payment, nothing recurring</li><li>Full refund within 30 days, no questions</li></ul>
-  <a class="btn primary" id="buy" href="https://whop.com/checkout/plan_iuHHA0DU3bTGY" rel="noopener">Get all four letters &mdash; $49</a>
+  <div class="cta-row"><a class="btn primary" id="buy" href="https://whop.com/checkout/plan_iuHHA0DU3bTGY" rel="noopener">Get all four letters &mdash; $49</a><a class="btn-reply" id="reply" href="mailto:sam@samsbench.com?subject=CPA%20client%20letters%20%E2%80%94%20McMahon%2C%20Schleifer%20%26%20Wood%20%28lwmps3lz%29&amp;body=Hi%20Sam%2C%0A%0AI%27m%20looking%20at%20the%20sample%20page%20for%20McMahon%2C%20Schleifer%20%26%20Wood%20%28cpa/lwmps3lz%29.%0A%0AQuestion%20or%20edit%20request%3A%0A">Ask Sam or request an edit &rarr;</a></div>
+<p class="reassure">Secure card / Apple Pay checkout via Whop (no account needed). After checkout, Sam emails your checkout address within 24 hours to confirm details (all four letters delivered within 3 days) &mdash; or email <a href="mailto:sam@samsbench.com?subject=CPA%20client%20letters%20%E2%80%94%20McMahon%2C%20Schleifer%20%26%20Wood%20%28lwmps3lz%29&amp;body=Hi%20Sam%2C%0A%0AI%27m%20looking%20at%20the%20sample%20page%20for%20McMahon%2C%20Schleifer%20%26%20Wood%20%28cpa/lwmps3lz%29.%0A%0AQuestion%20or%20edit%20request%3A%0A" data-reply-link="1">sam@samsbench.com</a> first.</p>
   <p class="fine" style="margin:8px 0 6px;font-size:13px;line-height:1.45">Want a quick edit to the tone or numbers first? Just reply to my email before ordering.</p>
   <p class="fine">Questions? Just reply to my email. The January letter is yours to use either way.</p>
 </div>
-<footer>Made by Sam &middot; samsbench.com</footer>
+<footer>Made by Sam &middot; samsbench.com &middot; <a href="mailto:sam@samsbench.com">sam@samsbench.com</a></footer>
 </div>
 <script>
 var TOKEN = "lwmps3lz";
@@ -116,6 +133,8 @@ document.getElementById('buy').addEventListener('click', function(ev){
     setTimeout(function(){ location.href = href; }, 400);
   } else gc('buy-cpa.' + TOKEN);
 });
+
+Array.prototype.forEach.call(document.querySelectorAll('#reply,[data-reply-link]'),function(el){el.addEventListener('click',function(){gc('reply-cpa.'+TOKEN);});});
 </script>
 <script data-goatcounter="https://familyformals.goatcounter.com/count" data-goatcounter-settings='{"path": "g/cpa/lwmps3lz"}' async src="//gc.zgo.at/count.js"></script>
 </body>

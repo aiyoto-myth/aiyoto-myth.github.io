@@ -55,7 +55,22 @@ h3{font-size:15px;margin:14px 0 6px;color:var(--muted);font-weight:600}
 .have li{margin:4px 0;font-size:15px}
 .ecard .ti{overflow-wrap:anywhere}
 .sec{overflow-wrap:anywhere;max-width:100%}
+
+/* g-conv-v2 */
+.jumpbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin:12px 0 16px;font:14px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;overflow-wrap:anywhere}
+.jumpbar .jmeta{color:var(--muted)}
+.jumpbar .jlinks{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.jumpbar a{color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 8px}
+.cta-row #buy,.cta-row #reply{margin:0;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn-reply{border:2px solid var(--green);background:transparent;color:var(--green);border-radius:10px;padding:11px 18px;font:700 16px/1.25 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.btn-reply:hover{opacity:.85}
+.reassure{font:13.5px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--muted);margin:10px 0 8px;overflow-wrap:anywhere}
+.reassure a,footer a{color:var(--green)}
+footer{overflow-wrap:anywhere}
+@media (max-width:560px){.cta-row{flex-direction:column;align-items:stretch}#buy,#reply,.cta-row #buy,.cta-row #reply{display:block!important;width:100%!important;text-align:center!important;min-height:48px;box-sizing:border-box}.jumpbar{padding:9px 11px;font-size:13.5px}}
 </style>
+<!-- g-conv-v2 -->
 </head>
 <body>
 <div class="awn" aria-hidden="true"></div>
@@ -89,13 +104,14 @@ h3{font-size:15px;margin:14px 0 6px;color:var(--muted);font-weight:600}
 <h2>On the day</h2>
 <ol class="steps"><li><b>1</b>Take the entries as they come in</li><li><b>2</b>Print every exhibit card and receipt</li><li><b>3</b>Type the judges&rsquo; placings</li><li><b>4</b>It works out each exhibitor&rsquo;s prize money and points</li></ol>
 
-<div class="offer">
+<div class="offer" id="offer">
 <p class="price">Free up to 60 entries</p>
 <ul><li>US$29 once for this show, full refund within 30 days</li><li>No sign-up or login</li><li>Questions? Just reply to my email.</li></ul>
-<a class="buy" data-ev="buy" href="https://whop.com/checkout/plan_AP2gUS0RuTt6c">Get the whole show &mdash; US$29</a>
+<div class="cta-row"><a class="buy" id="buy" data-ev="buy" href="https://whop.com/checkout/plan_AP2gUS0RuTt6c">Get the whole show &mdash; US$29</a><a class="btn-reply" id="reply" href="mailto:sam@samsbench.com?subject=Show%20Secretary%20setup%20%E2%80%94%20Kalamunda%20Show%20%284bz626sm%29&amp;body=Hi%20Sam%2C%0A%0AI%27m%20looking%20at%20the%20sample%20page%20for%20Kalamunda%20Show%20%28show/4bz626sm%29.%0A%0AQuestion%20or%20edit%20request%3A%0A">Ask Sam or request an edit &rarr;</a></div>
+<p class="reassure">Secure card / Apple Pay checkout via Whop (no account needed). Unlocks immediately with your checkout email; Sam also emails within 24 hours if you need any class or fee adjusted &mdash; or email <a href="mailto:sam@samsbench.com?subject=Show%20Secretary%20setup%20%E2%80%94%20Kalamunda%20Show%20%284bz626sm%29&amp;body=Hi%20Sam%2C%0A%0AI%27m%20looking%20at%20the%20sample%20page%20for%20Kalamunda%20Show%20%28show/4bz626sm%29.%0A%0AQuestion%20or%20edit%20request%3A%0A" data-reply-link="1">sam@samsbench.com</a> first.</p>
   <p class="fine" style="margin:8px 0 0;font-size:13.5px;line-height:1.45;opacity:0.9">US$29 once unlocks unlimited entries for this show (free up to 60) — after checkout, open your show link above and enter your checkout email to unlock. Need a class or fee adjusted first? Just reply to my email.</p>
 </div>
-<footer>Made by Sam &middot; samsbench.com<br>Not affiliated with Kalamunda and Districts Agricultural Society: this was set up for you from your published schedule.</footer>
+<footer>Made by Sam &middot; samsbench.com &middot; <a href="mailto:sam@samsbench.com">sam@samsbench.com</a><br>Not affiliated with Kalamunda and Districts Agricultural Society: this was set up for you from your published schedule.</footer>
 </div>
 <script>
 var TOKEN = "4bz626sm";
@@ -109,6 +125,8 @@ Array.prototype.forEach.call(document.querySelectorAll('a[data-ev]'), function(a
     } else gc(name);
   });
 });
+
+Array.prototype.forEach.call(document.querySelectorAll('#reply,[data-reply-link]'),function(el){el.addEventListener('click',function(){gc('reply-show.'+TOKEN);});});
 </script>
 <script data-goatcounter="https://familyformals.goatcounter.com/count" data-goatcounter-settings='{"path": "g/show/4bz626sm"}' async src="https://gc.zgo.at/count.js"></script>
 </body>

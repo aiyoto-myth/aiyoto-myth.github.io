@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Phase 1 Audit Microservice &amp; n8n Speed-to-Lead Demo · /r/hartman-injury-law</title>
+<script data-goatcounter="https://familyformals.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>
   :root {
     --bg: #0f172a;
@@ -26,7 +27,12 @@
     background: var(--paper);
     color: var(--ink);
   }
-  .wrap { max-width: 1140px; margin: 0 auto; padding: 24px 16px 64px; }
+  .sb-top { background: #241A11; color: #F4EBDD; border-bottom: 2px solid #7A4B25; font: 600 13.5px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .sb-top-in { max-width: 1140px; margin: 0 auto; padding: 9px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .sb-top a { color: #EAD7A6; text-decoration: none; }
+  .sb-top a:hover { color: #fff; text-decoration: underline; }
+  .sb-top .sb-brand { font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #F4EBDD; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 20px 16px 64px; }
   header {
     background: var(--bg);
     color: #f8fafc;
@@ -65,11 +71,12 @@
   .r-green { border-color: var(--green); color: var(--green); background: #f0fdf4; }
   .bench { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid2 > *, .scores > *, .card { min-width: 0; }
   @media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } }
   table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
   th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
   th { font-size: 11px; text-transform: uppercase; color: var(--muted); background: #f8fafc; }
-  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
   .b-red { background: #fef2f2; color: var(--red); border: 1px solid #fecaca; }
   .b-amber { background: #fffbeb; color: var(--amber); border: 1px solid #fde68a; }
   .b-green { background: #f0fdf4; color: var(--green); border: 1px solid #bbf7d0; }
@@ -77,25 +84,62 @@
   input, select { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; }
   label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin: 10px 0 4px; }
   button.btn, a.btn {
-    display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 14px; border-radius: 8px;
     border: 1px solid transparent; font: 600 14px inherit; cursor: pointer; text-decoration: none;
   }
   .btn-primary { background: var(--blue); color: #fff; }
+  .btn-ok { background: var(--green); color: #fff; }
+  .btn-ok:hover { background: #15803d; }
   .btn-dark { background: var(--bg); color: #fff; }
   .btn-ghost { background: #fff; color: var(--ink); border-color: #cbd5e1; }
+  .btn-email { background: transparent; color: #f8fafc; border: 1.5px solid #94a3b8; }
+  .btn-email:hover { background: rgba(255,255,255,.1); }
   .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .term {
     background: #0b1120; color: #e2e8f0; border-radius: 10px; padding: 12px 14px;
     font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; max-height: 260px; overflow-y: auto;
+    overflow-wrap: anywhere;
   }
   .t-ok { color: #86efac; }
   .t-err { color: #fca5a5; }
   .t-info { color: #93c5fd; }
-  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
-  @media print { .tabs, .no-print { display: none !important; } body { background: #fff; } }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; overflow-wrap: anywhere; }
+  header code { background: rgba(255,255,255,.15); color: #f8fafc; }
+  pre.proof-code {
+    margin: 10px 0 0; background: #0b1120; color: #e2e8f0; border-radius: 8px; padding: 12px;
+    font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-x: auto; max-height: 230px;
+  }
+  details.proof-box {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 18px; margin-bottom: 16px;
+  }
+  details.proof-box summary { cursor: pointer; font-weight: 700; font-size: 15px; color: var(--ink); }
+  .proof-list { margin: 10px 0 0; padding-left: 20px; font-size: 13.5px; color: var(--muted); }
+  .proof-list li { margin-bottom: 5px; }
+  .cta-bar {
+    background: var(--bg); color: #f8fafc; border-radius: 12px; padding: 18px 22px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+  }
+  .cta-copy { flex: 1 1 320px; }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .cta-sub { font-size: 12.5px; color: #cbd5e1; margin-top: 6px; }
+  .cta-sub a { color: #38bdf8; font-weight: 600; }
+  @media (max-width: 640px) {
+    .cta-bar { flex-direction: column; align-items: stretch; }
+    .cta-actions { flex-direction: column; width: 100%; }
+    .cta-actions a.btn { width: 100%; text-align: center; }
+  }
+  @media print { .sb-top, .tabs, .no-print, .proof-box, .cta-bar { display: none !important; } body { background: #fff; } }
 </style>
 </head>
 <body>
+<nav class="sb-top no-print" aria-label="Sam's Bench navigation">
+  <div class="sb-top-in">
+    <a href="https://samsbench.com/fix/" data-gc="fix/demo-back" data-label="n8n-audit-speed-to-lead">&larr; All working demos</a>
+    <a class="sb-brand" href="https://samsbench.com/">Sam's Bench</a>
+  </div>
+</nav>
+
 <div class="wrap">
   <header>
     <div class="eyebrow">Phase 1 Architecture &amp; Deliverable Prototype · Ubuntu 24.04 VPS (5.0 GB Docker Cap)</div>
@@ -155,38 +199,44 @@
       <div class="grid2">
         <div>
           <h3 style="margin:0 0 8px;font-size:14px;">Core Web Vitals (Mobile)</h3>
-          <table>
-            <thead><tr><th>Metric</th><th>Firm</th><th>Target</th><th>Status</th></tr></thead>
-            <tbody>
-              <tr><td>LCP (Largest Contentful Paint)</td><td><strong>5.4 s</strong></td><td>&le; 2.5 s</td><td><span class="badge b-red">Poor</span></td></tr>
-              <tr><td>TBT (Total Blocking Time)</td><td><strong>890 ms</strong></td><td>&le; 200 ms</td><td><span class="badge b-red">Poor</span></td></tr>
-              <tr><td>CLS (Cumulative Layout Shift)</td><td><strong>0.21</strong></td><td>&le; 0.10</td><td><span class="badge b-amber">Needs Work</span></td></tr>
-            </tbody>
-          </table>
+          <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+            <table>
+              <thead><tr><th>Metric</th><th>Firm</th><th>Target</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>LCP (Largest Contentful Paint)</td><td><strong>5.4 s</strong></td><td>&le; 2.5 s</td><td><span class="badge b-red">Poor</span></td></tr>
+                <tr><td>TBT (Total Blocking Time)</td><td><strong>890 ms</strong></td><td>&le; 200 ms</td><td><span class="badge b-red">Poor</span></td></tr>
+                <tr><td>CLS (Cumulative Layout Shift)</td><td><strong>0.21</strong></td><td>&le; 0.10</td><td><span class="badge b-amber">Needs Work</span></td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
         <div>
           <h3 style="margin:0 0 8px;font-size:14px;">Detected Vendors, Overlays &amp; Pre-Consent Trackers</h3>
-          <table>
-            <thead><tr><th>Category</th><th>Detected Signature</th><th>Risk</th></tr></thead>
-            <tbody>
-              <tr><td>Legacy Legal CMS</td><td><code>FindLaw</code> (static.findlaw.com)</td><td><span class="badge b-amber">Lock-in</span></td></tr>
-              <tr><td>A11y Overlay</td><td><code>accessiBe</code> (acsbapp.com/apps/app/dist)</td><td><span class="badge b-red">ADA Demand Risk</span></td></tr>
-              <tr><td>Pre-Consent Scripts</td><td><code>ApexChat</code>, <code>Hotjar</code>, <code>Meta Pixel</code></td><td><span class="badge b-red">Fires Pre-Consent</span></td></tr>
-            </tbody>
-          </table>
+          <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+            <table>
+              <thead><tr><th>Category</th><th>Detected Signature</th><th>Risk</th></tr></thead>
+              <tbody>
+                <tr><td>Legacy Legal CMS</td><td><code>FindLaw</code> (static.findlaw.com)</td><td><span class="badge b-amber">Lock-in</span></td></tr>
+                <tr><td>A11y Overlay</td><td><code>accessiBe</code> (acsbapp.com/apps/app/dist)</td><td><span class="badge b-red">ADA Demand Risk</span></td></tr>
+                <tr><td>Pre-Consent Scripts</td><td><code>ApexChat</code>, <code>Hotjar</code>, <code>Meta Pixel</code></td><td><span class="badge b-red">Fires Pre-Consent</span></td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 
       <h3 style="margin:16px 0 8px;font-size:14px;"><code>@axe-core/playwright</code> WCAG 2.0/2.1/2.2 AA Violations (Top Failing Selectors)</h3>
-      <table>
-        <thead><tr><th>Rule ID</th><th>Impact</th><th>Count</th><th>Failing Selector Sample</th></tr></thead>
-        <tbody>
-          <tr><td><code>color-contrast</code></td><td><span class="badge b-red">Serious</span></td><td>6</td><td><code>.hero-cta-banner &gt; a.btn-gold</code></td></tr>
-          <tr><td><code>label</code></td><td><span class="badge b-red">Critical</span></td><td>4</td><td><code>form#case-eval input[name="phone"]</code></td></tr>
-          <tr><td><code>link-name</code></td><td><span class="badge b-amber">Serious</span></td><td>3</td><td><code>footer .social-bar a:nth-child(2)</code></td></tr>
-          <tr><td><code>target-size</code> (WCAG 2.2)</td><td><span class="badge b-amber">Moderate</span></td><td>1</td><td><code>button.chat-minimize-x</code> (18×18 px)</td></tr>
-        </tbody>
-      </table>
+      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+        <table>
+          <thead><tr><th>Rule ID</th><th>Impact</th><th>Count</th><th>Failing Selector Sample</th></tr></thead>
+          <tbody>
+            <tr><td><code>color-contrast</code></td><td><span class="badge b-red">Serious</span></td><td>6</td><td><code>.hero-cta-banner &gt; a.btn-gold</code></td></tr>
+            <tr><td><code>label</code></td><td><span class="badge b-red">Critical</span></td><td>4</td><td><code>form#case-eval input[name="phone"]</code></td></tr>
+            <tr><td><code>link-name</code></td><td><span class="badge b-amber">Serious</span></td><td>3</td><td><code>footer .social-bar a:nth-child(2)</code></td></tr>
+            <tr><td><code>target-size</code> (WCAG 2.2)</td><td><span class="badge b-amber">Moderate</span></td><td>1</td><td><code>button.chat-minimize-x</code> (18×18 px)</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
@@ -247,7 +297,7 @@
         </div>
         <div>
           <h3 style="margin:0 0 8px;font-size:14px;">Generated Output (Strict JSON → Resend + Founder Dossier)</h3>
-          <div id="m5-out" style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13.5px;">
+          <div id="m5-out" style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13.5px;overflow-wrap:anywhere;">
             Click <strong>Trigger Inbound Lead Webhook</strong> to inspect the parallel telemetry merge, 2-sentence prospect reply, consent-gated Twilio decision, and Founder Pre-Call Dossier.
           </div>
         </div>
@@ -259,25 +309,52 @@
   <section id="panel-artifacts" hidden>
     <div class="card">
       <h2>Phase 1 Ready-to-Deploy Artifacts (All Validated Locally)</h2>
-      <p style="margin:0 0 12px;color:var(--muted);">Built strictly to your Ubuntu 24.04 VPS isolation &amp; memory constraints (<code>cq_net</code>, 5.0 GB total container cap, <code>127.0.0.1</code> port binds, non-root Playwright worker, 7-day Postgres cache TTL):</p>
-      <div class="btn-row" style="margin-bottom:16px;">
-        <a class="btn btn-dark" href="mailto:sam@samsbench.com?subject=Unlock%20n8n-audit-speed-to-lead%20files"  title="Included in the delivered package">Included: docker-compose.yml (Reply to unlock)</a>
-        <a class="btn btn-primary" href="mailto:sam@samsbench.com?subject=Unlock%20n8n-audit-speed-to-lead%20files"  title="Included in the delivered package">Included: schema.sql (Postgres 16) (Reply to unlock)</a>
-        <a class="btn btn-primary" href="mailto:sam@samsbench.com?subject=Unlock%20n8n-audit-speed-to-lead%20files"  title="Included in the delivered package">Included: ssrf_guard.py (Unit-Tested) (Reply to unlock)</a>
-        <a class="btn btn-primary" href="mailto:sam@samsbench.com?subject=Unlock%20n8n-audit-speed-to-lead%20files"  title="Included in the delivered package">Included: n8n_inbound_lead_router.json (Reply to unlock)</a>
+      <p style="margin:0 0 12px;color:var(--muted);">Built strictly to Ubuntu 24.04 VPS isolation &amp; memory constraints (<code>cq_net</code>, 5.0 GB total container cap, <code>127.0.0.1</code> port binds, non-root Playwright worker, 7-day Postgres cache TTL):</p>
+      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+        <table>
+          <thead><tr><th>Container</th><th>Memory Cap</th><th>Host Bind</th><th>Guardrail</th></tr></thead>
+          <tbody>
+            <tr><td><code>postgres:16-alpine</code></td><td>768 MB</td><td>Internal <code>cq_net</code> only</td><td>Daily <code>pg_dump</code> cron + 14-day R2/Drive retention</td></tr>
+            <tr><td><code>redis:7-alpine</code></td><td>256 MB</td><td>Internal <code>cq_net</code> only</td><td><code>high</code> queue preempts <code>low</code> batch; pauses batch if free RAM &lt; 1.5 GB</td></tr>
+            <tr><td><code>n8nio/n8n</code></td><td>1.0 GB</td><td><code>127.0.0.1:5678</code></td><td>Proxied via existing Nginx/Apache vhost for <code>n8n.*</code></td></tr>
+            <tr><td><code>audit-api</code> (FastAPI)</td><td>512 MB</td><td><code>127.0.0.1:8081</code></td><td>Turnstile verify + 3/IP/hr Redis limit + DNS SSRF guard</td></tr>
+            <tr><td><code>audit-worker</code></td><td>2.5 GB</td><td>Internal <code>cq_net</code> only</td><td>Non-root UID 1001, <code>shm_size: 1gb</code>, <code>--disable-dev-shm-usage</code>, max 2 contexts, recycle every 50 jobs</td></tr>
+          </tbody>
+        </table>
       </div>
-      <table>
-        <thead><tr><th>Container</th><th>Memory Cap</th><th>Host Bind</th><th>Guardrail</th></tr></thead>
-        <tbody>
-          <tr><td><code>postgres:16-alpine</code></td><td>768 MB</td><td>Internal <code>cq_net</code> only</td><td>Daily <code>pg_dump</code> cron + 14-day R2/Drive retention</td></tr>
-          <tr><td><code>redis:7-alpine</code></td><td>256 MB</td><td>Internal <code>cq_net</code> only</td><td><code>high</code> queue preempts <code>low</code> batch; pauses batch if free RAM &lt; 1.5 GB</td></tr>
-          <tr><td><code>n8nio/n8n</code></td><td>1.0 GB</td><td><code>127.0.0.1:5678</code></td><td>Proxied via existing Nginx/Apache vhost for <code>n8n.*</code></td></tr>
-          <tr><td><code>audit-api</code> (FastAPI)</td><td>512 MB</td><td><code>127.0.0.1:8081</code></td><td>Turnstile verify + 3/IP/hr Redis limit + DNS SSRF guard</td></tr>
-          <tr><td><code>audit-worker</code></td><td>2.5 GB</td><td>Internal <code>cq_net</code> only</td><td>Non-root UID 1001, <code>shm_size: 1gb</code>, <code>--disable-dev-shm-usage</code>, max 2 contexts, recycle every 50 jobs</td></tr>
-        </tbody>
-      </table>
     </div>
   </section>
+
+  <details class="proof-box no-print">
+    <summary>Exact Deliverables &amp; Verification Proof (Click to inspect file manifest &amp; handover checklist)</summary>
+    <ul class="proof-list">
+      <li><strong>Full source files:</strong> <code>docker-compose.yml</code> (5.0 GB cap, <code>cq_net</code>, <code>127.0.0.1</code> binds), <code>schema.sql</code> (Postgres 16 + 7-day cache TTL), <code>ssrf_guard.py</code> (unit-tested blocking 11/11 private/loopback/IPv6/link-local vectors), and <code>n8n_inbound_lead_router.json</code>.</li>
+      <li><strong>Plain-English setup guide:</strong> Zero-downtime Nginx/Apache reverse-proxy snippet, env vars template, and Resend/Twilio consent configuration.</li>
+      <li><strong>Staging verification:</strong> Local Docker compose smoke test + SSRF unit-test suite (11/11 blocked) + Module 5 consent-gate trace.</li>
+      <li><strong>7-day bug-fix warranty:</strong> Free adjustments against the agreed Phase 1 spec for 7 days post-deployment.</li>
+    </ul>
+    <pre class="proof-code"># Redacted excerpt — ssrf_guard.py (11/11 private/reserved vectors blocked)
+def validate_public_url(raw_url: str) -&gt; str:
+    parsed = urlparse(raw_url.strip())
+    if parsed.scheme not in ("http", "https"):
+        raise HTTPException(400, "Disallowed URL scheme")
+    for family, _, _, _, sockaddr in socket.getaddrinfo(parsed.hostname, None):
+        ip = ipaddress.ip_address(sockaddr[0])
+        if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved:
+            raise HTTPException(400, f"Blocked non-public target IP: {ip}")
+    return raw_url</pre>
+  </details>
+
+  <div class="cta-bar no-print">
+    <div class="cta-copy">
+      <strong style="font-size:16px;">Fixed-Price Phase 1 Stack: $299 USD · Docker + Audit API + n8n Speed-to-Lead</strong>
+      <div class="cta-sub">Async handover (source files + setup guide + staging test + 7-day bug-fix warranty). Covered by our <a href="https://samsbench.com/refund/">30-day refund policy</a>.</div>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-ok" href="https://whop.com/checkout/plan_qYDh1jwEbKoCc" target="_blank" rel="noopener" data-gc="fix/buy-click" data-label="n8n-audit-speed-to-lead-299">Pay $299 via Whop &rarr;</a>
+      <a class="btn btn-email" href="mailto:sam@samsbench.com?subject=Audit%20Microservice%20%26%20n8n%20Speed-to-Lead%20(%24299)" data-gc="fix/email-click" data-label="n8n-audit-speed-to-lead-email">Email spec / tweak first</a>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -369,6 +446,16 @@ document.getElementById("btn-fire-m5").addEventListener("click", () => {
       <li><strong>Fastest Close Angle:</strong> Replace accessiBe overlay + cut LCP from 5.4s → &lt;1.8s on mobile intake forms.</li>
     </ul>
   `;
+});
+
+document.addEventListener("click", (e) => {
+  const el = e.target && e.target.closest ? e.target.closest("[data-gc]") : null;
+  if (!el) return;
+  try {
+    if (window.goatcounter && typeof window.goatcounter.count === "function") {
+      window.goatcounter.count({ path: el.getAttribute("data-gc"), title: el.getAttribute("data-label") || el.textContent.trim(), event: true });
+    }
+  } catch (_) {}
 });
 </script>
 </body>

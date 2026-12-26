@@ -77,6 +77,13 @@ tr:last-child td{border-bottom:0}
 .sec-link{color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap}
 .sec-link:hover{text-decoration:underline}
 .tbl-note{font-size:14px;opacity:.82;margin:0 0 28px}
+.sample-dl-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:14px 0 10px}
+.sample-btn{display:inline-block;background:var(--tag);color:var(--tag-ink);font:700 15px/1.2 "Instrument Sans",sans-serif;
+  text-decoration:none;padding:10px 16px;border-radius:5px;border:2px solid #241A11;
+  box-shadow:2px 2px 0 #241A11;transition:transform .12s ease,box-shadow .12s ease}
+.sample-btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 #241A11}
+.sample-btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #241A11}
+.sample-dl-hint{font-size:14px;opacity:.85}
 
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0 28px}
 .box{border:2px solid var(--rule);border-radius:6px;padding:18px 20px}
@@ -213,6 +220,10 @@ tr:last-child td{border-bottom:0}
           </tbody>
         </table>
       </div>
+      <div class="sample-dl-row">
+        <a class="sample-btn" id="sampleCsvBtn" href="./sample-5-rows.csv" download="formd-unannounced-sample-5-rows.csv">Download 5-row sample CSV &darr;</a>
+        <span class="sample-dl-hint">All 21 columns in UTF-8 CSV &mdash; test-import into Excel, Google Sheets, HubSpot or Clay before buying.</span>
+      </div>
       <p class="tbl-note">The other 22 rows from Dec 8&ndash;Dec 23 are in the pack. Questions first? Email <a class="sec-link" href="mailto:sam@samsbench.com">sam@samsbench.com</a> or reply to my note.</p>
     </section>
 
@@ -308,6 +319,8 @@ tr:last-child td{border-bottom:0}
     var el = document.getElementById(id);
     if (el) el.addEventListener('click', function(){ ping('formd-buy-' + id + (via ? '.' + via : '.web')); });
   });
+  var dlBtn = document.getElementById('sampleCsvBtn');
+  if (dlBtn) dlBtn.addEventListener('click', function(){ ping('formd-sample-csv' + (via ? '.' + via : '.web')); });
 })();
 </script>
 </body>

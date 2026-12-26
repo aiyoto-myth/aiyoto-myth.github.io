@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ANB Australasia · WordPress, Gravity Forms (#6/#7) &amp; CRM Cleanup Prototype</title>
+<script data-goatcounter="https://familyformals.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>
   :root {
     --bg: #f5f5f4;
@@ -24,7 +25,12 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 16px 64px; }
+  .sb-top { background: #241A11; color: #F4EBDD; border-bottom: 2px solid #7A4B25; font: 600 13.5px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .sb-top-in { max-width: 1180px; margin: 0 auto; padding: 9px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .sb-top a { color: #EAD7A6; text-decoration: none; }
+  .sb-top a:hover { color: #fff; text-decoration: underline; }
+  .sb-top .sb-brand { font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #F4EBDD; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 16px 64px; }
   header {
     background: linear-gradient(135deg, #111827 0%, #292524 70%, #78350f 100%);
     color: #fafaf9; border-radius: 14px; padding: 24px 26px; margin-bottom: 18px;
@@ -57,15 +63,20 @@
   select { padding: 8px 10px; border: 1px solid #d6d3d1; border-radius: 8px; font: 13.5px inherit; background: #fff; min-width: 155px; }
   .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   button, a.btn {
-    display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 14px; border-radius: 8px;
     border: 1px solid transparent; font: 600 13.5px inherit; cursor: pointer; text-decoration: none;
   }
   .btn-gold { background: var(--gold); color: #fff; }
+  .btn-ok { background: var(--ok); color: #fff; }
+  .btn-ok:hover { background: #166534; }
   .btn-dark { background: var(--dark); color: #fff; }
   .btn-ghost { background: #fff; color: var(--ink); border-color: #d6d3d1; }
+  .btn-email { background: transparent; color: #fafaf9; border: 1.5px solid #a8a29e; }
+  .btn-email:hover { background: rgba(255,255,255,.1); }
   .log {
     background: #111827; color: #e5e7eb; border-radius: 10px; padding: 12px 14px;
     font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; max-height: 230px; overflow-y: auto;
+    overflow-wrap: anywhere;
   }
   .l-ok { color: #86efac; }
   .l-warn { color: #fcd34d; }
@@ -75,18 +86,42 @@
     padding: 12px; font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-x: auto; max-height: 210px;
   }
   .email-preview {
-    border: 1px solid #d6d3d1; border-radius: 10px; overflow: hidden; background: #fff;
+    border: 1px solid #d6d3d1; border-radius: 10px; overflow: hidden; background: #fff; overflow-wrap: anywhere;
   }
   .email-head { background: #111827; color: #fcd34d; padding: 10px 14px; font-size: 13px; font-weight: 700; }
   .email-body { padding: 14px; font-size: 13.5px; color: #292524; }
+  details.proof-box {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 18px; margin-bottom: 16px;
+  }
+  details.proof-box summary { cursor: pointer; font-weight: 700; font-size: 15px; color: var(--ink); }
+  .proof-list { margin: 10px 0 0; padding-left: 20px; font-size: 13.5px; color: var(--muted); }
+  .proof-list li { margin-bottom: 5px; }
   .cta-bar {
     background: #111827; color: #fafaf9; border-radius: 12px; padding: 18px 22px;
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
   }
-  code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+  .cta-copy { flex: 1 1 320px; }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .cta-sub { font-size: 12.5px; color: #d6d3d1; margin-top: 6px; }
+  .cta-sub a { color: #fcd34d; font-weight: 600; }
+  code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; overflow-wrap: anywhere; }
+  @media (max-width: 640px) {
+    .filters > div, .filters select, .filters button { width: 100%; min-width: 0; }
+    .cta-bar { flex-direction: column; align-items: stretch; }
+    .cta-actions { flex-direction: column; width: 100%; }
+    .cta-actions a.btn { width: 100%; text-align: center; }
+  }
 </style>
 </head>
 <body>
+<nav class="sb-top" aria-label="Sam's Bench navigation">
+  <div class="sb-top-in">
+    <a href="https://samsbench.com/fix/" data-gc="fix/demo-back" data-label="wp-gravity-crm">&larr; All working demos</a>
+    <a class="sb-brand" href="https://samsbench.com/">Sam's Bench</a>
+  </div>
+</nav>
+
 <div class="wrap">
   <header>
     <div class="eyebrow">WordPress &amp; Gravity Forms Backend Cleanup Prototype · Prepared for ANB Australasia</div>
@@ -99,7 +134,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
       <h2 style="margin:0;">1. Live WordPress Plugin Dependency Map (Protect Registrations First)</h2>
       <div class="btn-row" style="margin:0;">
-        <button class="btn-dark" data-pfilter="all">All 9 Detected Plugins</button>
+        <button class="btn-dark" data-pfilter="all">All 8 Detected Plugins</button>
         <button class="btn-ghost" data-pfilter="critical">Critical (Forms/Stripe)</button>
         <button class="btn-ghost" data-pfilter="cleanup">Cleanup Candidates</button>
       </div>
@@ -109,10 +144,12 @@
       <div class="kpi"><div class="lbl">Frontend Asset Footprint</div><div class="val" style="color:var(--gold);">46 CSS / 32 JS</div><div style="font-size:12px;color:var(--muted);">3 overlapping Elementor addon packs + CF7</div></div>
       <div class="kpi"><div class="lbl">Server Header Leak</div><div class="val" style="color:var(--red);">PHP/8.2.36</div><div style="font-size:12px;color:var(--muted);"><code>X-Powered-By</code> exposed · Easy 1-line fix</div></div>
     </div>
-    <table>
-      <thead><tr><th>Plugin</th><th>Relied On By</th><th>Assessment</th><th>Safe Action</th></tr></thead>
-      <tbody id="plugin-rows"></tbody>
-    </table>
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+      <table>
+        <thead><tr><th>Plugin</th><th>Relied On By</th><th>Assessment</th><th>Safe Action</th></tr></thead>
+        <tbody id="plugin-rows"></tbody>
+      </table>
+    </div>
   </div>
 
   <!-- 2. ATHLETE DATA EXPLORER & EXPORT BY EVENT / STATE / DIVISION -->
@@ -162,10 +199,12 @@
       <button class="btn-gold" id="btn-export-csv">Preview Clean CSV Export</button>
     </div>
 
-    <table>
-      <thead><tr><th>Entry</th><th>Athlete</th><th>State</th><th>Event</th><th>Division(s)</th><th>Membership</th><th>CRM Tags</th></tr></thead>
-      <tbody id="athlete-rows"></tbody>
-    </table>
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+      <table>
+        <thead><tr><th>Entry</th><th>Athlete</th><th>State</th><th>Event</th><th>Division(s)</th><th>Membership</th><th>CRM Tags</th></tr></thead>
+        <tbody id="athlete-rows"></tbody>
+      </table>
+    </div>
 
     <div id="csv-wrap" style="margin-top:12px;display:none;">
       <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Excel-Ready UTF-8 CSV Preview (Filtered &amp; Deduplicated)</div>
@@ -204,12 +243,25 @@
     </div>
   </div>
 
+  <details class="proof-box">
+    <summary>Exact Deliverables &amp; Verification Proof (Click to inspect package manifest &amp; handover checklist)</summary>
+    <ul class="proof-list">
+      <li><strong>Full source files:</strong> WordPress MU-plugin for Gravity Forms #6/#7 CRM tag sync &amp; idempotent 30d/7d renewal cron, admin UTF-8 CSV exporter (filtered by Event/State/Division), and branded HTML email templates.</li>
+      <li><strong>Plain-English setup guide:</strong> Plugin dependency map (protecting live Stripe feeds), staging cleanup plan, and staff CSV export walkthrough.</li>
+      <li><strong>Staging verification:</strong> Tested Stripe Paid-only webhook gating, 0 duplicate reminders across repeated cron runs, and UTF-8 Excel export formatting.</li>
+      <li><strong>7-day bug-fix warranty:</strong> Free adjustments against the agreed Phase 1 spec for 7 days post-deployment.</li>
+    </ul>
+  </details>
+
   <div class="cta-bar">
-    <div>
-      <strong style="font-size:16px;">Phase 1 Fixed Quote: A$380 AUD (~$249 USD) · Turnaround 3–4 Business Days</strong>
-      <div style="font-size:13px;color:#d6d3d1;margin-top:3px;">Includes full plugin dependency map, Form #6/#7 athlete data map &amp; Event/State/Division CSV exporter, CRM tag cleanup, branded confirmation/renewal reminder setup, staging tests, and team handover walkthrough.</div>
+    <div class="cta-copy">
+      <strong style="font-size:16px;">Phase 1 Fixed-Price Implementation: $299 USD · Turnaround 3–4 Business Days</strong>
+      <div class="cta-sub">Includes plugin dependency map, Form #6/#7 athlete CSV exporter, CRM tag cleanup, idempotent renewal reminders, staging test, 7-day bug-fix warranty &amp; <a href="https://samsbench.com/refund/">30-day refund policy</a>.</div>
     </div>
-    <a class="btn btn-gold" href="mailto:sam@samsbench.com?subject=ANB%20Australasia%20Gravity%20Forms%20%26%20CRM%20Cleanup%20Package">Request Full Code &amp; Handover Pack (Email Sam)</a>
+    <div class="cta-actions">
+      <a class="btn btn-ok" href="https://whop.com/checkout/plan_qYDh1jwEbKoCc" target="_blank" rel="noopener" data-gc="fix/buy-click" data-label="wp-gravity-crm-299">Pay $299 via Whop &rarr;</a>
+      <a class="btn btn-email" href="mailto:sam@samsbench.com?subject=ANB%20Australasia%20Gravity%20Forms%20%26%20CRM%20Cleanup%20Package" data-gc="fix/email-click" data-label="wp-gravity-crm-email">Email spec / tweak first</a>
+    </div>
   </div>
 </div>
 
@@ -393,6 +445,16 @@ function showTpl(key) {
 document.getElementById("btn-tpl-comp").addEventListener("click", () => showTpl("comp"));
 document.getElementById("btn-tpl-ren").addEventListener("click", () => showTpl("ren"));
 document.getElementById("btn-tpl-thx").addEventListener("click", () => showTpl("thx"));
+
+document.addEventListener("click", (e) => {
+  const el = e.target && e.target.closest ? e.target.closest("[data-gc]") : null;
+  if (!el) return;
+  try {
+    if (window.goatcounter && typeof window.goatcounter.count === "function") {
+      window.goatcounter.count({ path: el.getAttribute("data-gc"), title: el.getAttribute("data-label") || el.textContent.trim(), event: true });
+    }
+  } catch (_) {}
+});
 
 renderPlugins();
 renderAthletes();

@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vinyl-Fencing.ca · Live Technical Audit &amp; Master Layout Upgrade Prototype</title>
+<script data-goatcounter="https://familyformals.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>
   :root {
     --bg: #f6f7f9;
@@ -23,7 +24,12 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
-  .wrap { max-width: 1160px; margin: 0 auto; padding: 24px 16px 64px; }
+  .sb-top { background: #241A11; color: #F4EBDD; border-bottom: 2px solid #7A4B25; font: 600 13.5px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .sb-top-in { max-width: 1160px; margin: 0 auto; padding: 9px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .sb-top a { color: #EAD7A6; text-decoration: none; }
+  .sb-top a:hover { color: #fff; text-decoration: underline; }
+  .sb-top .sb-brand { font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #F4EBDD; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 20px 16px 64px; }
   header {
     background: linear-gradient(135deg, #0f172a 0%, #1e3a2f 100%);
     color: #f8fafc; border-radius: 14px; padding: 24px 26px; margin-bottom: 18px;
@@ -46,13 +52,14 @@
   .card h2 { margin: 0 0 10px; font-size: 17px; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
   .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+  .grid2 > *, .grid4 > *, .card { min-width: 0; }
   @media (max-width: 860px) { .grid2, .grid4 { grid-template-columns: 1fr; } }
   .kpi {
     border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: #f8fafc;
   }
   .kpi .lbl { font-size: 11.5px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
   .kpi .val { font-size: 24px; font-weight: 800; margin-top: 4px; }
-  .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
   .val-bad { color: var(--red); }
   .val-warn { color: var(--amber); }
   .val-ok { color: var(--forest); }
@@ -65,12 +72,15 @@
   .b-ok { background: var(--forest-bg); color: var(--forest); }
   .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   button, a.btn {
-    display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 14px; border-radius: 8px;
     border: 1px solid transparent; font: 600 13.5px inherit; cursor: pointer; text-decoration: none;
   }
   .btn-forest { background: var(--forest); color: #fff; }
+  .btn-forest:hover { background: #14532d; }
   .btn-slate { background: var(--slate); color: #fff; }
   .btn-ghost { background: #fff; color: var(--ink); border-color: #cbd5e1; }
+  .btn-email { background: transparent; color: #f8fafc; border: 1.5px solid #94a3b8; }
+  .btn-email:hover { background: rgba(255,255,255,.1); }
   .preview-frame {
     border: 2px solid #cbd5e1; border-radius: 12px; overflow: hidden; background: #fff;
   }
@@ -97,6 +107,7 @@
   .log {
     background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 12px 14px;
     font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; max-height: 250px; overflow-y: auto;
+    overflow-wrap: anywhere;
   }
   .l-ok { color: #86efac; }
   .l-warn { color: #fcd34d; }
@@ -105,14 +116,38 @@
     margin: 0; background: #f8fafc; border: 1px solid var(--line); border-radius: 8px;
     padding: 12px; font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-x: auto; max-height: 280px;
   }
-  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; overflow-wrap: anywhere; }
+  header code { background: rgba(255,255,255,.15); color: #f8fafc; }
+  details.proof-box {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 18px; margin-bottom: 16px;
+  }
+  details.proof-box summary { cursor: pointer; font-weight: 700; font-size: 15px; color: var(--ink); }
+  .proof-list { margin: 10px 0 0; padding-left: 20px; font-size: 13.5px; color: var(--muted); }
+  .proof-list li { margin-bottom: 5px; }
   .cta-bar {
     background: #0f172a; color: #f8fafc; border-radius: 12px; padding: 18px 22px;
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
   }
+  .cta-copy { flex: 1 1 320px; }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .cta-sub { font-size: 12.5px; color: #cbd5e1; margin-top: 6px; }
+  .cta-sub a { color: #86efac; font-weight: 600; }
+  @media (max-width: 640px) {
+    .cta-bar { flex-direction: column; align-items: stretch; }
+    .cta-actions { flex-direction: column; width: 100%; }
+    .cta-actions a.btn { width: 100%; text-align: center; }
+  }
 </style>
 </head>
 <body>
+<nav class="sb-top" aria-label="Sam's Bench navigation">
+  <div class="sb-top-in">
+    <a href="https://samsbench.com/fix/" data-gc="fix/demo-back" data-label="wp-vinyl-fencing">&larr; All working demos</a>
+    <a class="sb-brand" href="https://samsbench.com/">Sam's Bench</a>
+  </div>
+</nav>
+
 <div class="wrap">
   <header>
     <div class="eyebrow">Public Technical Audit &amp; Staging Prototype · Prepared for Vinyl-Fencing.ca (Niagara Region)</div>
@@ -160,12 +195,14 @@
         </div>
       </div>
 
-      <table>
-        <thead>
-          <tr><th>#</th><th>Severity</th><th>Observed on Live vinyl-fencing.ca</th><th>Exact Phase 1 Fix (Zero SEO Downtime)</th><th>Status</th></tr>
-        </thead>
-        <tbody id="audit-rows"></tbody>
-      </table>
+      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Severity</th><th>Observed on Live vinyl-fencing.ca</th><th>Exact Phase 1 Fix (Zero SEO Downtime)</th><th>Status</th></tr>
+          </thead>
+          <tbody id="audit-rows"></tbody>
+        </table>
+      </div>
     </div>
   </section>
 
@@ -237,7 +274,6 @@
           <label class="fld" for="q-msg">Project Details (Auto-Enriched)</label>
           <textarea id="q-msg" rows="3">Looking for a 110 ft 6ft vinyl privacy fence with 1 walk gate in Ridgeway.</textarea>
 
-          <!-- Accessible honeypot test control -->
           <div style="margin-top:8px;font-size:12.5px;color:var(--muted);">
             <label><input type="checkbox" id="sim-bot"> Simulate spam bot filling hidden honeypot field</label>
           </div>
@@ -260,14 +296,16 @@
     <div class="grid2">
       <div class="card">
         <h2>SEO Ranking Protection Protocol (Zero Traffic Drop)</h2>
-        <table>
-          <tr><td><strong>1. Staging-First Rollout</strong></td><td>Clone live site to staging subdomain; run full audit &amp; visual diff before touching production.</td></tr>
-          <tr><td><strong>2. Exact URL &amp; Slug Lock</strong></td><td>Keep all existing Niagara location &amp; service URLs intact; 301 redirect <code>//vinyl-fencing/</code> → <code>/vinyl-fencing/</code>.</td></tr>
-          <tr><td><strong>3. Single Semantic H1</strong></td><td>Remove empty <code>&lt;h1 class="wow editor_view_1"&gt;</code> while keeping exact target keyword H1 text.</td></tr>
-          <tr><td><strong>4. WP Rocket + Apache Sync</strong></td><td>Fix <code>Cache-Control: max-age=0</code> override on static files while leaving HTML cache invalidation untouched.</td></tr>
-          <tr><td><strong>5. Search Console Check</strong></td><td>Verify <code>sitemap_index.xml</code>, canonical tags, and Core Web Vitals immediately post-launch.</td></tr>
-          <tr><td><strong>6. Clean Handover</strong></td><td>Documented child-theme master templates + MU-plugin fixes so future edits take minutes.</td></tr>
-        </table>
+        <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+          <table>
+            <tr><td><strong>1. Staging-First Rollout</strong></td><td>Clone live site to staging subdomain; run full audit &amp; visual diff before touching production.</td></tr>
+            <tr><td><strong>2. Exact URL &amp; Slug Lock</strong></td><td>Keep all existing Niagara location &amp; service URLs intact; 301 redirect <code>//vinyl-fencing/</code> → <code>/vinyl-fencing/</code>.</td></tr>
+            <tr><td><strong>3. Single Semantic H1</strong></td><td>Remove empty <code>&lt;h1 class="wow editor_view_1"&gt;</code> while keeping exact target keyword H1 text.</td></tr>
+            <tr><td><strong>4. WP Rocket + Apache Sync</strong></td><td>Fix <code>Cache-Control: max-age=0</code> override on static files while leaving HTML cache invalidation untouched.</td></tr>
+            <tr><td><strong>5. Search Console Check</strong></td><td>Verify <code>sitemap_index.xml</code>, canonical tags, and Core Web Vitals immediately post-launch.</td></tr>
+            <tr><td><strong>6. Clean Handover</strong></td><td>Documented child-theme master templates + MU-plugin fixes so future edits take minutes.</td></tr>
+          </table>
+        </div>
       </div>
 
       <div class="card">
@@ -278,12 +316,25 @@
     </div>
   </section>
 
+  <details class="proof-box">
+    <summary>Exact Deliverables &amp; Verification Proof (Click to inspect package manifest &amp; handover checklist)</summary>
+    <ul class="proof-list">
+      <li><strong>Full source files:</strong> WordPress MU-plugin (<code>vf_audit_fixes.php</code>), WP Rocket-safe <code>.htaccess</code> security/cache block, accessible CF7 <code>#1574</code> markup + estimator JS, and consolidated child-theme master template.</li>
+      <li><strong>Plain-English setup guide:</strong> Staging-first rollout steps, WP Rocket cache-clear checklist, and Google Search Console post-launch verification.</li>
+      <li><strong>Staging verification:</strong> Verified 1 clean H1, 5/5 security headers, 301 double-slash redirect, lazy-loaded images, and honeypot/double-submit lock before touching production.</li>
+      <li><strong>7-day bug-fix warranty:</strong> Free adjustments against the agreed Phase 1 spec for 7 days post-deployment.</li>
+    </ul>
+  </details>
+
   <div class="cta-bar">
-    <div>
+    <div class="cta-copy">
       <strong style="font-size:16px;">Phase 1 Fixed-Price Implementation: $249 USD (3–4 business days)</strong>
-      <div style="font-size:13px;color:#cbd5e1;margin-top:3px;">Implements all 7 live audit fixes on staging first, upgrades Contact Form 7 #1574, consolidates master layout CSS/JS, and protects existing Niagara SEO rankings. Optional ongoing monthly support: $199/mo.</div>
+      <div class="cta-sub">Implements all 7 live audit fixes on staging first, upgrades CF7 #1574, consolidates master layout CSS/JS, and protects existing Niagara SEO. Async handover + 7-day bug-fix warranty + <a href="https://samsbench.com/refund/">30-day refund policy</a>.</div>
     </div>
-    <a class="btn btn-forest" href="mailto:sam@samsbench.com?subject=Vinyl-Fencing.ca%20Phase%201%20Audit%20%26%20Cleanup%20Package">Request Full Delivery Package (Email Sam)</a>
+    <div class="cta-actions">
+      <a class="btn btn-forest" href="https://whop.com/checkout/plan_PKlHW69LxRqhY" target="_blank" rel="noopener" data-gc="fix/buy-click" data-label="wp-vinyl-fencing-249">Pay $249 via Whop &rarr;</a>
+      <a class="btn btn-email" href="mailto:sam@samsbench.com?subject=Vinyl-Fencing.ca%20Phase%201%20Audit%20%26%20Cleanup%20Package" data-gc="fix/email-click" data-label="wp-vinyl-fencing-email">Email spec / tweak first</a>
+    </div>
   </div>
 </div>
 
@@ -483,6 +534,16 @@ Header always set X-Content-Type-Options "nosniff"
 <FilesMatch "\\.(css|js|woff2|webp|png|jpe?g)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
 </FilesMatch>`;
+
+document.addEventListener("click", (e) => {
+  const el = e.target && e.target.closest ? e.target.closest("[data-gc]") : null;
+  if (!el) return;
+  try {
+    if (window.goatcounter && typeof window.goatcounter.count === "function") {
+      window.goatcounter.count({ path: el.getAttribute("data-gc"), title: el.getAttribute("data-label") || el.textContent.trim(), event: true });
+    }
+  } catch (_) {}
+});
 
 renderAudit();
 updateEstimator();
