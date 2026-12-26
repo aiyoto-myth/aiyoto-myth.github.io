@@ -226,3 +226,12 @@ a.paint:hover{text-decoration:underline}
   .chip{font-size:14px}
   .ask-card{padding:18px 14px 16px}
 }
+@media print{
+  body{background:#fff;color:#111}
+  .board{background:#fff;background-image:none;border-bottom:2px solid #222;padding:16px 0}
+  .topnav,.find,.ask,.mini-empty,.peg,.clip,.bulldog{display:none!important}
+  .tag{background:#fff;clip-path:none;border:1px solid #999;box-shadow:none;padding:12px}
+  .tag::before{display:none}
+  .minis{grid-template-columns:repeat(2,1fr);gap:14px}
+  .mini .tag,.obj{transform:none!important}
+}

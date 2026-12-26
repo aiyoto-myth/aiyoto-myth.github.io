@@ -563,11 +563,13 @@
     <section id="resultsSection" class="results-section hidden" aria-live="polite">
       <div class="results-bar no-print">
         <h2 style="margin:0;font-size:20px;">Local PDF Accessibility Pre-Check Results</h2>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button id="copySummaryBtn" class="btn btn-secondary btn-sm" type="button">Copy Summary</button>
           <button id="printBtn" class="btn btn-secondary btn-sm" type="button">Print / Save PDF Report</button>
           <button id="csvBtn" class="btn btn-secondary btn-sm" type="button">Export CSV</button>
           <button id="clearResultsBtn" class="btn btn-secondary btn-sm" type="button">Clear</button>
           <a class="btn btn-teal btn-sm" href="/pdf-accessibility-checker/#pricing">Remediation Quote Calculator &rarr;</a>
+          <span id="copySummaryMsg" style="font-size:12.5px;font-weight:700;color:var(--green);" role="status"></span>
         </div>
       </div>
 
@@ -771,7 +773,7 @@
   </main>
 
   <footer>
-    AccessPDF &middot; Cross-Platform PAC 2024 Alternative &middot; Built by <a href="https://samsbench.com/">Sam's Bench</a> &middot; <a href="/pdf-accessibility-checker/">Full AccessPDF Hub</a> &middot; <a href="https://github.com/aiyoto-myth/pdf-ua-precheck" target="_blank" rel="noopener noreferrer">MIT CLI</a> &middot; <a href="/refund/">30-Day Refunds</a> &middot; <a href="/pdf-accessibility-checker/#privacy">Privacy</a>
+    AccessPDF &middot; Cross-Platform PAC 2024 Alternative &middot; <a href="https://samsbench.com/">All tools at samsbench.com</a> &middot; <a href="/pdf-accessibility-checker/">Full AccessPDF Hub</a> &middot; <a href="https://github.com/aiyoto-myth/pdf-ua-precheck" target="_blank" rel="noopener noreferrer">MIT CLI</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refund/">30-Day Refunds</a> &middot; <a href="mailto:sam@samsbench.com">sam@samsbench.com</a>
   </footer>
 
   <script>
@@ -1556,11 +1558,11 @@
           ) : '';
 
           var issuesHtml = (r.issues && r.issues.length)
-            ? '<table class="issue-table"><thead><tr><th>Severity</th><th>Standard</th><th>Finding</th><th>How to Fix</th></tr></thead><tbody>'
+            ? '<div style="overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;"><table class="issue-table"><thead><tr><th>Severity</th><th>Standard</th><th>Finding</th><th>How to Fix</th></tr></thead><tbody>'
               + r.issues.map(function (iss) {
                 var sc = iss.severity === 'critical' ? 'pill-fail' : 'pill-warn';
                 return '<tr><td><span class="pill ' + sc + '">' + esc(iss.severity.toUpperCase()) + '</span></td><td><strong>' + esc(iss.wcagRef) + '</strong></td><td>' + esc(iss.title) + '</td><td>' + esc(iss.remediation) + '</td></tr>';
-              }).join('') + '</tbody></table>'
+              }).join('') + '</tbody></table></div>'
             : '<div style="padding:10px 12px;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:7px;color:#15803D;font-weight:600;">Passed automated structural pre-checks (pair with veraPDF on macOS/Linux &amp; VoiceOver spot-check for full ISO 14289-1 sign-off).</div>';
 
           var pillText = blocked ? esc(st.toUpperCase()) : (esc(st.toUpperCase()) + ' &middot; ' + esc(r.score) + '/100');
@@ -1626,6 +1628,29 @@
         if (e.dataTransfer && e.dataTransfer.files) handleFiles(e.dataTransfer.files);
       });
 
+      $('copySummaryBtn').addEventListener('click', function () {
+        if (!inspected.length) return;
+        var lines = ['AccessPDF Cross-Platform Pre-Check Summary (100% Browser-Local)', 'Files checked: ' + inspected.length, ''];
+        inspected.forEach(function (r, idx) {
+          var blocked = isBlocked(r.status);
+          var codes = (r.issues || []).map(function (i) { return i.code; }).join(', ') || 'None';
+          lines.push((idx + 1) + '. ' + r.filename + ' — ' + r.status.toUpperCase() + (blocked ? '' : (' (' + r.score + '/100, ' + (r.pageCount || 0) + ' pg)')) + ' | Findings: ' + codes);
+        });
+        var txt = lines.join('\n');
+        function done() {
+          $('copySummaryMsg').textContent = 'Copied summary!';
+          setTimeout(function () { $('copySummaryMsg').textContent = ''; }, 2400);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(done, fallback);
+        } else { fallback(); }
+        function fallback() {
+          var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(); } catch (_e) {}
+          ta.remove();
+        }
+      });
+
       $('printBtn').addEventListener('click', function () { window.print(); });
       $('csvBtn').addEventListener('click', function () {
         if (!inspected.length) return;
@@ -1654,12 +1679,14 @@
           }).join(',');
         }).join('\r\n');
         var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        var objUrl = URL.createObjectURL(blob);
         var a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
+        a.href = objUrl;
         a.download = 'accesspdf-pac-mac-report.csv';
         document.body.appendChild(a);
         a.click();
         a.remove();
+        setTimeout(function () { URL.revokeObjectURL(objUrl); }, 4000);
       });
 
       document.addEventListener('click', function (e) {

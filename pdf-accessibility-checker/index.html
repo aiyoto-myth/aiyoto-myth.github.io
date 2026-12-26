@@ -722,11 +722,13 @@
 
       <div class="results-bar no-print">
         <h2 style="margin:0;font-size:20px;">Instant PDF Accessibility Audit</h2>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button id="copySummaryBtn" class="btn btn-secondary" type="button">Copy Summary</button>
           <button id="printBtn" class="btn btn-secondary" type="button">Print / Save PDF Report</button>
           <button id="csvBtn" class="btn btn-secondary" type="button">Export CSV</button>
           <button id="clearResultsBtn" class="btn btn-secondary" type="button">Clear</button>
           <a id="autoFixCta" class="btn btn-teal hidden" href="#pricing">Get Remediation Quote for Failed PDFs</a>
+          <span id="copySummaryMsg" style="font-size:12.5px;font-weight:700;color:var(--green);" role="status"></span>
         </div>
       </div>
 
@@ -737,7 +739,7 @@
           <span style="font-size:12px;color:#1E40AF;">Works today in-browser for $29/mo, $249/yr &amp; $45/mo Suite buyers</span>
         </div>
         <div id="wlLockedControls" class="wl-bar-row">
-          <input id="wlEmailInput" class="input-sm" type="email" placeholder="Enter Whop checkout email..." style="min-width:240px;flex:1;">
+          <input id="wlEmailInput" class="input-sm" type="text" inputmode="email" autocomplete="email" placeholder="Enter Whop checkout email..." style="min-width:200px;flex:1;">
           <button id="wlVerifyBtn" class="btn btn-primary btn-sm" type="button">Unlock White-Label</button>
           <a class="btn btn-secondary btn-sm track-checkout" data-plan="accesspdf-pro-monthly" href="https://whop.com/checkout/plan_8biXE5HdN2B7V" target="_blank" rel="noopener noreferrer">Get Pro ($29/mo)</a>
         </div>
@@ -1055,7 +1057,7 @@
   </main>
 
   <footer>
-    AccessPDF &amp; WCAG Client Auditor &middot; Built by <a href="https://samsbench.com/">Sam's Bench</a> &middot; <a href="https://samsbench.com/consent-pixel-auditor/?via=cross_accesspdf">ConsentProof</a> &middot; <a href="/refund/">30-Day Refunds</a> &middot; <a href="#privacy">Privacy</a> &middot; 100% client-side PDF binary inspection
+    AccessPDF &amp; WCAG Client Auditor &middot; <a href="https://samsbench.com/">All tools at samsbench.com</a> &middot; <a href="https://samsbench.com/consent-pixel-auditor/?via=cross_accesspdf">ConsentProof</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="#privacy">Extension Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refund/">30-Day Refunds</a> &middot; <a href="mailto:sam@samsbench.com">sam@samsbench.com</a>
   </footer>
 
   <script>
@@ -1926,7 +1928,7 @@
           $('wlAgencyInput').value = agency;
           $('wlAccentInput').value = accent;
           $('wlAgencyDisplay').textContent = agency;
-          $('wlReportDate').textContent = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+          $('wlReportDate').textContent = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
           $('wlReportHeader').classList.remove('hidden');
         } else {
           $('wlLockedControls').classList.remove('hidden');
@@ -2310,6 +2312,20 @@
         if (e.dataTransfer && e.dataTransfer.files) handleFiles(e.dataTransfer.files);
       });
 
+      $('copySummaryBtn').addEventListener('click', function () {
+        if (!inspected.length) return;
+        var lines = ['AccessPDF Accessibility Structure Pre-Check Summary (100% Browser-Local)', 'Files checked: ' + inspected.length, ''];
+        inspected.forEach(function (r, idx) {
+          var blocked = isBlocked(r.status);
+          var codes = (r.issues || []).map(function (i) { return i.code; }).join(', ') || 'None';
+          lines.push((idx + 1) + '. ' + r.filename + ' — ' + r.status.toUpperCase() + (blocked ? '' : (' (' + r.score + '/100, ' + (r.pageCount || 0) + ' pg)')) + ' | Findings: ' + codes);
+        });
+        copyText(lines.join('\n'), function () {
+          $('copySummaryMsg').textContent = 'Copied summary!';
+          setTimeout(function () { $('copySummaryMsg').textContent = ''; }, 2400);
+        });
+      });
+
       $('printBtn').addEventListener('click', function () { window.print(); });
       $('csvBtn').addEventListener('click', function () {
         if (!inspected.length) return;
@@ -2338,12 +2354,14 @@
           }).join(',');
         }).join('\r\n');
         var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        var objUrl = URL.createObjectURL(blob);
         var a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
+        a.href = objUrl;
         a.download = 'accesspdf-checker-report.csv';
         document.body.appendChild(a);
         a.click();
         a.remove();
+        setTimeout(function () { URL.revokeObjectURL(objUrl); }, 4000);
       });
     })();
   </script>

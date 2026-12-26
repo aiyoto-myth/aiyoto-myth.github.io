@@ -401,7 +401,7 @@
         if (!names.length) { say('That backup has nothing in it for these tools.', true); return; }
         pending = ok;
         var when = j.saved ? new Date(j.saved) : null;
-        document.getElementById('restore-what').textContent = 'Backup from ' + (when && !isNaN(when) ? when.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : 'an unknown date') +
+        document.getElementById('restore-what').textContent = 'Backup from ' + (when && !isNaN(when) ? when.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' }) : 'an unknown date') +
           ' with work for ' + names.join(', ') + '. Putting it back replaces what these tools have saved in this browser now.';
         document.getElementById('restore').hidden = false;
         document.getElementById('restore-go').focus();

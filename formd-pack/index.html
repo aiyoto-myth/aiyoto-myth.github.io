@@ -7,6 +7,11 @@
 <meta name="description" content="US startups that reported $1M–$12M sold on an SEC Form D recently, with no funding announcement found yet. Public filing data, matched websites and each company's own public contact. No personal emails. $149 one-time.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://samsbench.com/formd-pack/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="samsbench">
+<meta property="og:url" content="https://samsbench.com/formd-pack/">
+<meta property="og:title" content="Unannounced Form D startups — samsbench">
+<meta property="og:description" content="US startups that reported $1M–$12M sold on an SEC Form D recently, with no funding announcement found yet. Public filing data, matched websites and each company's own public contact. No personal emails. $149 one-time.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -109,6 +114,12 @@ tr:last-child td{border-bottom:0}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;word-break:break-all}
 .who{columns:2;font-size:16px;line-height:1.6;padding-left:18px;margin:8px 0 24px}
 @media (max-width:760px){.who{columns:1}}
+@media print{
+  body{background:#fff;color:#111}
+  .board,.buy-card,.sample-dl-row,.swipe-hint,.topnav{display:none!important}
+  .tbl-wrap{overflow:visible;border:1px solid #999}
+  table{min-width:0;font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -136,7 +147,7 @@ tr:last-child td{border-bottom:0}
           $149 <small style="font-size:20px;font-weight:700">one-time</small>
           <span>The latest set of filings that pass the checks &middot; CSV &middot; no subscription</span>
         </div>
-        <a class="buy-btn" id="buyTop" href="https://whop.com/checkout/ch_nmTHX2seTb1YBds/" rel="noopener">Buy the current pack &mdash; $149</a>
+        <a class="buy-btn" id="buyTop" href="https://whop.com/checkout/ch_nmTHX2seTb1YBds/" target="_blank" rel="noopener noreferrer">Buy the current pack &mdash; $149</a>
       </div>
       <p class="buy-meta">Checkout via Whop (card, Apple Pay, Google Pay). After payment I email the CSV to the address you paid with, usually the same day. If you came from my email, you can also just reply to it.</p>
     </section>
@@ -222,7 +233,8 @@ tr:last-child td{border-bottom:0}
       </div>
       <div class="sample-dl-row">
         <a class="sample-btn" id="sampleCsvBtn" href="./sample-5-rows.csv" download="formd-unannounced-sample-5-rows.csv">Download 5-row sample CSV &darr;</a>
-        <span class="sample-dl-hint">All 21 columns in UTF-8 CSV &mdash; test-import into Excel, Google Sheets, HubSpot or Clay before buying.</span>
+        <button type="button" class="sample-btn" id="copySampleCsvBtn" style="cursor:pointer;">Copy 5-row CSV</button>
+        <span class="sample-dl-hint" id="sampleCopyMsg">All 21 columns in UTF-8 CSV &mdash; test-import into Excel, Google Sheets, HubSpot or Clay before buying.</span>
       </div>
       <p class="tbl-note">The other 22 rows from Dec 8&ndash;Dec 23 are in the pack. Questions first? Email <a class="sec-link" href="mailto:sam@samsbench.com">sam@samsbench.com</a> or reply to my note.</p>
     </section>
@@ -289,7 +301,7 @@ tr:last-child td{border-bottom:0}
           $149 <small style="font-size:20px;font-weight:700">one-time</small>
           <span>Current pack &middot; unannounced US Form D startups</span>
         </div>
-        <a class="buy-btn" id="buyBottom" href="https://whop.com/checkout/ch_nmTHX2seTb1YBds/" rel="noopener">Buy the current pack &mdash; $149</a>
+        <a class="buy-btn" id="buyBottom" href="https://whop.com/checkout/ch_nmTHX2seTb1YBds/" target="_blank" rel="noopener noreferrer">Buy the current pack &mdash; $149</a>
       </div>
     </section>
 
@@ -297,7 +309,7 @@ tr:last-child td{border-bottom:0}
 </main>
 
 <footer class="foot">
-  <div class="wrap page">samsbench &middot; <a href="../about/">About</a> &middot; <a href="../privacy/">Privacy</a> &middot; <a href="../terms/">Terms</a> &middot; <a href="../refund/">Refunds</a> &middot; <a href="mailto:sam@samsbench.com">sam@samsbench.com</a></div>
+  <div class="wrap page"><a href="/">All tools at samsbench.com</a> &middot; <a href="/about/">About</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refund/">Refunds</a> &middot; <a href="mailto:sam@samsbench.com">sam@samsbench.com</a></div>
 </footer>
 
 <script>
@@ -321,6 +333,25 @@ tr:last-child td{border-bottom:0}
   });
   var dlBtn = document.getElementById('sampleCsvBtn');
   if (dlBtn) dlBtn.addEventListener('click', function(){ ping('formd-sample-csv' + (via ? '.' + via : '.web')); });
+  var cpBtn = document.getElementById('copySampleCsvBtn');
+  var cpMsg = document.getElementById('sampleCopyMsg');
+  if (cpBtn) cpBtn.addEventListener('click', function(){
+    fetch('./sample-5-rows.csv').then(function(r){ return r.text(); }).then(function(txt){
+      function done(){
+        if (cpMsg) cpMsg.textContent = 'Copied all 5 rows (21 columns) to clipboard — paste straight into Google Sheets or Excel.';
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done, fallback);
+      } else { fallback(); }
+      function fallback(){
+        var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch(_e){}
+        ta.remove();
+      }
+    }).catch(function(){
+      if (cpMsg) cpMsg.textContent = 'Use the Download 5-row sample CSV button to save the file directly.';
+    });
+  });
 })();
 </script>
 </body>

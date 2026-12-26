@@ -519,7 +519,10 @@
       padding: 11px 14px;
       margin-bottom: 10px;
       font-size: 13px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
+    .out-summary, .sig-card, .verdict-sub, .tl-code { overflow-wrap: anywhere; word-break: break-word; }
     .flag-critical { border-left-color: var(--red); background: var(--red-soft); }
     .flag-warning { border-left-color: var(--amber); background: var(--amber-soft); }
     .flag-pass { border-left-color: var(--emerald); background: var(--emerald-soft); }
@@ -694,6 +697,12 @@
     @media (max-width: 640px) {
       h1 { font-size: 25px; }
     }
+    @media print {
+      .topbar, .breadcrumb, .sample-row, textarea.mono-area, .btn-row, .upsell-banner, .stack-card, #pricing, #faq, .site-footer, .no-print { display: none !important; }
+      body { background: #FFFFFF; }
+      .wrap { padding: 0; max-width: 100%; }
+      .card { border: 1px solid #CBD5E1; box-shadow: none; }
+    }
   </style>
 </head>
 <body>
@@ -771,10 +780,12 @@
 
         <div class="out-toolbar">
           <div id="checkerSummaryLine" class="out-summary"></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <button type="button" class="btn btn-secondary btn-sm" id="copySummaryBtn">Copy Diagnostic Summary</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="exportCsvBtn">Export CSV</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="printBtn">Print / Save PDF</button>
             <button type="button" class="btn btn-secondary btn-sm" id="copyShareLinkBtn">Copy Share Link (#q=)</button>
-            <span id="copyActionMsg" style="font-size:12px;font-weight:700;color:var(--emerald-dk);"></span>
+            <span id="copyActionMsg" style="font-size:12px;font-weight:700;color:var(--emerald-dk);" role="status"></span>
           </div>
         </div>
 
@@ -991,7 +1002,7 @@
     </div>
 
     <footer class="site-footer">
-      Built by <a href="/">Sam's Bench</a> &bull; <a href="/consent-pixel-auditor/">ConsentProof Hub</a> &bull; <a href="/pdf-accessibility-checker/">AccessPDF Checker</a> &bull; <a href="/refund/">30-Day Refunds</a> &bull; <a href="/consent-pixel-auditor/#privacy">Privacy Policy</a>
+      <a href="/">All tools at samsbench.com</a> &bull; <a href="/consent-pixel-auditor/">ConsentProof Hub</a> &bull; <a href="/pdf-accessibility-checker/">AccessPDF Checker</a> &bull; <a href="/privacy/">Privacy</a> &bull; <a href="/terms/">Terms</a> &bull; <a href="/refund/">30-Day Refunds</a> &bull; <a href="mailto:sam@samsbench.com">sam@samsbench.com</a>
     </footer>
   </main>
 
@@ -1707,6 +1718,46 @@
       }
       copyText(lines.join('\n'), 'copyActionMsg', 'Summary copied!');
     });
+
+    function csvCell(v) {
+      var s = String(v == null ? '' : v);
+      if ((/^[=+\-@]/.test(s) && !/^[+-]?\d+(?:\.\d+)?$/.test(s)) || /^[\t\r]/.test(s)) {
+        s = "'" + s;
+      }
+      return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }
+
+    document.getElementById('exportCsvBtn').addEventListener('click', function () {
+      if (!lastResult) return;
+      var r = lastResult;
+      var rows = [['Section', 'Key / Entry', 'Status / Severity', 'Code / Default / Update', 'Details']];
+      rows.push(['Summary', 'Race Condition Detected', r.raceDetected ? 'YES' : 'NO', 'gcs=' + (r.gcs ? r.gcs.raw : 'none') + ' gcd=' + (r.gcd ? r.gcd.raw : 'none'), r.raceReasons.join('; ') || 'Clean']);
+      CORE_V2.forEach(function (k) {
+        var s = r.signals[k];
+        rows.push(['Signal', k, s.status.toUpperCase(), 'code=' + (s.code || '-') + ' def=' + s.def + ' upd=' + s.upd, s.label || '']);
+      });
+      (r.dlTimeline || []).forEach(function (item) {
+        rows.push(['dataLayer #' + item.idx, item.badge, item.violation ? 'FIRED BEFORE DEFAULT' : 'OK', item.kind, item.desc]);
+      });
+      (r.flags || []).forEach(function (f) {
+        rows.push(['Finding', f.title, f.level.toUpperCase(), '', f.body]);
+      });
+      var csv = rows.map(function (row) { return row.map(csvCell).join(','); }).join('\r\n');
+      var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      var objUrl = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = objUrl;
+      a.download = 'consentproof-timing-diagnostic.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(objUrl); }, 4000);
+      var statusEl = document.getElementById('copyActionMsg');
+      statusEl.textContent = 'Exported CSV!';
+      setTimeout(function () { statusEl.textContent = ''; }, 2400);
+    });
+
+    document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
 
     document.getElementById('copyShareLinkBtn').addEventListener('click', function () {
       if (!lastResult) return;

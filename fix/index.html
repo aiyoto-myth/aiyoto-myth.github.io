@@ -119,6 +119,12 @@ code{background:rgba(36,26,17,.08);padding:1px 5px;border-radius:4px;font-size:.
 
 .contact-box{background:#FCF6E8;border:2px solid var(--tag-edge);border-radius:10px;padding:20px 22px;margin-top:24px}
 .contact-box a{color:var(--accent);font-weight:700}
+.stack-filter{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.stack-chip{font:700 14px/1.1 "Instrument Sans",sans-serif;color:var(--ink);background:var(--tag);border:2px solid var(--ink);
+  border-radius:999px;padding:7px 14px;cursor:pointer}
+.stack-chip:hover{background:#F3E5BE}
+.stack-chip[aria-pressed="true"]{background:var(--ink);color:var(--board)}
+.slot[hidden]{display:none!important}
 .foot{padding:24px 0 48px;font-size:15px;color:#574B3E}
 .foot a{color:var(--accent);font-weight:700}
 
@@ -129,6 +135,13 @@ code{background:rgba(36,26,17,.08);padding:1px 5px;border-radius:4px;font-size:.
   .tier .tier-actions{flex-direction:column}
   .rules li{padding:14px 0 14px 46px}
   .rules li::before{font-size:38px}
+}
+@media print{
+  body{background:#fff;color:#111}
+  .board{background:#fff;background-image:none;border-bottom:2px solid #222;padding:16px 0}
+  .topnav,.stack-filter,.peg,.bought-banner{display:none!important}
+  .tag{background:#fff;clip-path:none;border:1px solid #999;padding:14px}
+  .tag::before{display:none}
 }
 </style>
 </head>
@@ -154,10 +167,16 @@ code{background:rgba(36,26,17,.08);padding:1px 5px;border-radius:4px;font-size:.
     <div class="hero">
       <h1>TRY THE WORKING DEMO FIRST. PAY ONLY IF IT FITS.</h1>
       <p class="lede">Fixed-price Make.com, n8n, WordPress, and API workflow builds ($149–$599). Click through 7 live working prototypes below before spending a cent. Async handover, full source files, 7-day bug-fix warranty, zero Zoom calls.</p>
+      <div class="stack-filter" role="group" aria-label="Filter demos by platform">
+        <button type="button" class="stack-chip" data-stack="all" aria-pressed="true">All Demos (7)</button>
+        <button type="button" class="stack-chip" data-stack="make" aria-pressed="false">Make.com (3)</button>
+        <button type="button" class="stack-chip" data-stack="n8n" aria-pressed="false">n8n (2)</button>
+        <button type="button" class="stack-chip" data-stack="wp" aria-pressed="false">WordPress (2)</button>
+      </div>
     </div>
 
     <div class="rack" aria-label="7 live working prototypes">
-      <article class="slot">
+      <article class="slot" data-stack="make">
         <span class="peg" aria-hidden="true"></span>
         <div class="tag">
           <span class="kicker">Make.com · Stripe + Gmail + Classroom</span>
@@ -175,7 +194,7 @@ code{background:rgba(36,26,17,.08);padding:1px 5px;border-radius:4px;font-size:.
         </div>
       </article>
 
-      <article class="slot">
+      <article class="slot" data-stack="n8n">
         <span class="peg" aria-hidden="true"></span>
         <div class="tag">
           <span class="kicker">n8n · Docker + Playwright + Postgres</span>
@@ -193,7 +212,7 @@ code{background:rgba(36,26,17,.08);padding:1px 5px;border-radius:4px;font-size:.
         </div>
       </article>
 
-      <article class="slot">
+      <article class="slot" data-stack="make">
         <span class="peg" aria-hidden="true"></span>
         <div class="tag">
           <span class="kicker">Make.com · Shopify + Lulu Print API</span>
@@ -211,7 +230,7 @@ code{background:rgba(36,26,17,.08);padding:1px 5px;border-radius:4px;font-size:.
         </div>
       </article>
 
-      <article class="slot">
+      <article class="slot" data-stack="wp">
         <span class="peg" aria-hidden="true"></span>
         <div class="tag">
           <span class="kicker">WordPress · Technical SEO + Quote Form</span>
@@ -229,7 +248,7 @@ code{background:rgba(36,26,17,.08);padding:1px 5px;border-radius:4px;font-size:.
         </div>
       </article>
 
-      <article class="slot">
+      <article class="slot" data-stack="wp">
         <span class="peg" aria-hidden="true"></span>
         <div class="tag">
           <span class="kicker">WordPress · Gravity Forms + Stripe + CRM</span>
@@ -247,7 +266,7 @@ code{background:rgba(36,26,17,.08);padding:1px 5px;border-radius:4px;font-size:.
         </div>
       </article>
 
-      <article class="slot">
+      <article class="slot" data-stack="make">
         <span class="peg" aria-hidden="true"></span>
         <div class="tag">
           <span class="kicker">Make.com · QuickBooks Online + Reviews</span>
@@ -265,7 +284,7 @@ code{background:rgba(36,26,17,.08);padding:1px 5px;border-radius:4px;font-size:.
         </div>
       </article>
 
-      <article class="slot">
+      <article class="slot" data-stack="n8n">
         <span class="peg" aria-hidden="true"></span>
         <div class="tag">
           <span class="kicker">n8n · Twilio SMS + Retention + Scoring</span>
@@ -314,9 +333,9 @@ code{background:rgba(36,26,17,.08);padding:1px 5px;border-radius:4px;font-size:.
         <strong>Single Workflow / Rescue Fix</strong>
         <div class="amt">$149</div>
         <p>One focused scenario or broken-flow repair: webhook deduplication, Stripe/form-to-Sheet sync, OAuth fix, or failing module rescue.</p>
-        <p class="subnote">Need the 2-scenario <strong>QuickBooks &rarr; Google Review</strong> build instead? Direct checkout is <a href="https://whop.com/checkout/plan_Wfy4BJqnkJuZE" target="_blank" rel="noopener" data-gc="fix/buy-click" data-label="whop-229-qbo-review" style="color:var(--accent);font-weight:700;">$229 via Whop &rarr;</a></p>
+        <p class="subnote">Need the 2-scenario <strong>QuickBooks &rarr; Google Review</strong> build instead? Direct checkout is <a href="https://whop.com/checkout/plan_Wfy4BJqnkJuZE" target="_blank" rel="noopener noreferrer" data-gc="fix/buy-click" data-label="whop-229-qbo-review" style="color:var(--accent);font-weight:700;">$229 via Whop &rarr;</a></p>
         <div class="tier-actions">
-          <a class="btn ok" href="https://whop.com/checkout/plan_tTYQW5E5abBNg" target="_blank" rel="noopener" data-gc="fix/buy-click" data-label="whop-149-single-fix">Pay $149 via Whop &rarr;</a>
+          <a class="btn ok" href="https://whop.com/checkout/plan_tTYQW5E5abBNg" target="_blank" rel="noopener noreferrer" data-gc="fix/buy-click" data-label="whop-149-single-fix">Pay $149 via Whop &rarr;</a>
           <a class="btn ghost" href="mailto:sam@samsbench.com?subject=Single%20Workflow%20Fix%20(%24149)" data-gc="fix/email-click" data-label="email-149">Email spec / ask first</a>
         </div>
       </div>
@@ -327,7 +346,7 @@ code{background:rgba(36,26,17,.08);padding:1px 5px;border-radius:4px;font-size:.
         <p>Complete multi-step build: Class Enrolment (Stripe + Gmail + Classroom), Shopify &rarr; Lulu POD Option A, or WordPress Contractor Technical Cleanup.</p>
         <p class="subnote">Includes importable JSON/source files + plain-English setup guide + staging test + 7-day bug fixes.</p>
         <div class="tier-actions">
-          <a class="btn ok" href="https://whop.com/checkout/plan_PKlHW69LxRqhY" target="_blank" rel="noopener" data-gc="fix/buy-click" data-label="whop-249-standard">Pay $249 via Whop &rarr;</a>
+          <a class="btn ok" href="https://whop.com/checkout/plan_PKlHW69LxRqhY" target="_blank" rel="noopener noreferrer" data-gc="fix/buy-click" data-label="whop-249-standard">Pay $249 via Whop &rarr;</a>
           <a class="btn ghost" href="mailto:sam@samsbench.com?subject=Standard%20Automation%20Build%20(%24249)" data-gc="fix/email-click" data-label="email-249">Email spec / ask first</a>
         </div>
       </div>
@@ -338,7 +357,7 @@ code{background:rgba(36,26,17,.08);padding:1px 5px;border-radius:4px;font-size:.
         <p>Heavier multi-module stacks: Audit Microservice + n8n Speed-to-Lead (Docker/Postgres/SSRF), Gravity Forms + Stripe + CRM Renewal Engine, or POD Option B photo pipeline.</p>
         <p class="subnote">Includes full source package + staging verification + handover checklist + 7-day bug fixes.</p>
         <div class="tier-actions">
-          <a class="btn ok" href="https://whop.com/checkout/plan_qYDh1jwEbKoCc" target="_blank" rel="noopener" data-gc="fix/buy-click" data-label="whop-299-fullstack">Pay $299 via Whop &rarr;</a>
+          <a class="btn ok" href="https://whop.com/checkout/plan_qYDh1jwEbKoCc" target="_blank" rel="noopener noreferrer" data-gc="fix/buy-click" data-label="whop-299-fullstack">Pay $299 via Whop &rarr;</a>
           <a class="btn ghost" href="mailto:sam@samsbench.com?subject=Full-Stack%20Automation%20Build%20(%24299)" data-gc="fix/email-click" data-label="email-299">Email spec / ask first</a>
         </div>
       </div>
@@ -349,8 +368,8 @@ code{background:rgba(36,26,17,.08);padding:1px 5px;border-radius:4px;font-size:.
         <p><strong>Package A ($349):</strong> &lt;60s missed-call SMS loop, strict <code>consent === true</code> web-lead callback router &amp; call-summary fan-out.<br><strong>Full Stack A+B ($599):</strong> Adds auto-halting quote drip, 6m/12m maintenance sweeps &amp; Monday call-scoring rollup.</p>
         <p class="subnote">Pure n8n modules inside your own account — zero third-party SaaS lock-in.</p>
         <div class="tier-actions">
-          <a class="btn ok" href="https://whop.com/checkout/plan_qE3UGnHIAQb9d" target="_blank" rel="noopener" data-gc="fix/buy-click" data-label="whop-349-hs-a">Pay $349 (Pkg A) &rarr;</a>
-          <a class="btn" href="https://whop.com/checkout/plan_889iGBBDgpYEv" target="_blank" rel="noopener" data-gc="fix/buy-click" data-label="whop-599-hs-ab">Pay $599 (Full A+B) &rarr;</a>
+          <a class="btn ok" href="https://whop.com/checkout/plan_qE3UGnHIAQb9d" target="_blank" rel="noopener noreferrer" data-gc="fix/buy-click" data-label="whop-349-hs-a">Pay $349 (Pkg A) &rarr;</a>
+          <a class="btn" href="https://whop.com/checkout/plan_889iGBBDgpYEv" target="_blank" rel="noopener noreferrer" data-gc="fix/buy-click" data-label="whop-599-hs-ab">Pay $599 (Full A+B) &rarr;</a>
           <a class="btn ghost" href="mailto:sam@samsbench.com?subject=Home%20Services%20n8n%20Stack" data-gc="fix/email-click" data-label="email-hs">Email spec / ask first</a>
         </div>
       </div>
@@ -364,13 +383,18 @@ code{background:rgba(36,26,17,.08);padding:1px 5px;border-radius:4px;font-size:.
     <div class="contact-box">
       <h2 class="h" style="font-size:32px;margin-bottom:8px;">Need a custom workflow built or rescued?</h2>
       <p style="margin:0 0 10px;">Send a short description of what triggers it, what should happen, and the one edge case that keeps breaking. Write directly to <a href="mailto:sam@samsbench.com?subject=Custom%20Workflow%20Spec" data-gc="fix/email-click" data-label="contact-box-email">sam@samsbench.com</a>.</p>
+      <div class="btn-row" style="margin-bottom:10px;">
+        <a class="btn" href="mailto:sam@samsbench.com?subject=Custom%20Workflow%20Spec" data-gc="fix/email-click" data-label="contact-box-btn">Email Sam Your Spec &rarr;</a>
+        <button type="button" class="btn ghost" id="copySpecBtn" style="cursor:pointer;">Copy 4-Line Spec Template</button>
+        <span id="copySpecMsg" role="status" aria-live="polite" style="font-size:14px;font-weight:700;color:#166534;align-self:center;"></span>
+      </div>
       <p style="margin:0;font-size:14.5px;color:#574B3E;">I reply the same day with either a working demo link or a straight answer if it isn't a fit.</p>
     </div>
   </div>
 </main>
 
 <footer class="foot">
-  <div class="wrap narrow">samsbench · <a href="/">All tools</a> · <a href="/about/">About</a> · <a href="/refund/">Refunds</a> · <a href="mailto:sam@samsbench.com" data-gc="fix/email-click" data-label="footer-email">sam@samsbench.com</a></div>
+  <div class="wrap narrow"><a href="/">All tools at samsbench.com</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a> · <a href="mailto:sam@samsbench.com" data-gc="fix/email-click" data-label="footer-email">sam@samsbench.com</a></div>
 </footer>
 
 <script>
@@ -382,6 +406,38 @@ code{background:rgba(36,26,17,.08);padding:1px 5px;border-radius:4px;font-size:.
       if (banner) banner.classList.add("show");
     }
   } catch (_) {}
+
+  var chips = document.querySelectorAll(".stack-chip");
+  var slots = document.querySelectorAll(".rack .slot");
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var st = chip.getAttribute("data-stack") || "all";
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+      slots.forEach(function (s) {
+        s.hidden = (st !== "all" && s.getAttribute("data-stack") !== st);
+      });
+    });
+  });
+
+  var cpBtn = document.getElementById("copySpecBtn");
+  var cpMsg = document.getElementById("copySpecMsg");
+  if (cpBtn) {
+    cpBtn.addEventListener("click", function () {
+      var tpl = "To: sam@samsbench.com\nSubject: Custom Workflow Spec\n\n1. Platform (Make.com / n8n / WordPress / API): \n2. Trigger (what starts the flow): \n3. Desired output (what should happen): \n4. Edge case / bug that keeps breaking today: ";
+      function done() {
+        if (cpMsg) cpMsg.textContent = "Copied! Paste into an email to sam@samsbench.com.";
+        setTimeout(function () { if (cpMsg) cpMsg.textContent = ""; }, 3500);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(tpl).then(done, fallback);
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement("textarea"); ta.value = tpl; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch (_) {}
+        ta.remove();
+      }
+    });
+  }
 
   document.addEventListener("click", function (e) {
     var link = e.target && e.target.closest ? e.target.closest("[data-gc]") : null;

@@ -421,7 +421,10 @@
       padding: 11px 14px;
       margin-bottom: 10px;
       font-size: 13px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
+    .out-summary, .sig-card { overflow-wrap: anywhere; word-break: break-word; }
     .flag-critical { border-left-color: var(--red); background: var(--red-soft); }
     .flag-warning { border-left-color: var(--amber); background: var(--amber-soft); }
     .flag-pass { border-left-color: var(--emerald); background: var(--emerald-soft); }
@@ -597,6 +600,12 @@
     @media (max-width: 640px) {
       h1 { font-size: 26px; }
     }
+    @media print {
+      .topbar, .sample-row, textarea.mono-area, .btn-row, .upsell-banner, .stack-card, #extension, #faq, #privacy, .site-footer, .no-print { display: none !important; }
+      body { background: #FFFFFF; }
+      .wrap { padding: 0; max-width: 100%; }
+      .card { border: 1px solid #CBD5E1; box-shadow: none; }
+    }
   </style>
 </head>
 <body>
@@ -671,10 +680,12 @@
       <div id="decoderOutput" class="results-box hidden">
         <div class="out-toolbar">
           <div id="decoderSummaryLine" class="out-summary"></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <button type="button" class="btn btn-secondary btn-sm" id="copySummaryBtn">Copy Decoded Summary</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="exportCsvBtn">Export CSV</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="printBtn">Print / Save PDF</button>
             <button type="button" class="btn btn-secondary btn-sm" id="copyShareLinkBtn">Copy Share Link (#q=)</button>
-            <span id="copyActionMsg" style="font-size:12px;font-weight:700;color:var(--emerald-dk);"></span>
+            <span id="copyActionMsg" style="font-size:12px;font-weight:700;color:var(--emerald-dk);" role="status"></span>
           </div>
         </div>
 
@@ -949,7 +960,7 @@
     </div>
 
     <footer class="site-footer">
-      Built by <a href="https://samsbench.com/">Sam's Bench</a> &bull; <a href="https://samsbench.com/pdf-accessibility-checker/?via=cross_consentproof">AccessPDF Checker</a> &bull; <a href="/refund/">30-Day Refunds</a> &bull; <a href="#privacy">Privacy Policy</a> &bull; <a href="mailto:sam@samsbench.com">sam@samsbench.com</a>
+      <a href="https://samsbench.com/">All tools at samsbench.com</a> &bull; <a href="https://samsbench.com/pdf-accessibility-checker/?via=cross_consentproof">AccessPDF Checker</a> &bull; <a href="/privacy/">Privacy</a> &bull; <a href="#privacy">Extension Privacy</a> &bull; <a href="/terms/">Terms</a> &bull; <a href="/refund/">30-Day Refunds</a> &bull; <a href="mailto:sam@samsbench.com">sam@samsbench.com</a>
     </footer>
   </main>
 
@@ -1237,16 +1248,29 @@
         flags.push({ level: 'critical', title: 'Unhashed PII detected in pasted URL/payload (Redacted)', body: 'Redacted preview: ' + redacted.slice(0, 220) });
       }
 
-      /* Cookie list detection */
+      /* Cookie list detection (handles both document.cookie "k=v; k2=v2" with spaces in values and plain comma/space/newline cookie name lists) */
       var cookieRows = [];
       if (!dlParsed && !malformedJson && raw.indexOf('http') !== 0 && !gcd && !gcs) {
-        var tokens = raw.split(/[\s,;]+/).map(function (t) { return t.split('=')[0].trim(); }).filter(Boolean);
-        tokens.forEach(function (tok) {
-          if (/^[A-Za-z0-9_.\-]{2,80}$/.test(tok)) cookieRows.push(classifyCookie(tok));
+        var rawTokens = /[=].*;|\r|\n/.test(raw) && raw.indexOf('=') !== -1
+          ? raw.split(/[;\r\n]+/)
+          : raw.split(/[\s,;]+/);
+        var seenCookies = Object.create(null);
+        rawTokens.forEach(function (t) {
+          var name = t.split('=')[0].trim();
+          if (name && /^[A-Za-z0-9_.\-]{2,80}$/.test(name) && !seenCookies[name]) {
+            seenCookies[name] = true;
+            cookieRows.push(classifyCookie(name));
+          }
         });
       }
 
-      if (hasAny && flags.length === 0) {
+      if (!hasAny && !gcd && !gcs && !dlParsed && !malformedJson && cookieRows.length === 0 && flags.length === 0) {
+        flags.push({
+          level: 'warning',
+          title: 'No Consent Mode v2 (gcd/gcs), dataLayer JSON, or cookie names recognized',
+          body: 'Paste a 12-character gcd code (e.g. 13p3p3p3p5l1), gcs code (G100), full GA4 /g/collect URL, JSON.stringify(window.dataLayer), or document.cookie string — or click one of the 6 presets above.'
+        });
+      } else if (hasAny && flags.length === 0) {
         flags.push({ level: 'pass', title: 'All 4 Consent Mode v2 core signals present with no red flags detected', body: 'Verify live Pre-Consent vs. Reject All vs. Accept All behavior on your site using the ConsentProof Chrome Extension.' });
       }
 
@@ -1424,6 +1448,48 @@
       }
       copyText(lines.join('\n'), 'Summary copied!');
     });
+
+    function csvCell(v) {
+      var s = String(v == null ? '' : v);
+      if ((/^[=+\-@]/.test(s) && !/^[+-]?\d+(?:\.\d+)?$/.test(s)) || /^[\t\r]/.test(s)) {
+        s = "'" + s;
+      }
+      return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }
+
+    document.getElementById('exportCsvBtn').addEventListener('click', function () {
+      if (!lastResult) return;
+      var r = lastResult;
+      var rows = [['Section', 'Key / Item', 'Status / Category', 'Code / Vendor', 'Details']];
+      rows.push(['Metadata', 'gcs / gcd', (r.gcs ? r.gcs.raw : 'none') + ' / ' + (r.gcd ? r.gcd.raw : 'none'), r.beaconCtx.tid || '', (r.beaconCtx.en ? ('en=' + r.beaconCtx.en) : '')]);
+      if (r.hasAny || r.gcd || r.gcs || Array.isArray(r.dlParsed)) {
+        CORE_V2.forEach(function (k) {
+          var s = r.signals[k];
+          rows.push(['Signal', k, s.status.toUpperCase(), s.code || s.src, 'default=' + s.def + ', update=' + s.upd + ' (' + (s.label || '') + ')']);
+        });
+      }
+      r.flags.forEach(function (f) {
+        rows.push(['Finding', f.title, f.level.toUpperCase(), '', f.body]);
+      });
+      r.cookieRows.forEach(function (c) {
+        rows.push(['Cookie', c.name, c.cat.toUpperCase(), c.vendor, c.whitelisted ? 'Essential (Whitelisted)' : 'Requires consent review']);
+      });
+      var csv = rows.map(function (row) { return row.map(csvCell).join(','); }).join('\r\n');
+      var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      var objUrl = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = objUrl;
+      a.download = 'consentproof-decoded-audit.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(objUrl); }, 4000);
+      var statusEl = document.getElementById('copyActionMsg');
+      statusEl.textContent = 'Exported CSV!';
+      setTimeout(function () { statusEl.textContent = ''; }, 2400);
+    });
+
+    document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
 
     document.getElementById('copyShareLinkBtn').addEventListener('click', function () {
       if (!lastResult) return;
