@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home Services n8n Lead-Response &amp; Retention Automation Demo</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --paper: #f4f6f9;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #e2e8f0;
+    --blue: #1d4ed8;
+    --blue-bg: #dbeafe;
+    --green: #15803d;
+    --green-bg: #dcfce7;
+    --amber: #b45309;
+    --amber-bg: #fef3c7;
+    --red: #b91c1c;
+    --red-bg: #fee2e2;
+    --teal: #0f766e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 22px 16px 64px; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #134e4a 100%);
+    color: #f8fafc;
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-bottom: 16px;
+  }
+  .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .09em; color: #5eead4; font-weight: 700; }
+  header h1 { margin: 6px 0 8px; font-size: 24px; line-height: 1.25; }
+  header p { margin: 0; color: #cbd5e1; max-width: 86ch; font-size: 14.5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chip { background: rgba(255,255,255,.11); color: #e2e8f0; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+
+  .toolbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 14px;
+  }
+  .toolbar label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-right: 8px; }
+  .toolbar select {
+    padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font: 600 13.5px inherit; background: #fff;
+  }
+  .scope-note { font-size: 13px; color: var(--muted); }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .tab {
+    padding: 9px 14px; border-radius: 8px; border: 1px solid var(--line); background: #fff;
+    color: var(--muted); font: 600 13.5px inherit; cursor: pointer;
+  }
+  .tab:hover { border-color: #94a3b8; color: var(--ink); }
+  .tab.active { background: var(--bg); color: #fff; border-color: var(--bg); }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px 20px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(15,23,42,.04);
+  }
+  .card h2 { margin: 0 0 8px; font-size: 17.5px; }
+  .card h3 { margin: 14px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .sub { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 860px) { .grid2, .grid4 { grid-template-columns: 1fr; } }
+
+  label.fld { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--muted); margin: 10px 0 4px; }
+  input[type="text"], select.inp, textarea {
+    width: 100%; padding: 8px 11px; border: 1px solid #cbd5e1; border-radius: 8px;
+    font: 14px inherit; background: #fff; color: var(--ink);
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  button.btn, a.btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 8px;
+    border: 1px solid transparent; font: 600 13.5px inherit; cursor: pointer; text-decoration: none;
+  }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-teal { background: var(--teal); color: #fff; }
+  .btn-dark { background: var(--bg); color: #fff; }
+  .btn-amber { background: #d97706; color: #fff; }
+  .btn-red { background: var(--red); color: #fff; }
+  .btn-ghost { background: #fff; color: var(--ink); border-color: #cbd5e1; }
+  .btn-sm { padding: 5px 9px; font-size: 12px; }
+
+  .term {
+    background: #0b1120; color: #e2e8f0; border-radius: 10px; padding: 12px 14px;
+    font: 12.5px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; max-height: 250px; overflow-y: auto;
+  }
+  .t-ok { color: #86efac; }
+  .t-warn { color: #fcd34d; }
+  .t-err { color: #fca5a5; }
+  .t-info { color: #93c5fd; }
+
+  .sms-box {
+    border: 1px solid var(--line); border-radius: 12px; background: #f8fafc;
+    padding: 12px; min-height: 210px; max-height: 300px; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .bubble {
+    max-width: 84%; padding: 9px 12px; border-radius: 12px; font-size: 13.5px; line-height: 1.45;
+  }
+  .b-out { align-self: flex-start; background: #e2e8f0; color: var(--ink); border-bottom-left-radius: 3px; }
+  .b-in { align-self: flex-end; background: var(--blue); color: #fff; border-bottom-right-radius: 3px; }
+  .b-sys { align-self: center; background: #fef3c7; color: #92400e; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 4px 12px; }
+  .b-meta { font-size: 11px; opacity: .75; margin-top: 3px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 11px; text-transform: uppercase; color: var(--muted); background: #f8fafc; }
+
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .bg-ok { background: var(--green-bg); color: var(--green); }
+  .bg-amber { background: var(--amber-bg); color: var(--amber); }
+  .bg-red { background: var(--red-bg); color: var(--red); }
+  .bg-blue { background: var(--blue-bg); color: var(--blue); }
+
+  .kpi {
+    border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: #f8fafc; text-align: center;
+  }
+  .kpi .val { font-size: 28px; font-weight: 800; line-height: 1.1; margin-bottom: 4px; }
+  .kpi .lbl { font-size: 12px; font-weight: 600; color: var(--muted); }
+
+  .bar-row { display: grid; grid-template-columns: 170px 1fr 48px; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 13px; }
+  .bar-track { background: #e2e8f0; border-radius: 999px; height: 10px; overflow: hidden; }
+  .bar-fill { background: var(--teal); height: 100%; border-radius: 999px; }
+
+  pre.json {
+    margin: 0; background: #0b1120; color: #e2e8f0; padding: 12px; border-radius: 10px;
+    font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-x: auto; max-height: 260px;
+  }
+
+  .flow-lane {
+    border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: #f8fafc; margin-bottom: 12px;
+  }
+  .flow-title { font-size: 12px; font-weight: 800; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
+  .nodes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .node {
+    background: #fff; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 7px 11px;
+    font-size: 12.5px; font-weight: 600; box-shadow: 0 1px 2px rgba(15,23,42,.04);
+  }
+  .node.guard { border-color: #d97706; background: #fffbeb; color: #92400e; }
+  .node.out { border-color: #15803d; background: #f0fdf4; color: #166534; }
+  .arrow { color: #64748b; font-weight: 800; }
+
+  .cta-bar {
+    background: #0f172a; color: #f8fafc; border-radius: 12px; padding: 18px 22px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+    margin-top: 18px;
+  }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; color: #0f172a; }
+  header code { background: rgba(255,255,255,.14); color: #f8fafc; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Working n8n Automation Prototype · Home Services Operations (Non-Voice Scope)</div>
+    <h1>Home Services n8n Lead-Response &amp; Retention Automation Demo</h1>
+    <p>Interactive sandbox for the <strong>n8n workflow pieces</strong> of a home-services agency stack (HVAC, plumbing, roofing, restoration): sub-60s missed-call Twilio text-back &amp; SMS loop, strict <code>consent === true</code> web-lead callback routing, structured post-call owner/agency fan-out, auto-halting quote follow-up drips, maintenance reminders, and weekly call-scoring rollups. Ships with Google Sheets + generic HTTP/webhook adapters (Jobber GraphQL / Housecall Pro REST wired on sandbox invite).</p>
+    <div class="chips">
+      <span class="chip">Package A: n8n Non-Voice Pieces</span>
+      <span class="chip">Package B: Retention &amp; Call Scoring</span>
+      <span class="chip">TCPA consent === true &amp; STOP Guards</span>
+      <span class="chip">Multi-Location Routing Ready</span>
+      <span class="chip">100% Local Sandbox (Zero External CDNs)</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div>
+      <label for="loc-select">Active Client Location</label>
+      <select id="loc-select">
+        <option value="loc_north">Summit Air &amp; Plumbing — North Metro (Primary)</option>
+        <option value="loc_south">Summit Air &amp; Plumbing — Southside Branch (+Extra Location)</option>
+      </select>
+    </div>
+    <div class="scope-note">
+      <strong>Scope note:</strong> Demonstrates the <strong>n8n automation layer only</strong> (excludes live AI voice receptionist). Raw importable blueprints are delivered on handover.
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="missed">1. Missed Call → SMS Loop (&lt;60s)</button>
+    <button class="tab" data-tab="weblead">2. Web Lead 60s Consent Guard</button>
+    <button class="tab" data-tab="summary">3. Call Summary Fan-Out</button>
+    <button class="tab" data-tab="quotes">4. Quote Drip Auto-Halt &amp; Maintenance</button>
+    <button class="tab" data-tab="scoring">5. Weekly Call Scoring &amp; n8n Flow</button>
+  </div>
+
+  <!-- TAB 1: MISSED CALL -> SMS LOOP -->
+  <section id="tab-missed">
+    <div class="card">
+      <h2>1. Missed Call → Twilio A2P 10DLC Text-Back (&lt;60s) &amp; Two-Way SMS Loop</h2>
+      <p class="sub">Fires when an inbound call goes unanswered. Deduplicates by <code>CallSid</code>, checks the opt-out sheet, sends an instant text-back (&lt;5s typical), and handles two-way replies with a strict <strong>never-invent-prices</strong> prompt guardrail and instant <code>STOP</code> opt-out handling.</p>
+      <div class="grid2">
+        <div>
+          <label class="fld" for="mc-name">Caller Name (from Caller ID / Fallback)</label>
+          <input id="mc-name" type="text" value="Marcus Alvarez">
+          <label class="fld" for="mc-phone">Caller Mobile (E.164)</label>
+          <input id="mc-phone" type="text" value="+14045550192">
+          <div class="btn-row">
+            <button class="btn btn-teal" id="btn-fire-missed">Simulate Missed Call (&lt;60s Text-Back)</button>
+            <button class="btn btn-ghost" id="btn-reset-sms">Reset Thread</button>
+          </div>
+
+          <h3>Simulate Customer SMS Reply (Inbound Twilio Webhook)</h3>
+          <div class="btn-row" style="margin-top:6px;">
+            <button class="btn btn-ghost btn-sm" data-reply="Our AC stopped cooling at 412 Oak St — it's 84 degrees inside, need someone today.">Urgent AC Issue</button>
+            <button class="btn btn-ghost btn-sm" data-reply="How much do you charge to replace a water heater?">Ask For Price (Guardrail Test)</button>
+            <button class="btn btn-red btn-sm" data-reply="STOP">Reply "STOP" (Opt-Out Test)</button>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <input id="mc-custom" type="text" placeholder="Type any custom customer SMS reply...">
+            <button class="btn btn-primary" id="btn-send-custom">Send</button>
+          </div>
+
+          <h3>n8n Execution Trace</h3>
+          <div class="term" id="mc-log"></div>
+        </div>
+        <div>
+          <h3 style="margin-top:0;">Live SMS Thread (<span id="mc-status-badge" class="badge bg-blue">Idle</span>)</h3>
+          <div class="sms-box" id="sms-thread">
+            <div class="b-sys">Click "Simulate Missed Call" to watch the &lt;60s Twilio text-back fire.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: WEB LEAD CONSENT GUARD -->
+  <section id="tab-weblead" hidden>
+    <div class="card">
+      <h2>2. Web Lead 60-Second Callback Router (Strict <code>consent === true</code> Guard)</h2>
+      <p class="sub">Receives new leads posted by your website/backend webhook. Enforces strict boolean <code>consent === true</code> plus E.164 phone validation and idempotent <code>lead_id</code> checking before dispatching the 60s callback webhook (ready for Retell/Vapi outbound API or owner speed-call).</p>
+      <div class="grid2">
+        <div>
+          <label class="fld" for="wl-name">Lead Name</label>
+          <input id="wl-name" type="text" value="Hannah Brooks">
+          <label class="fld" for="wl-phone">Lead Phone</label>
+          <input id="wl-phone" type="text" value="+17705550148">
+          <label class="fld" for="wl-svc">Service Requested</label>
+          <select id="wl-svc" class="inp">
+            <option>Tankless Water Heater Replacement</option>
+            <option>Emergency Roof Leak Tarping</option>
+            <option>HVAC Seasonal Tune-Up</option>
+            <option>Basement Water Damage Restoration</option>
+          </select>
+          <label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:600;">
+            <input type="checkbox" id="wl-consent" checked style="width:auto;">
+            <code>consent === true</code> (Customer explicitly ticked callback consent box)
+          </label>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btn-wl-send">Trigger Web Lead Webhook</button>
+            <button class="btn btn-amber" id="btn-wl-noconsent">Test consent === false (Block)</button>
+            <button class="btn btn-ghost" id="btn-wl-dup">Test Duplicate Lead ID</button>
+          </div>
+          <h3>Router Execution Log</h3>
+          <div class="term" id="wl-log"></div>
+        </div>
+        <div>
+          <h3 style="margin-top:0;">Routing Decision &amp; Outbound Dispatch Payload</h3>
+          <div id="wl-decision" style="margin-bottom:10px;">
+            <span class="badge bg-blue">Waiting for webhook trigger...</span>
+          </div>
+          <pre class="json" id="wl-json">{
+  "status": "idle",
+  "note": "Fire a web lead on the left to inspect the consent-gated callback payload."
+}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CALL SUMMARY FAN-OUT -->
+  <section id="tab-summary" hidden>
+    <div class="card">
+      <h2>3. Structured Call Summary Fan-Out (Owner SMS + Email + Sheet + Agency Webhook)</h2>
+      <p class="sub">After any inbound or callback conversation completes, n8n formats one structured payload and fans out in parallel to the business owner (SMS + Email), the client Google Sheet log, and your agency master webhook (generic adapter ready to extend to Jobber GraphQL / Housecall Pro REST).</p>
+      <div class="btn-row" style="margin-top:0;margin-bottom:14px;">
+        <button class="btn btn-teal" data-cs="booked">Scenario A: Booked Urgent Plumbing Job</button>
+        <button class="btn btn-amber" data-cs="unbooked">Scenario B: Unbooked (Price Objection)</button>
+        <button class="btn btn-ghost" data-cs="nonjob">Scenario C: Non-Job / Sales Pitch (Filtered)</button>
+      </div>
+      <div class="grid2">
+        <div>
+          <h3 style="margin-top:0;">Owner SMS Preview</h3>
+          <div id="cs-sms" style="border:1px solid var(--line);border-radius:10px;padding:12px;background:#f8fafc;font-size:13.5px;"></div>
+
+          <h3>Owner Email Digest Preview</h3>
+          <div id="cs-email" style="border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;font-size:13.5px;"></div>
+
+          <h3>Google Sheets Appended Row (<code>Call_Logs</code>)</h3>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead><tr><th>Call ID</th><th>Location</th><th>Real Job</th><th>Booked</th><th>Reason</th></tr></thead>
+              <tbody id="cs-sheet"></tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin-top:0;">Agency Master Webhook JSON Payload</h3>
+          <pre class="json" id="cs-json"></pre>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:8px;">
+            <strong>CRM transparency:</strong> Out of the box, this node logs to Google Sheets and posts clean JSON to your agency webhook. Jobber GraphQL or Housecall Pro REST mapping is wired cleanly once invited into a sandbox/client account.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: QUOTE DRIP AUTO-HALT & MAINTENANCE -->
+  <section id="tab-quotes" hidden>
+    <div class="card">
+      <h2>4. Unaccepted Quote Follow-Up Drip (Instant Auto-Halt on Reply or Booking)</h2>
+      <p class="sub">Runs daily at 09:30 local time (Day 2, Day 5, Day 10 touchpoints). The moment a customer replies by SMS or books the job, <code>POST /webhook/hs-quote-halt</code> flips <code>halted = true</code> immediately so zero awkward follow-ups ever go out.</p>
+      <div class="btn-row" style="margin-top:0;margin-bottom:12px;">
+        <button class="btn btn-primary" id="btn-run-drip">▶ Run Daily Quote Drip Cron</button>
+        <button class="btn btn-ghost" id="btn-reset-quotes">Reset Sample Quotes</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Quote</th><th>Customer &amp; Job</th><th>Amount</th><th>Drip Step</th><th>Status</th><th>Simulate Event</th></tr></thead>
+          <tbody id="quotes-body"></tbody>
+        </table>
+      </div>
+      <h3>Drip &amp; Auto-Halt Execution Log</h3>
+      <div class="term" id="quotes-log"></div>
+    </div>
+
+    <div class="card">
+      <h2>Maintenance (6m / 12m) &amp; Past-Customer Reactivation Guardrails</h2>
+      <p class="sub">Included in Package B: weekly scheduled sweep checks completed jobs at 180 and 365 days, enforcing a 90-day touch cooldown and permanent SMS opt-out list before sending Email + SMS reminders.</p>
+      <div class="btn-row" style="margin-top:0;margin-bottom:10px;">
+        <button class="btn btn-teal" id="btn-run-maint">▶ Preview 6m/12m Maintenance Sweep</button>
+      </div>
+      <div class="term" id="maint-log">
+        <div class="t-info">[READY] Click "Preview 6m/12m Maintenance Sweep" to simulate eligibility &amp; cooldown filters.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: WEEKLY CALL SCORING & ARCHITECTURE -->
+  <section id="tab-scoring" hidden>
+    <div class="card">
+      <h2>5. Weekly Owner Call-Scoring Rollup (Booked vs. Missed + Reason Breakdown)</h2>
+      <p class="sub">Every Monday at 08:00 local time, n8n aggregates the last 7 days of <code>Call_Logs</code> (automatically separating real job inquiries from spam/vendor calls) and emails the owner a clean booking scorecard while pushing JSON metrics to your agency webhook.</p>
+      <div class="grid4" style="margin-bottom:16px;">
+        <div class="kpi"><div class="val" id="k-total">42</div><div class="lbl">Total Calls Logged</div></div>
+        <div class="kpi"><div class="val" id="k-real">34</div><div class="lbl">Real Job Inquiries</div></div>
+        <div class="kpi"><div class="val" style="color:var(--green);" id="k-booked">23</div><div class="lbl">Jobs Booked</div></div>
+        <div class="kpi"><div class="val" style="color:var(--teal);" id="k-rate">68%</div><div class="lbl">Real-Job Booking Rate</div></div>
+      </div>
+
+      <h3>Unbooked Real Jobs — Reason Breakdown (<span id="k-unbooked">11</span> Missed Opportunities)</h3>
+      <div id="reason-bars"></div>
+    </div>
+
+    <div class="card">
+      <h2>Read-Only n8n Workflow Architecture (Package A &amp; Package B)</h2>
+      <p class="sub">Built cleanly inside the agency's own n8n, Twilio, and Google accounts using native n8n nodes + idempotency/compliance guards.</p>
+
+      <div class="flow-lane">
+        <div class="flow-title">Package A · Branch 1 — Missed Call Text-Back (&lt;60s) &amp; SMS Loop</div>
+        <div class="nodes">
+          <div class="node">Webhook: Missed Call</div><span class="arrow">&rarr;</span>
+          <div class="node">Normalize &amp; CallSid Dedupe</div><span class="arrow">&rarr;</span>
+          <div class="node guard">IF: Valid E.164 &amp; Not Opted-Out</div><span class="arrow">&rarr;</span>
+          <div class="node out">Twilio SMS (&lt;60s)</div><span class="arrow">&rarr;</span>
+          <div class="node">Inbound SMS Webhook</div><span class="arrow">&rarr;</span>
+          <div class="node guard">IF: STOP? / No-Price-Invention Prompt</div><span class="arrow">&rarr;</span>
+          <div class="node out">Grounded Reply + Sheet Log</div>
+        </div>
+      </div>
+
+      <div class="flow-lane">
+        <div class="flow-title">Package A · Branch 2 — Web Lead 60s Callback Trigger Router</div>
+        <div class="nodes">
+          <div class="node">Webhook: Agency Web Lead</div><span class="arrow">&rarr;</span>
+          <div class="node">Validate Phone &amp; Lead ID</div><span class="arrow">&rarr;</span>
+          <div class="node guard">IF: consent === true</div><span class="arrow">&rarr;</span>
+          <div class="node out">True: 60s Callback Webhook</div>
+          <div class="node guard">False: Audit-Log Block (Zero Contact)</div>
+        </div>
+      </div>
+
+      <div class="flow-lane">
+        <div class="flow-title">Package A · Branch 3 — Post-Call Summary Fan-Out</div>
+        <div class="nodes">
+          <div class="node">Webhook: Post-Call Summary</div><span class="arrow">&rarr;</span>
+          <div class="node">Format Structured Payload</div><span class="arrow">&rarr;</span>
+          <div class="node out">Owner SMS + Owner Email + Google Sheet + Agency Webhook</div>
+        </div>
+      </div>
+
+      <div class="flow-lane" style="margin-bottom:0;">
+        <div class="flow-title">Package B · Retention, Reminders &amp; Weekly Call Scoring</div>
+        <div class="nodes">
+          <div class="node">Daily Quote Cron (D2/D5/D10)</div><span class="arrow">&rarr;</span>
+          <div class="node guard">Webhook Instant Halt (Reply/Booked)</div><span class="arrow">&rarr;</span>
+          <div class="node out">Quote Follow-Up SMS</div>
+          <div class="node">Tue Reactivation + 6m/12m Maint (90d Cooldown)</div><span class="arrow">&rarr;</span>
+          <div class="node out">Mon 08:00 Call-Scoring Rollup</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-bar">
+    <div>
+      <strong style="font-size:16px;">Importable n8n Blueprints (Package A + Package B) Ready on Handover</strong>
+      <div style="font-size:13px;color:#cbd5e1;margin-top:3px;">Package A (n8n non-voice pieces): $349/client (+$99 extra location, $79/mo optional async maintenance) · Package B add-ons: +$299 ($599 combined A+B, +$50/mo optional). Google Sheets + generic webhook adapters included; Jobber/HCP wired on sandbox invite.</div>
+    </div>
+    <a class="btn btn-amber" href="mailto:sam@samsbench.com?subject=Home%20Services%20n8n%20Blueprints%20%28Package%20A%20%2B%20B%29">Request Importable n8n Blueprints (Reply to Unlock)</a>
+  </div>
+</div>
+
+<script>
+const LOCATIONS = {
+  loc_north: { id: "loc_north", name: "Summit Air & Plumbing — North Metro", short: "North Metro", phone: "+14045550100" },
+  loc_south: { id: "loc_south", name: "Summit Air & Plumbing — Southside", short: "Southside", phone: "+14045550200" }
+};
+function curLoc() { return LOCATIONS[document.getElementById("loc-select").value]; }
+function ts() { return new Date().toISOString().slice(11, 19); }
+function addLog(elId, msg, cls) {
+  const el = document.getElementById(elId);
+  const d = document.createElement("div");
+  d.className = cls || "t-info";
+  d.textContent = `[${ts()}] ${msg}`;
+  el.prepend(d);
+}
+
+// Tabs
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const target = btn.dataset.tab;
+    ["missed", "weblead", "summary", "quotes", "scoring"].forEach(t => {
+      document.getElementById("tab-" + t).hidden = (t !== target);
+    });
+  });
+});
+
+// TAB 1: Missed Call + SMS Loop
+let smsActive = false;
+let smsOptedOut = false;
+
+function appendBubble(type, text, meta) {
+  const box = document.getElementById("sms-thread");
+  const d = document.createElement("div");
+  d.className = "bubble " + type;
+  d.textContent = text;
+  if (meta) {
+    const m = document.createElement("div");
+    m.className = "b-meta";
+    m.textContent = meta;
+    d.appendChild(m);
+  }
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+}
+
+function setMcBadge(text, cls) {
+  const b = document.getElementById("mc-status-badge");
+  b.textContent = text;
+  b.className = "badge " + cls;
+}
+
+document.getElementById("btn-fire-missed").addEventListener("click", () => {
+  const loc = curLoc();
+  const phone = document.getElementById("mc-phone").value.trim() || "+14045550192";
+  const sid = "CA" + Math.random().toString(16).slice(2, 12);
+  if (smsOptedOut) {
+    addLog("mc-log", `BLOCKED: ${phone} is in SMS_Opt_Outs sheet — zero text sent.`, "t-err");
+    setMcBadge("Blocked (Opted Out)", "bg-red");
+    return;
+  }
+  smsActive = true;
+  document.getElementById("sms-thread").innerHTML = "";
+  appendBubble("b-sys", `Missed call webhook received (${sid}) · ${loc.short}`);
+  appendBubble(
+    "b-out",
+    `Hi! Sorry we missed your call at ${loc.name}. Text us your street address and what you need help with (HVAC, plumbing, urgent repair) and we'll get right back to you. Reply STOP to opt out.`,
+    "Twilio A2P 10DLC · Delivered in 1.4s (<60s SLA)"
+  );
+  setMcBadge("Active SMS Loop", "bg-ok");
+  addLog("mc-log", `[0.0s] POST /webhook/hs-missed-call (CallSid=${sid}, loc=${loc.id})`, "t-info");
+  addLog("mc-log", `[0.3s] Passed E.164 + CallSid dedupe + SMS_Opt_Outs check`, "t-ok");
+  addLog("mc-log", `[1.4s] Twilio SMS dispatched to ${phone} & logged to SMS_Threads sheet`, "t-ok");
+});
+
+function handleCustomerReply(text) {
+  const loc = curLoc();
+  const clean = text.trim();
+  if (!clean) return;
+  if (!smsActive) {
+    document.getElementById("btn-fire-missed").click();
+  }
+  appendBubble("b-in", clean, "Customer SMS → POST /webhook/hs-sms-reply");
+  if (/^(STOP|STOPALL|UNSUBSCRIBE|CANCEL|END|QUIT)\b/i.test(clean)) {
+    smsOptedOut = true;
+    smsActive = false;
+    appendBubble("b-sys", "STOP detected → Added to SMS_Opt_Outs sheet. All automated replies halted.");
+    setMcBadge("Opted Out (STOP)", "bg-red");
+    addLog("mc-log", `STOP GUARD TRIGGERED: Recorded opt-out for ${document.getElementById("mc-phone").value.trim()}; halted loop.`, "t-warn");
+    return;
+  }
+  if (smsOptedOut) {
+    addLog("mc-log", `Ignored inbound SMS because number is opted out.`, "t-err");
+    return;
+  }
+  let reply = `Got it — thanks! I have noted your request for ${loc.short}. Could you share your street address and best callback window so dispatch can confirm a tech?`;
+  let note = "Grounded LLM Reply · Logged to Sheet";
+  if (/(how much|price|cost|estimate|quote|\$)/i.test(clean)) {
+    reply = `We never guess repair or replacement prices over text—our licensed tech confirms exact upfront pricing after inspecting on-site. Want us to hold a diagnostic slot at ${loc.short}?`;
+    note = "No-Price-Invention Guardrail Triggered";
+    addLog("mc-log", `GUARDRAIL: Price inquiry detected — returned approved on-site pricing policy (zero invented figures).`, "t-warn");
+  } else if (/(ac|heat|leak|burst|flood|84|today|urgent)/i.test(clean)) {
+    reply = `Marked URGENT for ${loc.short} (412 Oak St). Our dispatch lead has been alerted by SMS right now to confirm today's earliest tech arrival window.`;
+    note = "Urgency Flagged → Owner Alert Triggered";
+    addLog("mc-log", `INTENT PARSED: Urgent job + address captured → routed to owner alert & SMS_Threads.`, "t-ok");
+  } else {
+    addLog("mc-log", `INTENT PARSED: Standard intake reply sent & appended to SMS_Threads.`, "t-ok");
+  }
+  appendBubble("b-out", reply, note);
+}
+
+document.querySelectorAll("[data-reply]").forEach(b => {
+  b.addEventListener("click", () => handleCustomerReply(b.dataset.reply));
+});
+document.getElementById("btn-send-custom").addEventListener("click", () => {
+  const inp = document.getElementById("mc-custom");
+  handleCustomerReply(inp.value);
+  inp.value = "";
+});
+document.getElementById("btn-reset-sms").addEventListener("click", () => {
+  smsActive = false;
+  smsOptedOut = false;
+  document.getElementById("sms-thread").innerHTML = `<div class="b-sys">Thread &amp; opt-out state reset. Click "Simulate Missed Call" to start.</div>`;
+  setMcBadge("Idle", "bg-blue");
+  document.getElementById("mc-log").innerHTML = "";
+  addLog("mc-log", "Sandbox thread reset.", "t-info");
+});
+
+// TAB 2: Web Lead Consent Guard
+const seenLeads = new Set();
+let lastLeadId = "lead_8841";
+
+function runWebLead(forceConsent, isDup) {
+  const loc = curLoc();
+  const name = document.getElementById("wl-name").value.trim() || "Hannah Brooks";
+  const phone = document.getElementById("wl-phone").value.trim() || "+17705550148";
+  const service = document.getElementById("wl-svc").value;
+  const consent = (typeof forceConsent === "boolean") ? forceConsent : document.getElementById("wl-consent").checked;
+  const leadId = isDup ? lastLeadId : ("lead_" + Math.floor(1000 + Math.random() * 9000));
+  lastLeadId = leadId;
+
+  if (isDup && seenLeads.has(leadId)) {
+    document.getElementById("wl-decision").innerHTML = `<span class="badge bg-amber">SKIPPED — Duplicate Lead ID (${leadId})</span>`;
+    document.getElementById("wl-json").textContent = JSON.stringify({
+      action: "IDEMPOTENT_SKIP",
+      lead_id: leadId,
+      reason: "Lead already processed within dedupe window; prevented duplicate callback."
+    }, null, 2);
+    addLog("wl-log", `DEDUPE: Ignored duplicate webhook retry for ${leadId}.`, "t-warn");
+    return;
+  }
+  seenLeads.add(leadId);
+
+  if (!consent) {
+    document.getElementById("wl-decision").innerHTML = `<span class="badge bg-red">BLOCKED — consent === false (TCPA Guard Held)</span>`;
+    document.getElementById("wl-json").textContent = JSON.stringify({
+      action: "BLOCKED_NO_CONSENT",
+      lead_id: leadId,
+      location_id: loc.id,
+      consent: false,
+      callback_triggered: false,
+      logged_to: "Google Sheets -> Web_Lead_Audit"
+    }, null, 2);
+    addLog("wl-log", `TCPA GUARD: Blocked 60s callback for ${name} (${leadId}) because consent !== true. Logged audit row only.`, "t-err");
+    return;
+  }
+
+  const payload = {
+    event: "web_lead_60s_callback",
+    lead_id: leadId,
+    location_id: loc.id,
+    location_name: loc.short,
+    customer_name: name,
+    to_number: phone,
+    service_requested: service,
+    consent_verified: true,
+    consent_timestamp: new Date().toISOString(),
+    target_adapter: "CALLBACK_DISPATCH_WEBHOOK_URL (Retell/Vapi outbound API or owner speed-call)"
+  };
+  document.getElementById("wl-decision").innerHTML = `<span class="badge bg-ok">DISPATCHED IN 1.8s — consent === true Verified</span>`;
+  document.getElementById("wl-json").textContent = JSON.stringify(payload, null, 2);
+  addLog("wl-log", `DISPATCHED: ${name} (${phone}) for ${service} [${loc.short}] → 60s callback webhook fired.`, "t-ok");
+}
+
+document.getElementById("btn-wl-send").addEventListener("click", () => runWebLead(null, false));
+document.getElementById("btn-wl-noconsent").addEventListener("click", () => {
+  document.getElementById("wl-consent").checked = false;
+  runWebLead(false, false);
+});
+document.getElementById("btn-wl-dup").addEventListener("click", () => {
+  seenLeads.add(lastLeadId);
+  runWebLead(true, true);
+});
+
+// TAB 3: Call Summary Fan-Out
+const CALL_PRESETS = {
+  booked: {
+    call_id: "call_9021", caller_name: "Denise Miller", caller_phone: "+14045550174",
+    address: "118 Cedar Ridge Dr", service_type: "Burst Kitchen Pipe", urgency: "urgent",
+    is_real_job: true, booked: true, unbooked_reason: "",
+    summary: "Active leak under kitchen sink; main shutoff closed. Confirmed 2:00 PM–4:00 PM dispatch window today."
+  },
+  unbooked: {
+    call_id: "call_9022", caller_name: "Trevor Hayes", caller_phone: "+16785550133",
+    address: "805 Maple Ave", service_type: "20-Year Furnace Replacement", urgency: "normal",
+    is_real_job: true, booked: false, unbooked_reason: "price_objection",
+    summary: "Wanted rough ballpark price before scheduling diagnostic visit; requested written estimate follow-up."
+  },
+  nonjob: {
+    call_id: "call_9023", caller_name: "SEO Directory Caller", caller_phone: "+18005550199",
+    address: "—", service_type: "Vendor / Sales Pitch", urgency: "low",
+    is_real_job: false, booked: false, unbooked_reason: "non_job_sales_pitch",
+    summary: "Filtered out of real-job booking rate denominator; logged for audit only."
+  }
+};
+
+function renderCallSummary(key) {
+  const loc = curLoc();
+  const c = Object.assign({}, CALL_PRESETS[key], {
+    location_id: loc.id, location_name: loc.short, logged_at: new Date().toISOString()
+  });
+  const tag = !c.is_real_job ? "NON-JOB" : (c.booked ? "BOOKED" : "UNBOOKED");
+  const smsText = `[${loc.short.toUpperCase()}] ${tag} (${c.urgency.toUpperCase()}): ${c.caller_name} (${c.caller_phone}) — ${c.service_type} @ ${c.address}. ${c.summary}`;
+  document.getElementById("cs-sms").innerHTML = `<strong>To Owner Mobile:</strong><br>${smsText}`;
+  document.getElementById("cs-email").innerHTML = `
+    <div><strong>Subject:</strong> Call Summary [${loc.short}]: ${c.caller_name} (${tag})</div>
+    <div style="margin-top:6px;"><strong>Service:</strong> ${c.service_type} · <strong>Address:</strong> ${c.address}</div>
+    <div style="margin-top:4px;"><strong>Notes:</strong> ${c.summary}</div>
+  `;
+  document.getElementById("cs-sheet").innerHTML = `<tr>
+    <td><code>${c.call_id}</code></td>
+    <td>${loc.short}</td>
+    <td>${c.is_real_job ? '<span class="badge bg-ok">true</span>' : '<span class="badge bg-amber">false</span>'}</td>
+    <td>${c.booked ? '<span class="badge bg-ok">true</span>' : '<span class="badge bg-red">false</span>'}</td>
+    <td><code>${c.unbooked_reason || "—"}</code></td>
+  </tr>`;
+  document.getElementById("cs-json").textContent = JSON.stringify({
+    event: "call_summary_logged",
+    adapter: "generic_webhook_v1",
+    crm_adapters_available_on_sandbox: ["jobber_graphql", "housecallpro_rest"],
+    payload: c
+  }, null, 2);
+}
+
+document.querySelectorAll("[data-cs]").forEach(b => {
+  b.addEventListener("click", () => renderCallSummary(b.dataset.cs));
+});
+
+// TAB 4: Quote Drip Auto-Halt
+const INITIAL_QUOTES = [
+  { id: "Q-401", name: "Carla Jenkins", service: "3-Ton Heat Pump Replacement", amount: "$6,850", step: 1, max: 3, status: "active", note: "Day 2 sent" },
+  { id: "Q-402", name: "Benny Patel", service: "Main Sewer Line Hydro-Jet", amount: "$1,420", step: 2, max: 3, status: "active", note: "Day 5 sent" },
+  { id: "Q-403", name: "Lauren Ortiz", service: "Hail Roof Shingle Repair", amount: "$9,200", step: 0, max: 3, status: "active", note: "Sent 2d ago" }
+];
+let quotes = [];
+
+function resetQuotes() {
+  quotes = INITIAL_QUOTES.map(q => Object.assign({}, q));
+  renderQuotes();
+  document.getElementById("quotes-log").innerHTML = "";
+  addLog("quotes-log", "Loaded 3 open unaccepted quotes. Try halting one (Reply or Booked) before running the Daily Cron.", "t-info");
+}
+
+function renderQuotes() {
+  const tb = document.getElementById("quotes-body");
+  tb.innerHTML = quotes.map((q, idx) => {
+    let badge = `<span class="badge bg-blue">Active (${q.note})</span>`;
+    if (q.status === "halted_reply") badge = `<span class="badge bg-amber">HALTED (Customer Replied)</span>`;
+    if (q.status === "halted_booked") badge = `<span class="badge bg-ok">HALTED (Job Booked)</span>`;
+    if (q.status === "complete") badge = `<span class="badge bg-amber">Sequence Complete (3/3)</span>`;
+    const disabled = q.status !== "active" ? "disabled" : "";
+    return `<tr>
+      <td><strong>${q.id}</strong></td>
+      <td>${q.name}<div style="font-size:12px;color:var(--muted);">${q.service}</div></td>
+      <td>${q.amount}</td>
+      <td>${q.step} / ${q.max}</td>
+      <td>${badge}</td>
+      <td>
+        <button class="btn btn-ghost btn-sm" ${disabled} onclick="haltQuote(${idx}, 'halted_reply')">Replied</button>
+        <button class="btn btn-teal btn-sm" ${disabled} onclick="haltQuote(${idx}, 'halted_booked')">Booked</button>
+      </td>
+    </tr>`;
+  }).join("");
+}
+
+window.haltQuote = function(idx, reason) {
+  const q = quotes[idx];
+  q.status = reason;
+  renderQuotes();
+  addLog("quotes-log", `WEBHOOK /hs-quote-halt (${q.id} · ${q.name}): Set halted=true (${reason}). Remaining follow-up touches cancelled immediately.`, "t-warn");
+};
+
+document.getElementById("btn-run-drip").addEventListener("click", () => {
+  let sent = 0, skipped = 0;
+  quotes.forEach(q => {
+    if (q.status !== "active") {
+      skipped++;
+      addLog("quotes-log", `SKIPPED ${q.id} (${q.name}): status=${q.status} — auto-halt guard held.`, "t-info");
+      return;
+    }
+    if (q.step < q.max) {
+      q.step += 1;
+      const dayLabel = q.step === 1 ? "Day 2" : (q.step === 2 ? "Day 5" : "Day 10 (Final)");
+      q.note = `${dayLabel} sent`;
+      if (q.step >= q.max) q.status = "complete";
+      sent++;
+      addLog("quotes-log", `SENT ${q.id} (${q.name}): Twilio follow-up Step ${q.step}/3 (${dayLabel}) dispatched & stamped.`, "t-ok");
+    }
+  });
+  renderQuotes();
+  if (!sent && skipped) {
+    addLog("quotes-log", `CRON COMPLETE: 0 messages sent (${skipped} halted/completed).`, "t-info");
+  }
+});
+
+document.getElementById("btn-reset-quotes").addEventListener("click", resetQuotes);
+
+document.getElementById("btn-run-maint").addEventListener("click", () => {
+  const el = document.getElementById("maint-log");
+  el.innerHTML = "";
+  addLog("maint-log", "CUST-109 (Patricia W., 184d since AC tune-up): ELIGIBLE (6m_maintenance) → SMS + Email queued.", "t-ok");
+  addLog("maint-log", "CUST-114 (Greg T., 368d since furnace install): ELIGIBLE (12m_maintenance) → SMS + Email queued.", "t-ok");
+  addLog("maint-log", "CUST-121 (Samir K., 192d since repair, touched 41d ago): BLOCKED by 90-day touch cooldown.", "t-warn");
+  addLog("maint-log", "CUST-128 (Dana R., 370d since drain clear, sms_opt_out=true): BLOCKED by permanent opt-out flag.", "t-err");
+});
+
+// TAB 5: Weekly Call Scoring
+const SCORING_DATA = {
+  loc_north: {
+    total: 42, real: 34, booked: 23,
+    reasons: [
+      { label: "No Answer / Hangup", count: 4 },
+      { label: "Price Objection", count: 3 },
+      { label: "Shopping / Not Ready", count: 2 },
+      { label: "Out of Service Area", count: 1 },
+      { label: "After-Hours Overflow", count: 1 }
+    ]
+  },
+  loc_south: {
+    total: 27, real: 22, booked: 16,
+    reasons: [
+      { label: "Price Objection", count: 3 },
+      { label: "No Answer / Hangup", count: 2 },
+      { label: "Out of Service Area", count: 1 }
+    ]
+  }
+};
+
+function renderScoring() {
+  const d = SCORING_DATA[curLoc().id];
+  const unbooked = d.real - d.booked;
+  const rate = Math.round((d.booked / d.real) * 100);
+  document.getElementById("k-total").textContent = d.total;
+  document.getElementById("k-real").textContent = d.real;
+  document.getElementById("k-booked").textContent = d.booked;
+  document.getElementById("k-rate").textContent = rate + "%";
+  document.getElementById("k-unbooked").textContent = unbooked;
+  const maxC = Math.max(...d.reasons.map(r => r.count), 1);
+  document.getElementById("reason-bars").innerHTML = d.reasons.map(r => {
+    const pct = Math.round((r.count / maxC) * 100);
+    return `<div class="bar-row">
+      <div>${r.label}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+      <div style="text-align:right;font-weight:700;">${r.count}</div>
+    </div>`;
+  }).join("");
+}
+
+document.getElementById("loc-select").addEventListener("change", () => {
+  renderCallSummary("booked");
+  renderScoring();
+});
+
+// Init
+addLog("mc-log", "Missed-call SMS sandbox ready. Click 'Simulate Missed Call' to test <60s dispatch.", "t-info");
+addLog("wl-log", "Web-lead consent router ready. Toggle consent === true/false and trigger webhook.", "t-info");
+renderCallSummary("booked");
+resetQuotes();
+renderScoring();
+</script>
+</body>
+</html>
