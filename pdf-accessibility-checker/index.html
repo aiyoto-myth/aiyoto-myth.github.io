@@ -234,8 +234,8 @@
       margin-bottom: 16px;
     }
     .pdf-report-card.status-pass { border-left-color: var(--green); }
-    .pdf-report-card.status-warn { border-left-color: var(--amber); }
-    .pdf-report-card.status-fail { border-left-color: var(--red); }
+    .pdf-report-card.status-warn, .pdf-report-card.status-encrypted { border-left-color: var(--amber); }
+    .pdf-report-card.status-fail, .pdf-report-card.status-unreachable { border-left-color: var(--red); }
     .report-head {
       display: flex;
       justify-content: space-between;
@@ -263,8 +263,8 @@
       white-space: nowrap;
     }
     .pill-pass { background: var(--green-soft); color: var(--green); }
-    .pill-warn { background: var(--amber-soft); color: var(--amber); }
-    .pill-fail { background: var(--red-soft); color: var(--red); }
+    .pill-warn, .pill-encrypted { background: var(--amber-soft); color: var(--amber); }
+    .pill-fail, .pill-unreachable { background: var(--red-soft); color: var(--red); }
     .check-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -386,7 +386,7 @@
       <a class="brand" href="#top">AccessPDF &amp; WCAG Auditor <span>100% Browser-Local</span></a>
       <nav class="nav-links">
         <a href="#tools">Chrome &amp; WordPress</a>
-        <a href="#pricing">Pro &amp; Auto-Fix</a>
+        <a href="#pricing">PDF Remediation</a>
         <a href="#privacy">Privacy</a>
       </nav>
     </div>
@@ -395,13 +395,13 @@
   <main id="top" class="wrap">
     <section class="hero">
       <div>
-        <div class="eyebrow">DOJ ADA Title II Mandate: Apr 26, 2027 &middot; <span id="adaDays">--</span> days left</div>
-        <h1>Check Any PDF for ADA Title II &amp; PDF/UA Compliance in 1 Second</h1>
-        <p class="lead">Drag in any PDF to inspect <code>/StructTreeRoot</code> tags, <code>/Marked</code> catalog flags, <code>/Lang</code>, <code>/Title</code>, scanned image-only text layers, and non-fillable dead forms &mdash; <strong>100% locally in your browser</strong>.</p>
+        <div class="eyebrow">ADA Title II: Apr 24, 2026 (&ge;50k) &middot; Apr 26, 2027 (&lt;50k, <span id="adaDays">--</span>d left)</div>
+        <h1>Fast PDF Accessibility Structure Pre-Check in 1 Second</h1>
+        <p class="lead">Drag in any PDF to run an automated structural pre-check on <code>/StructTreeRoot</code> tags, <code>/Marked</code> catalog flags, <code>pdfuaid:part</code>, <code>/Lang</code>, <code>/Title</code>, encryption, scanned image-only text layers, and non-fillable dead forms &mdash; <strong>100% locally in your browser</strong>.</p>
         <div class="trust-row">
           <span class="trust-pill">Zero File Uploads</span>
           <span class="trust-pill">PDF 1.5+ /ObjStm Ready</span>
-          <span class="trust-pill">Free Unlimited Local Checks</span>
+          <span class="trust-pill">Structure Pre-Check (Pair with veraPDF)</span>
         </div>
       </div>
 
@@ -420,15 +420,15 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button id="printBtn" class="btn btn-secondary" type="button">Print / Save PDF Report</button>
           <button id="csvBtn" class="btn btn-secondary" type="button">Export CSV</button>
-          <a id="autoFixCta" class="btn btn-teal hidden" href="#">Submit Failed PDFs for Auto-Fix</a>
+          <a id="autoFixCta" class="btn btn-teal hidden" href="#">Email Failed PDFs for Remediation Quote</a>
         </div>
       </div>
 
       <div class="summary-strip">
         <div class="kpi"><div class="kpi-label">PDFs Checked</div><div id="sumTotal" class="kpi-val">0</div></div>
-        <div class="kpi"><div class="kpi-label">Passing</div><div id="sumPass" class="kpi-val pass">0</div></div>
+        <div class="kpi"><div class="kpi-label">Pre-Check Passed</div><div id="sumPass" class="kpi-val pass">0</div></div>
         <div class="kpi"><div class="kpi-label">Failing / Warnings</div><div id="sumFail" class="kpi-val fail">0</div></div>
-        <div class="kpi"><div class="kpi-label">Est. Manual Fix Cost</div><div id="sumCost" class="kpi-val">$0</div></div>
+        <div class="kpi"><div class="kpi-label">Blocked / Encrypted</div><div id="sumBlocked" class="kpi-val warn">0</div></div>
       </div>
 
       <div id="resultsList"></div>
@@ -443,8 +443,8 @@
           <p>Runs locally in Chrome Side Panel (zero DOM overlays). Audits live web pages with <strong>axe-core WCAG 2.1 AA</strong> AND inspects linked <code>.pdf</code> files in one click.</p>
           <ul class="feat-list">
             <li>Free: single-page WCAG 2.1 AA + first 5 linked PDFs + summary report</li>
-            <li>Pro ($29/mo, launching after Chrome Web Store review): batch page PDFs + unbranded white-label HTML/PDF/CSV reports</li>
-            <li>Minimal permissions &mdash; 100% local parsing</li>
+            <li>Pro ($29/mo): up to 50 linked PDFs per page + unbranded white-label HTML/Print/CSV reports</li>
+            <li>Minimal default permissions with optional per-origin cross-origin PDF access &mdash; 100% local parsing</li>
           </ul>
           <a class="btn btn-primary" href="mailto:sam@samsbench.com?subject=Notify%20me%20when%20AccessPDF%20Chrome%20Extension%20launches">Notify Me on Launch</a>
         </div>
@@ -452,8 +452,8 @@
           <h3>WordPress Plugin: AccessPDF Media Library Auditor</h3>
           <p>Scans uploaded PDFs in your WordPress Media Library directly inside PHP &mdash; adds a compliance dashboard under <strong>Media &rarr; PDF Accessibility</strong> with zero login wall.</p>
           <ul class="feat-list">
-            <li>100% free &amp; open-source local Media Library scanner + full CSV export</li>
-            <li>GPLv2+ open source, submitting to WordPress.org</li>
+            <li>100% free &amp; open-source GPLv2+ local Media Library scanner with batched AJAX (1,000+ PDF ready), full CSV &amp; printable HTML export</li>
+            <li>Zero license locks, zero external HTTP calls &mdash; submitting to WordPress.org</li>
           </ul>
           <a class="btn btn-secondary" href="mailto:sam@samsbench.com?subject=AccessPDF%20WordPress%20Plugin%20Early%20Access">Request WordPress Plugin ZIP</a>
         </div>
@@ -491,9 +491,17 @@
     </section>
 
     <section id="privacy" class="privacy-box">
-      <h2>Privacy Policy &amp; Technical Disclaimer</h2>
-      <p><strong>Zero Document Upload:</strong> Every PDF inspected in this web tool is parsed <strong>100% locally</strong> in your browser. We never upload, store, or inspect your PDFs on our servers. Please do not email protected health information (PHI) or sensitive personal records; only submit blank/public templates if requesting remediation.</p>
-      <p style="margin-bottom:0;"><strong>Technical Pre-Check Only (Not Legal Advice):</strong> This tool performs fast automated structural checks (such as tag trees, language, title, and scanned-image detection) and does not replace a full PDF/UA validator like veraPDF, manual screen-reader testing, or legal counsel regarding ADA / Section 508 compliance. Questions? Email <a href="mailto:sam@samsbench.com">sam@samsbench.com</a>.</p>
+      <h2>Privacy Policy &amp; Technical Disclaimer (Web Tool &amp; Chrome Extension)</h2>
+      <p style="font-size:12px;color:#64748B;margin-top:0;">Applies to the browser-local Web PDF Checker and the <strong>AccessPDF &amp; WCAG Client Auditor</strong> Chrome Extension. Last updated: December 26, 2026.</p>
+      <ol style="margin:0 0 12px;padding-left:20px;">
+        <li style="margin-bottom:6px;"><strong>Local-Only Document &amp; Page Auditing:</strong> Both this web checker and the <strong>AccessPDF &amp; WCAG Client Auditor</strong> Chrome Extension perform all WCAG HTML accessibility checks (via locally bundled <code>axe-core</code>) and all PDF binary structure pre-checks directly inside your browser. Neither webpage DOM content nor PDF files are uploaded to, stored on, or shared with our servers.</li>
+        <li style="margin-bottom:6px;"><strong>Optional Per-Origin Host Permission (Chrome Extension):</strong> When a scanned page links to cross-origin PDFs blocked by CORS, the Chrome extension may ask your explicit permission (via Chrome's <code>optional_host_permissions</code>) for only those specific PDF host origins so it can read the PDF bytes locally for inspection. Zero host permissions are requested at install.</li>
+        <li style="margin-bottom:6px;"><strong>Local Preferences Storage (Chrome Extension):</strong> Custom agency branding fields (agency name, accent color), temporary printable report state, and Pro license state are stored locally on your device using Chrome's <code>chrome.storage.local</code>.</li>
+        <li style="margin-bottom:6px;"><strong>Optional Pro Subscription Verification (Chrome Extension):</strong> Only when you voluntarily enter a Whop purchase email or license code to unlock Pro features does the Chrome extension contact our verification endpoint (<code>https://app-bizz-api.whop.site/api/verify</code>) sending only <code>{ app: "accesspdf-pro", email }</code> (or the SHA-256 hash of a license code) to confirm active membership.</li>
+        <li style="margin-bottom:6px;"><strong>No Sale of Data / No Tracking:</strong> We do not sell user data, run third-party ad trackers, or collect browsing history.</li>
+        <li style="margin-bottom:6px;"><strong>Contact &amp; Sensitive Documents:</strong> Questions or deletion requests: <a href="mailto:sam@samsbench.com">sam@samsbench.com</a>. Please do not email protected health information (PHI) or sensitive personal records; only submit blank or public templates if requesting remediation.</li>
+      </ol>
+      <p style="margin-bottom:0;"><strong>Technical Pre-Check Only (Not Legal Advice):</strong> Automated structural pre-checks (tag trees, language, title, encryption, scanned-image detection, and form fields) are not a substitute for full veraPDF validation, manual screen-reader testing, or legal counsel regarding ADA Title II / Section 508 compliance.</p>
     </section>
   </main>
 
@@ -503,21 +511,26 @@
 
   <script>
 /**
- * AccessPDF Pure-JS Binary PDF Accessibility & Compliance Inspector
+ * AccessPDF Pure-JS Binary PDF Accessibility Structure Pre-Check Engine (v1.0.2)
  * Zero external dependencies. Works in Chrome MV3 (side panel & content scripts),
  * modern browsers, and Node.js 18+.
  *
- * Inspects raw PDF bytes AND inflated /FlateDecode streams (including PDF 1.5+ /ObjStm
- * compressed object streams and page content streams) for:
+ * Automated technical pre-check only (not a substitute for full veraPDF validation
+ * or manual screen-reader testing).
+ *
+ * Inspects non-stream PDF dictionaries AND inflated /FlateDecode + uncompressed
+ * non-image streams (including PDF 1.5+ /ObjStm compressed object streams and
+ * page content streams) for:
+ *  - /Encrypt (short-circuits immediately to ENCRYPTED status; never fabricates scores)
  *  - /StructTreeRoot (tagged document structure)
  *  - /MarkInfo & /Marked true
  *  - PDF/UA identifier (pdfuaid:part in XMP metadata)
  *  - /Lang (document language)
- *  - /Title & /DisplayDocTitle true (including UTF-16BE hex strings and XMP dc:title)
- *  - Page count (/Type /Pages /Count & /Type /Page)
- *  - Scanned / image-only PDF risk (text operators BT/Tj/TJ vs /Subtype /Image)
+ *  - /Title & /DisplayDocTitle true (including UTF-16BE hex/octal strings and XMP dc:title)
+ *  - Page count (/Type /Pages /Count with 16000-char dictionary window & /Type /Page)
+ *  - Scanned / image-only PDF risk (text operators BT/Tj/TJ strictly on non-image text streams)
  *  - Non-fillable "dead form" risk (/AcroForm & /Subtype /Widget vs form cues)
- *  - Image alt-text signals (/Alt), outlines (/Outlines), and encryption (/Encrypt)
+ *  - Image alt-text signals (/Alt) and outlines (/Outlines)
  */
 (function (globalScope) {
   'use strict';
@@ -609,7 +622,6 @@
       }
     }
 
-    // Check zlib header first (0x78 is overwhelmingly common for FlateDecode)
     var firstByte = compressed[0];
     if (firstByte === 0x78) {
       var inflated = await tryFormat('deflate');
@@ -621,52 +633,93 @@
   }
 
   /**
-   * Extract and inflate compressed streams (skips obvious image binary payloads like DCTDecode/JPXDecode).
+   * Extract non-stream PDF dictionaries, inflated non-image FlateDecode streams,
+   * and explicitly uncompressed non-image streams (content streams & XMP).
+   * Raw image binary payloads (JPEG/DCTDecode, JPX, JBIG2, CCITT, Flate/raw images)
+   * are strictly excluded from both inflated text and uncompressed text so random
+   * binary bytes can never trigger false BT/Tj text-layer hits.
    */
   async function extractInflatedText(bytes, rawStr) {
     var inflatedParts = [];
+    var uncompressedParts = [];
+    var nonStreamParts = [];
     var totalInflated = 0;
-    var streamRe = /stream\r?\n/g;
+    var totalUncompressed = 0;
+    var lastCopyPos = 0;
+    var streamRe = /(?:>>\s*|[\r\n])stream(?:\r\n|\n)/g;
     var match;
 
     while ((match = streamRe.exec(rawStr)) !== null) {
-      if (totalInflated >= MAX_INFLATED_TOTAL_BYTES) break;
-
-      var dictLookbackStart = Math.max(0, match.index - 450);
-      var headerSlice = rawStr.slice(dictLookbackStart, match.index);
-
-      // Skip image / font streams that cannot contain ObjStm, catalog dictionaries, or text operators
-      if (/\/Subtype\s*\/Image\b/.test(headerSlice)) continue;
-      if (/\/Filter\s*(?:\[\s*)?\/(?:DCTDecode|JPXDecode|JBIG2Decode|CCITTFaxDecode)\b/.test(headerSlice)) continue;
-
+      var streamKeywordOffset = match[0].indexOf('stream');
+      var streamPos = match.index + streamKeywordOffset;
       var dataStart = match.index + match[0].length;
       var endIdx = rawStr.indexOf('endstream', dataStart);
       if (endIdx === -1) break;
+
+      // Always advance regex cursor past this stream body so binary bytes are never scanned as stream headers
+      streamRe.lastIndex = endIdx + 9;
+      nonStreamParts.push(rawStr.slice(lastCopyPos, streamPos));
+      lastCopyPos = endIdx + 9;
+
+      var dictLookbackStart = Math.max(0, streamPos - 600);
+      var headerSlice = rawStr.slice(dictLookbackStart, streamPos);
+      // Isolate current object dictionary: truncate after last endobj / endstream so tiny preceding images cannot pollute /ObjStm
+      var lastEndObj = headerSlice.lastIndexOf('endobj');
+      var lastEndStream = headerSlice.lastIndexOf('endstream');
+      var boundary = Math.max(
+        lastEndObj !== -1 ? lastEndObj + 6 : -1,
+        lastEndStream !== -1 ? lastEndStream + 9 : -1
+      );
+      if (boundary !== -1) {
+        headerSlice = headerSlice.slice(boundary);
+      }
+
+      if (/\/Subtype\s*\/Image\b/.test(headerSlice)) continue;
+      if (/\/Filter\s*(?:\[\s*)?\/(?:DCTDecode|JPXDecode|JBIG2Decode|CCITTFaxDecode)\b/.test(headerSlice)) continue;
+
+      var isFontProgram = /\/Subtype\s*\/(?:Type1C|CIDFontType0C|OpenType)\b/.test(headerSlice)
+        || (/\/Length1\s+\d+/.test(headerSlice) && !/\/Type\s*\/ObjStm\b/.test(headerSlice));
+      if (isFontProgram) continue;
 
       var dataEnd = endIdx;
       while (dataEnd > dataStart && (bytes[dataEnd - 1] === 0x0a || bytes[dataEnd - 1] === 0x0d)) {
         dataEnd--;
       }
       var streamLen = dataEnd - dataStart;
-      if (streamLen <= 2 || streamLen > MAX_SINGLE_STREAM_BYTES) continue;
+      if (streamLen <= 0 || streamLen > MAX_SINGLE_STREAM_BYTES) continue;
 
-      // Only attempt inflation if FlateDecode is referenced or zlib magic 0x78 is present
-      var looksFlate = /\/FlateDecode\b/.test(headerSlice) || bytes[dataStart] === 0x78;
-      if (!looksFlate) continue;
+      var hasAnyFilter = /\/Filter\b/.test(headerSlice);
+      var looksFlate = /\/FlateDecode\b/.test(headerSlice) || (!hasAnyFilter && streamLen > 2 && bytes[dataStart] === 0x78);
 
-      var slice = bytes.subarray(dataStart, dataEnd);
-      var out = await inflateBytes(slice);
-      if (out && out.length > 0) {
-        totalInflated += out.length;
-        inflatedParts.push(bytesToLatin1(out));
+      if (looksFlate && totalInflated < MAX_INFLATED_TOTAL_BYTES) {
+        var slice = bytes.subarray(dataStart, dataEnd);
+        var out = await inflateBytes(slice);
+        if (out && out.length > 0) {
+          totalInflated += out.length;
+          inflatedParts.push(bytesToLatin1(out));
+          continue;
+        }
+        if (hasAnyFilter) continue;
+      }
+
+      if (!hasAnyFilter && totalUncompressed < MAX_INFLATED_TOTAL_BYTES) {
+        totalUncompressed += streamLen;
+        uncompressedParts.push(rawStr.slice(dataStart, dataEnd));
       }
     }
 
-    return inflatedParts.join('\n');
+    nonStreamParts.push(rawStr.slice(lastCopyPos));
+
+    return {
+      nonStream: nonStreamParts.join('\n'),
+      inflated: inflatedParts.join('\n'),
+      uncompressed: uncompressedParts.join('\n')
+    };
   }
 
   /**
-   * Decode PDF literal string (...) or hex string <FEFF...> (UTF-16BE / PDFDocEncoding).
+   * Decode PDF literal string (...) (including octal \ddd escapes & UTF-16BE BOM)
+   * or hex string <FEFF...> (UTF-16BE / UTF-16LE / PDFDocEncoding).
    */
   function decodePdfString(token) {
     if (!token) return '';
@@ -678,7 +731,6 @@
       for (var i = 0; i < hex.length; i += 2) {
         outBytes.push(parseInt(hex.slice(i, i + 2), 16));
       }
-      // UTF-16BE BOM
       if (outBytes.length >= 2 && outBytes[0] === 0xfe && outBytes[1] === 0xff) {
         var chars = [];
         for (var j = 2; j + 1 < outBytes.length; j += 2) {
@@ -687,7 +739,6 @@
         }
         return chars.join('').trim();
       }
-      // UTF-16LE BOM
       if (outBytes.length >= 2 && outBytes[0] === 0xff && outBytes[1] === 0xfe) {
         var charsLe = [];
         for (var k = 2; k + 1 < outBytes.length; k += 2) {
@@ -701,15 +752,23 @@
 
     if (token.charAt(0) === '(' && token.charAt(token.length - 1) === ')') {
       var inner = token.slice(1, -1);
-      // Handle escaped chars
-      inner = inner
-        .replace(/\\n/g, ' ')
-        .replace(/\\r/g, ' ')
-        .replace(/\\t/g, ' ')
-        .replace(/\\\(/g, '(')
-        .replace(/\\\)/g, ')')
-        .replace(/\\\\/g, '\\');
-      // Check raw UTF-16BE BOM inside literal string (\xFE\xFF)
+      // Single-pass PDF escape unescaping including octal \ddd sequences
+      inner = inner.replace(/\\([0-7]{1,3}|n|r|t|b|f|\(|\)|\\|\r\n|\r|\n)/g, function (_full, esc) {
+        if (/^[0-7]{1,3}$/.test(esc)) {
+          return String.fromCharCode(parseInt(esc, 8) & 0xff);
+        }
+        switch (esc) {
+          case 'n': return '\n';
+          case 'r': return '\r';
+          case 't': return '\t';
+          case 'b': return '\b';
+          case 'f': return '\f';
+          case '(': return '(';
+          case ')': return ')';
+          case '\\': return '\\';
+          default: return '';
+        }
+      });
       if (inner.length >= 2 && inner.charCodeAt(0) === 0xfe && inner.charCodeAt(1) === 0xff) {
         var uChars = [];
         for (var u = 2; u + 1 < inner.length; u += 2) {
@@ -717,6 +776,14 @@
           if (uc !== 0) uChars.push(String.fromCharCode(uc));
         }
         return uChars.join('').trim();
+      }
+      if (inner.length >= 2 && inner.charCodeAt(0) === 0xff && inner.charCodeAt(1) === 0xfe) {
+        var uCharsLe = [];
+        for (var v = 2; v + 1 < inner.length; v += 2) {
+          var ucl = (inner.charCodeAt(v) & 0xff) | ((inner.charCodeAt(v + 1) & 0xff) << 8);
+          if (ucl !== 0) uCharsLe.push(String.fromCharCode(ucl));
+        }
+        return uCharsLe.join('').trim();
       }
       return inner.replace(/[\x00-\x1f]+/g, ' ').trim();
     }
@@ -727,7 +794,6 @@
    * Extract non-empty document title from PDF /Info /Title or XMP dc:title.
    */
   function extractTitle(corpus) {
-    // 1. Check XMP <dc:title> first (often cleaner in PDF/UA)
     var xmpMatch = corpus.match(/<dc:title[^>]*>([\s\S]*?)<\/dc:title>/i);
     if (xmpMatch) {
       var liMatch = xmpMatch[1].match(/<rdf:li[^>]*>([^<]+)<\/rdf:li>/i);
@@ -739,19 +805,16 @@
       }
     }
 
-    // 2. Check /Title literal or hex string in /Info dictionary (avoiding outline /Title entries when possible)
     var titleRe = /\/Title\s*(\((?:\\.|[^\\)])*\)|<[0-9A-Fa-f\s]+>)/g;
     var m;
     var fallback = '';
     while ((m = titleRe.exec(corpus)) !== null) {
       var decoded = decodePdfString(m[1]);
       if (!decoded) continue;
-      // Ignore meaningless placeholders
       if (/^(untitled(?:[\s_-]*\d+)?|document(?:[\s_-]*\d+)?|slide[\s_-]*\d+|no[\s_-]*title)$/i.test(decoded)) {
         continue;
       }
       var around = corpus.slice(Math.max(0, m.index - 120), Math.min(corpus.length, m.index + 160));
-      // Prefer /Info dictionary context (/Producer, /Creator, /Author, /CreationDate) over bookmark /Dest
       if (/\/(Producer|Creator|Author|CreationDate|ModDate)\b/.test(around) && !/\/Dest\b/.test(around)) {
         return decoded;
       }
@@ -761,33 +824,76 @@
   }
 
   /**
-   * Extract primary language tag (/Lang (en-US) or XMP xml:lang).
+   * Extract primary language tag (/Lang (en-US) or XMP dc:language).
    */
   function extractLang(corpus) {
-    var langMatch = corpus.match(/\/Lang\s*(\((?:\\.|[^\\)])+\)|<[0-9A-Fa-f\s]+>)/);
-    if (langMatch) {
-      var decoded = decodePdfString(langMatch[1]);
+    var langRe = /\/Lang\s*(\((?:\\.|[^\\)])+\)|<[0-9A-Fa-f\s]+>)/g;
+    var m;
+    while ((m = langRe.exec(corpus)) !== null) {
+      var decoded = decodePdfString(m[1]);
       if (decoded && /^[a-zA-Z]{2,3}(?:-[a-zA-Z0-9]{2,8})*$/.test(decoded)) {
         return decoded;
       }
     }
-    var xmpLang = corpus.match(/<dc:language[^>]*>[\s\S]*?<rdf:li[^>]*>([a-zA-Z]{2,3}(?:-[a-zA-Z0-9]{2,8})*)<\/rdf:li>/i);
-    if (xmpLang && xmpLang[1]) {
-      return xmpLang[1].trim();
+    var xmpLangBlock = corpus.match(/<dc:language[^>]*>([\s\S]*?)<\/dc:language>/i);
+    if (xmpLangBlock) {
+      var liLang = xmpLangBlock[1].match(/<rdf:li[^>]*>\s*([a-zA-Z]{2,3}(?:-[a-zA-Z0-9]{2,8})*)\s*<\/rdf:li>/i);
+      if (liLang && liLang[1]) {
+        return liLang[1].trim();
+      }
     }
     return '';
   }
 
   /**
-   * Estimate page count reliably across standard and compressed PDFs.
+   * Estimate page count reliably across standard and large (80-500+ page) compressed PDFs
+   * using a balanced << ... >> dictionary scanner with a 16000-character window.
    */
   function countPages(corpus) {
     var maxPagesCount = 0;
-    // Match /Type /Pages ... /Count N (or /Count N ... /Type /Pages)
-    var pagesDictRe = /<<[\s\S]{0,400}?\/Type\s*\/Pages\b[\s\S]{0,400}?>>/g;
+    var WINDOW = 16000;
+    var pagesTypeRe = /\/Type\s*\/Pages\b/g;
     var m;
-    while ((m = pagesDictRe.exec(corpus)) !== null) {
-      var cMatch = m[0].match(/\/Count\s+(\d+)/);
+    while ((m = pagesTypeRe.exec(corpus)) !== null) {
+      var pos = m.index;
+      var startLimit = Math.max(0, pos - WINDOW);
+      var depth = 0;
+      var dictStart = -1;
+      for (var i = pos - 1; i >= startLimit; i--) {
+        if (corpus.charCodeAt(i) === 62 && i > startLimit && corpus.charCodeAt(i - 1) === 62) {
+          depth++;
+          i--;
+        } else if (corpus.charCodeAt(i) === 60 && i > startLimit && corpus.charCodeAt(i - 1) === 60) {
+          if (depth === 0) {
+            dictStart = i - 1;
+            break;
+          }
+          depth--;
+          i--;
+        }
+      }
+      if (dictStart === -1) continue;
+
+      var endLimit = Math.min(corpus.length, pos + WINDOW);
+      depth = 0;
+      var dictEnd = -1;
+      for (var j = pos; j < endLimit - 1; j++) {
+        if (corpus.charCodeAt(j) === 60 && corpus.charCodeAt(j + 1) === 60) {
+          depth++;
+          j++;
+        } else if (corpus.charCodeAt(j) === 62 && corpus.charCodeAt(j + 1) === 62) {
+          if (depth === 0) {
+            dictEnd = j + 2;
+            break;
+          }
+          depth--;
+          j++;
+        }
+      }
+      if (dictEnd === -1) continue;
+
+      var dictSlice = corpus.slice(dictStart, dictEnd);
+      var cMatch = dictSlice.match(/\/Count\s+(\d+)/);
       if (cMatch) {
         var n = parseInt(cMatch[1], 10);
         if (n > maxPagesCount && n < 50000) maxPagesCount = n;
@@ -803,13 +909,13 @@
    * Count regex occurrences safely.
    */
   function countMatches(str, regex) {
+    if (!str) return 0;
     var m = str.match(regex);
     return m ? m.length : 0;
   }
 
   /**
-   * Detect if a PDF appears to be a form (intake/application/registration/consent/etc.)
-   * based on filename, link text, title, or visual form cues.
+   * Detect if a PDF appears to be a form (intake/application/registration/consent/etc.).
    */
   function looksLikeFormDocument(meta, title, corpus) {
     var hintText = [
@@ -822,7 +928,6 @@
     var formNameCue = /\b(form|forms|intake|registration|application|questionnaire|consent|authorization|enrollment|paperwork|waiver|worksheet|petition|claim|w-?9|w-?4|survey|patient[\s_-]*(?:intake|info|information|form|forms|history|registration|packet)|client[\s_-]*(?:intake|info|information|form|forms)|medical[\s_-]*history|health[\s_-]*history|release[\s_-]*of[\s_-]*info|referral[\s_-]*form)\b/i.test(hintText);
     if (formNameCue) return true;
 
-    // Also check for repeated underscore fill-in lines or signature/date prompts inside content
     var underscoreLines = countMatches(corpus, /_{6,}/g);
     var sigCues = /\b(Signature|Date of Birth|DOB|Patient Name|Applicant Name|Print Name)\b/i.test(corpus);
     return underscoreLines >= 3 || (underscoreLines >= 1 && sigCues);
@@ -832,7 +937,7 @@
    * Main entry point: inspect PDF bytes asynchronously.
    * @param {Uint8Array|ArrayBuffer} inputBytes
    * @param {Object} [meta] Optional metadata: { url, filename, linkText }
-   * @returns {Promise<Object>} Detailed compliance audit object
+   * @returns {Promise<Object>} Detailed structure pre-check object
    */
   async function inspectPdfBytes(inputBytes, meta) {
     meta = meta || {};
@@ -849,8 +954,12 @@
         url: meta.url || '',
         linkText: meta.linkText || '',
         sizeBytes: sizeBytes,
+        pageCount: 0,
         status: 'fail',
         score: 0,
+        isTaggedCompliant: false,
+        estManualFixCostUsd: 0,
+        checks: {},
         issues: [{
           code: 'INVALID_PDF',
           severity: 'critical',
@@ -871,8 +980,12 @@
         url: meta.url || '',
         linkText: meta.linkText || '',
         sizeBytes: sizeBytes,
+        pageCount: 0,
         status: 'fail',
         score: 0,
+        isTaggedCompliant: false,
+        estManualFixCostUsd: 0,
+        checks: {},
         issues: [{
           code: 'NOT_A_PDF',
           severity: 'critical',
@@ -886,51 +999,89 @@
     var verMatch = rawStr.slice(headerIdx, headerIdx + 20).match(/%PDF-(\d+\.\d+)/);
     var pdfVersion = verMatch ? verMatch[1] : 'unknown';
 
-    // Inflate FlateDecode streams (ObjStm + content streams)
-    var inflatedStr = await extractInflatedText(bytes, rawStr);
-    var corpus = inflatedStr ? (rawStr + '\n' + inflatedStr) : rawStr;
-
+    // Explicit /Encrypt detection: NEVER fabricate "Untagged / No Lang / 48 FAIL" on encrypted PDFs!
     var isEncrypted = /\/Encrypt\s+\d+\s+\d+\s+R|\/Encrypt\s*<</.test(rawStr);
-    var hasStructTreeRoot = /\/StructTreeRoot\b/.test(corpus);
-    var hasMarkInfo = /\/MarkInfo\b/.test(corpus);
-    var isMarked = /\/Marked\s+true\b/.test(corpus);
-    var hasPdfUaId = /pdfuaid:part/i.test(corpus);
-    var lang = extractLang(corpus);
-    var title = extractTitle(corpus);
-    var hasDisplayDocTitle = /\/DisplayDocTitle\s+true\b/.test(corpus);
-    var pageCount = countPages(corpus);
+    if (isEncrypted) {
+      return {
+        ok: false,
+        fetchError: 'ENCRYPTED',
+        filename: filename,
+        url: meta.url || '',
+        linkText: meta.linkText || '',
+        sizeBytes: sizeBytes,
+        pdfVersion: pdfVersion,
+        pageCount: 0,
+        score: null,
+        status: 'encrypted',
+        isTaggedCompliant: false,
+        estManualFixCostUsd: 0,
+        checks: {
+          hasStructTreeRoot: null,
+          hasMarkInfo: null,
+          isMarked: null,
+          hasPdfUaId: null,
+          lang: null,
+          title: null,
+          hasDisplayDocTitle: null,
+          hasAcroForm: null,
+          widgetCount: 0,
+          hasInteractiveFields: null,
+          isScannedImageOnly: null,
+          isDeadFormRisk: null,
+          isEncrypted: true,
+          imageCount: 0,
+          textBlockCount: 0,
+          textOpCount: 0,
+          hasAltText: null,
+          hasOutlines: null
+        },
+        issues: [{
+          code: 'PDF_ENCRYPTED',
+          severity: 'moderate',
+          wcagRef: 'Inspection Notice',
+          title: 'Encrypted PDF — structural tags cannot be inspected without decryption',
+          remediation: 'Decrypt or remove security restrictions on the PDF, then re-inspect or run full veraPDF validation.'
+        }]
+      };
+    }
 
-    // Text vs Image heuristics for scanned PDFs
-    var btCount = countMatches(corpus, /\bBT\b/g);
-    var tjCount = countMatches(corpus, /\b(?:Tj|TJ)\b/g);
-    var imageCount = countMatches(corpus, /\/Subtype\s*\/Image\b/g);
-    var hasAltText = /\/Alt\s*(?:\(|<)/.test(corpus);
-    var hasOutlines = /\/Outlines\s+\d+\s+\d+\s+R/.test(corpus);
+    // Extract non-stream dictionaries + inflated/uncompressed non-image streams (zero raw image binary bytes!)
+    var extracted = await extractInflatedText(bytes, rawStr);
+    var textStreamCorpus = (extracted.inflated && extracted.uncompressed)
+      ? (extracted.inflated + '\n' + extracted.uncompressed)
+      : (extracted.inflated || extracted.uncompressed || '');
+    var structCorpus = textStreamCorpus
+      ? (extracted.nonStream + '\n' + textStreamCorpus)
+      : extracted.nonStream;
+
+    var hasStructTreeRoot = /\/StructTreeRoot\b/.test(structCorpus);
+    var hasMarkInfo = /\/MarkInfo\b/.test(structCorpus);
+    var isMarked = /\/Marked\s+true\b/.test(structCorpus);
+    var hasPdfUaId = /pdfuaid:part/i.test(structCorpus);
+    var lang = extractLang(structCorpus);
+    var title = extractTitle(structCorpus);
+    var hasDisplayDocTitle = /\/DisplayDocTitle\s+true\b/.test(structCorpus);
+    var pageCount = countPages(structCorpus);
+
+    // Text vs Image heuristics: count BT/Tj/TJ strictly on non-image text streams (NEVER raw image binary streams!)
+    var btCount = countMatches(textStreamCorpus, /\bBT\b/g);
+    var tjCount = countMatches(textStreamCorpus, /\b(?:Tj|TJ)\b/g);
+    var imageCount = countMatches(structCorpus, /\/Subtype\s*\/Image\b/g);
+    var hasAltText = /\/Alt\s*(?:\(|<)/.test(structCorpus);
+    var hasOutlines = /\/Outlines\s+\d+\s+\d+\s+R/.test(structCorpus);
 
     // Interactive form fields (/AcroForm + /Widget)
-    var hasAcroForm = /\/AcroForm\b/.test(corpus);
-    var widgetCount = countMatches(corpus, /\/Subtype\s*\/Widget\b/g);
+    var hasAcroForm = /\/AcroForm\b/.test(structCorpus);
+    var widgetCount = countMatches(structCorpus, /\/Subtype\s*\/Widget\b/g);
     var hasInteractiveFields = hasAcroForm && widgetCount > 0;
 
-    // Determine scanned image-only risk (when not encrypted)
-    var isScannedImageOnly = !isEncrypted && imageCount > 0 && tjCount <= Math.max(2, pageCount) && btCount <= Math.max(2, pageCount * 2);
-    var isFormLike = looksLikeFormDocument(meta, title, corpus);
+    var isScannedImageOnly = imageCount > 0 && tjCount <= Math.max(2, pageCount) && btCount <= Math.max(2, pageCount * 2);
+    var isFormLike = looksLikeFormDocument(meta, title, textStreamCorpus || structCorpus);
     var isDeadFormRisk = isFormLike && !hasInteractiveFields;
 
-    // Build issues list & compute deterministic compliance score (0-100)
+    // Build issues list & compute deterministic structure pre-check score (0-100)
     var issues = [];
     var score = 100;
-
-    if (isEncrypted) {
-      issues.push({
-        code: 'PDF_ENCRYPTED',
-        severity: 'serious',
-        wcagRef: 'PDF/UA 7.16',
-        title: 'PDF is encrypted or password-restricted',
-        remediation: 'Remove security restrictions that block screen readers or assistive technology from extracting document text.'
-      });
-      score -= 25;
-    }
 
     if (isScannedImageOnly) {
       issues.push({
@@ -952,15 +1103,27 @@
         remediation: 'Add full PDF/UA logical structure tags (headings H1-H6, paragraphs, lists, tables, reading order).'
       });
       score -= 40;
-    } else if (!isMarked) {
-      issues.push({
-        code: 'NOT_MARKED_TRUE',
-        severity: 'serious',
-        wcagRef: 'PDF/UA 7.1',
-        title: 'Catalog missing /MarkInfo /Marked true flag',
-        remediation: 'Set /MarkInfo << /Marked true >> in the document catalog and verify tag tree completeness.'
-      });
-      score -= 15;
+    } else {
+      if (!isMarked) {
+        issues.push({
+          code: 'NOT_MARKED_TRUE',
+          severity: 'serious',
+          wcagRef: 'PDF/UA 7.1',
+          title: 'Catalog missing /MarkInfo /Marked true flag',
+          remediation: 'Set /MarkInfo << /Marked true >> in the document catalog and verify tag tree completeness in veraPDF.'
+        });
+        score -= 18;
+      }
+      if (!hasPdfUaId) {
+        issues.push({
+          code: 'NO_PDFUA_IDENTIFIER',
+          severity: 'moderate',
+          wcagRef: 'PDF/UA 7.1 / ISO 14289-1',
+          title: 'Missing PDF/UA XMP identifier (pdfuaid:part) — full veraPDF validation required',
+          remediation: 'Validate tag semantics, reading order, tables, and alt text with veraPDF and declare pdfuaid:part in XMP metadata.'
+        });
+        score -= 13;
+      }
     }
 
     if (!lang) {
@@ -1034,11 +1197,11 @@
     var status = 'pass';
     if (hasCritical || score < 60) {
       status = 'fail';
-    } else if (hasSerious || score < 88) {
+    } else if (hasSerious || score < 88 || !isMarked || !hasPdfUaId) {
       status = 'warn';
     }
 
-    var isTaggedCompliant = hasStructTreeRoot && isMarked && Boolean(lang) && Boolean(title) && !isScannedImageOnly;
+    var isTaggedCompliant = hasStructTreeRoot && isMarked && hasPdfUaId && Boolean(lang) && Boolean(title) && !isScannedImageOnly;
 
     return {
       ok: true,
@@ -1064,7 +1227,7 @@
         hasInteractiveFields: hasInteractiveFields,
         isScannedImageOnly: isScannedImageOnly,
         isDeadFormRisk: isDeadFormRisk,
-        isEncrypted: isEncrypted,
+        isEncrypted: false,
         imageCount: imageCount,
         textBlockCount: btCount,
         textOpCount: tjCount,
@@ -1078,7 +1241,8 @@
 
   var api = {
     inspectPdfBytes: inspectPdfBytes,
-    decodePdfString: decodePdfString
+    decodePdfString: decodePdfString,
+    countPages: countPages
   };
 
   if (typeof module !== 'undefined' && module.exports) {
@@ -1103,24 +1267,26 @@
       var days = Math.max(0, Math.ceil((new Date('2027-04-26T00:00:00Z').getTime() - Date.now()) / 86400000));
       $('adaDays').textContent = String(days);
 
+      function isBlocked(st) { return st === 'encrypted' || st === 'unreachable'; }
+
       function renderResults() {
         $('resultsSection').classList.remove('hidden');
         var pass = inspected.filter(function (r) { return r.status === 'pass'; }).length;
-        var failOrWarn = inspected.length - pass;
-        var totalCost = inspected.reduce(function (a, r) { return a + (r.estManualFixCostUsd || 0); }, 0);
+        var blockedCount = inspected.filter(function (r) { return isBlocked(r.status); }).length;
+        var failOrWarn = inspected.filter(function (r) { return r.status === 'fail' || r.status === 'warn'; }).length;
 
         $('sumTotal').textContent = String(inspected.length);
         $('sumPass').textContent = String(pass);
         $('sumFail').textContent = String(failOrWarn);
-        $('sumCost').textContent = '$' + totalCost.toLocaleString();
+        $('sumBlocked').textContent = String(blockedCount);
 
-        var failing = inspected.filter(function (r) { return r.status !== 'pass'; });
+        var failing = inspected.filter(function (r) { return r.status === 'fail' || r.status === 'warn'; });
         var cta = $('autoFixCta');
         if (failing.length > 0) {
           var body = 'Hi Sam,\n\nI checked ' + inspected.length + ' PDF(s) on AccessPDF Web Checker and need PDF/UA remediation for ' + failing.length + ' file(s):\n\n'
             + failing.map(function (f, i) { return (i + 1) + '. ' + f.filename + ' (' + f.pageCount + ' pg, score ' + f.score + '/100): ' + f.issues.map(function (x) { return x.code; }).join(', '); }).join('\n')
             + '\n\n(I will attach the PDF file(s) to this email.)';
-          cta.href = 'mailto:sam@samsbench.com?subject=' + encodeURIComponent('PDF/UA Auto-Fix Request (' + failing.length + ' PDFs)') + '&body=' + encodeURIComponent(body);
+          cta.href = 'mailto:sam@samsbench.com?subject=' + encodeURIComponent('PDF/UA Remediation Inquiry (' + failing.length + ' PDFs)') + '&body=' + encodeURIComponent(body);
           cta.classList.remove('hidden');
         } else {
           cta.classList.add('hidden');
@@ -1130,7 +1296,8 @@
         list.innerHTML = inspected.map(function (r) {
           var c = r.checks || {};
           var st = r.status || 'fail';
-          var checksHtml = r.ok ? (
+          var blocked = isBlocked(st);
+          var checksHtml = (r.ok && !blocked) ? (
             '<div class="check-grid">'
             + '<div class="check-cell ' + (c.hasStructTreeRoot && c.isMarked ? 'ok' : 'bad') + '"><div class="check-k">Structure Tags</div><div class="check-v">' + (c.hasStructTreeRoot ? (c.isMarked ? 'Tagged + Marked' : 'Tagged (Unmarked)') : 'UNTAGGED') + '</div></div>'
             + '<div class="check-cell ' + (c.lang ? 'ok' : 'bad') + '"><div class="check-k">Language (/Lang)</div><div class="check-v">' + esc(c.lang || 'MISSING') + '</div></div>'
@@ -1138,7 +1305,7 @@
             + '<div class="check-cell ' + (c.isScannedImageOnly ? 'bad' : 'ok') + '"><div class="check-k">OCR Text Layer</div><div class="check-v">' + (c.isScannedImageOnly ? 'SCANNED IMAGE' : (c.textOpCount + ' text ops')) + '</div></div>'
             + '<div class="check-cell ' + (c.isDeadFormRisk ? 'warn' : 'ok') + '"><div class="check-k">Form Fillability</div><div class="check-v">' + (c.isDeadFormRisk ? 'DEAD FORM (0 fields)' : (c.hasInteractiveFields ? (c.widgetCount + ' AcroForm fields') : 'Standard Doc')) + '</div></div>'
             + '<div class="check-cell ' + (c.hasDisplayDocTitle ? 'ok' : 'warn') + '"><div class="check-k">DisplayDocTitle</div><div class="check-v">' + (c.hasDisplayDocTitle ? 'Enabled' : 'Not Set') + '</div></div>'
-            + '<div class="check-cell ' + (c.hasPdfUaId ? 'ok' : '') + '"><div class="check-k">PDF/UA Metadata</div><div class="check-v">' + (c.hasPdfUaId ? 'Declared (XMP)' : 'Not Declared') + '</div></div>'
+            + '<div class="check-cell ' + (c.hasPdfUaId ? 'ok' : 'warn') + '"><div class="check-k">PDF/UA Metadata</div><div class="check-v">' + (c.hasPdfUaId ? 'Declared (XMP)' : 'Not Declared') + '</div></div>'
             + '<div class="check-cell"><div class="check-k">Document Info</div><div class="check-v">' + esc(r.pageCount) + ' pg &middot; PDF ' + esc(r.pdfVersion) + ' &middot; ' + Math.max(1, Math.round(r.sizeBytes / 1024)) + ' KB</div></div>'
             + '</div>'
           ) : '';
@@ -1146,15 +1313,20 @@
           var issuesHtml = (r.issues && r.issues.length)
             ? '<table class="issue-table"><thead><tr><th>Severity</th><th>Standard</th><th>Finding</th><th>How to Fix</th></tr></thead><tbody>'
               + r.issues.map(function (iss) {
-                var sc = iss.severity === 'critical' ? 'pill-fail' : (iss.severity === 'serious' ? 'pill-warn' : 'pill-warn');
+                var sc = iss.severity === 'critical' ? 'pill-fail' : 'pill-warn';
                 return '<tr><td><span class="pill ' + sc + '">' + esc(iss.severity.toUpperCase()) + '</span></td><td><strong>' + esc(iss.wcagRef) + '</strong></td><td>' + esc(iss.title) + '</td><td>' + esc(iss.remediation) + '</td></tr>';
               }).join('') + '</tbody></table>'
-            : '<div style="padding:10px 12px;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:7px;color:#15803D;font-weight:600;">Passes all core PDF/UA &amp; ADA Title II structural checks (Tagged, Marked, Language, Title, Readable Text Layer).</div>';
+            : '<div style="padding:10px 12px;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:7px;color:#15803D;font-weight:600;">Passed automated structural pre-checks (full veraPDF validation &amp; manual screen-reader testing still recommended).</div>';
+
+          var pillText = blocked ? esc(st.toUpperCase()) : (esc(st.toUpperCase()) + ' &middot; ' + esc(r.score) + '/100');
+          var metaLine = blocked
+            ? (Math.max(1, Math.round((r.sizeBytes || 0) / 1024)) + ' KB &middot; Not inspected (' + esc(st) + ')')
+            : (esc(r.pageCount || 0) + ' page(s) &middot; ' + Math.max(1, Math.round((r.sizeBytes || 0) / 1024)) + ' KB' + (r.estManualFixCostUsd ? ' &middot; Est. manual remediation: ~$' + r.estManualFixCostUsd : ''));
 
           return '<article class="pdf-report-card status-' + esc(st) + '">'
             + '<div class="report-head">'
-            + '<div><div class="report-name">' + esc(r.filename) + '</div><div class="report-meta">' + esc(r.pageCount || 0) + ' page(s) &middot; ' + Math.max(1, Math.round((r.sizeBytes || 0) / 1024)) + ' KB' + (r.estManualFixCostUsd ? ' &middot; Est. manual remediation: ~$' + r.estManualFixCostUsd : '') + '</div></div>'
-            + '<span class="pill pill-' + esc(st) + '">' + esc(st.toUpperCase()) + ' &middot; ' + esc(r.score) + '/100</span>'
+            + '<div><div class="report-name">' + esc(r.filename) + '</div><div class="report-meta">' + metaLine + '</div></div>'
+            + '<span class="pill pill-' + esc(st) + '">' + pillText + '</span>'
             + '</div>'
             + checksHtml + issuesHtml
             + '</article>';
@@ -1195,17 +1367,24 @@
         var rows = [['Filename', 'Status', 'Score', 'Pages', 'Tagged', 'Marked', 'Lang', 'Title', 'Scanned Image', 'Dead Form', 'Issues']];
         inspected.forEach(function (r) {
           var c = r.checks || {};
+          var blocked = isBlocked(r.status);
           rows.push([
-            r.filename, r.status.toUpperCase(), r.score, r.pageCount || 0,
-            c.hasStructTreeRoot ? 'Yes' : 'No', c.isMarked ? 'Yes' : 'No',
-            c.lang || 'Missing', c.title || 'Missing',
-            c.isScannedImageOnly ? 'YES' : 'No', c.isDeadFormRisk ? 'YES' : 'No',
+            r.filename, r.status.toUpperCase(), blocked ? '' : r.score, r.pageCount || 0,
+            blocked ? 'Not Inspected' : (c.hasStructTreeRoot ? 'Yes' : 'No'),
+            blocked ? 'Not Inspected' : (c.isMarked ? 'Yes' : 'No'),
+            blocked ? 'Not Inspected' : (c.lang || 'Missing'),
+            blocked ? 'Not Inspected' : (c.title || 'Missing'),
+            blocked ? 'Not Inspected' : (c.isScannedImageOnly ? 'YES' : 'No'),
+            blocked ? 'Not Inspected' : (c.isDeadFormRisk ? 'YES' : 'No'),
             (r.issues || []).map(function (i) { return i.code + ': ' + i.title; }).join(' | ')
           ]);
         });
         var csv = rows.map(function (row) {
           return row.map(function (v) {
             var s = String(v == null ? '' : v);
+            if ((/^[=+\-@]/.test(s) && !/^[+-]?\d+(?:\.\d+)?$/.test(s)) || /^[\t\r]/.test(s)) {
+              s = "'" + s;
+            }
             return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
           }).join(',');
         }).join('\r\n');
