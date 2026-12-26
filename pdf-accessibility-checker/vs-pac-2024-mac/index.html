@@ -1,0 +1,1674 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PAC 2024 Alternative for Mac, Linux &amp; Chromebook (Free Browser-Local PDF/UA Checker) — AccessPDF</title>
+  <meta name="description" content="Looking for a PAC 2024 alternative on Mac, Linux, or Chromebook? Check PDF/UA structure (/StructTreeRoot, /Marked, /Lang, /Title, scanned OCR risk, dead forms) 100% locally in your browser without Windows, VMs, or file uploads.">
+  <link rel="canonical" href="https://samsbench.com/pdf-accessibility-checker/vs-pac-2024-mac/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D4ED8'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-size='12' font-weight='800' fill='%23fff'%3EPDF%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sam's Bench">
+  <meta property="og:url" content="https://samsbench.com/pdf-accessibility-checker/vs-pac-2024-mac/">
+  <meta property="og:title" content="PAC 2024 Alternative for Mac, Linux &amp; Chromebook — AccessPDF">
+  <meta property="og:description" content="Check PDF/UA accessibility on macOS, Linux, or Chromebook without Windows PAC 2024 or file uploads. Free browser-local pre-checker + honest comparison with PAC 2024, Acrobat Pro &amp; veraPDF.">
+  <meta property="og:image" content="https://samsbench.com/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PAC 2024 Alternative for Mac, Linux &amp; Chromebook — AccessPDF">
+  <meta name="twitter:description" content="Zero-upload browser-local PDF accessibility pre-checker for macOS, Linux &amp; Chromebook. Compare AccessPDF vs PAC 2024, Adobe Acrobat Pro &amp; veraPDF.">
+  <meta name="twitter:image" content="https://samsbench.com/img/og.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AccessPDF — Cross-Platform PAC 2024 Alternative & PDF/UA Pre-Checker",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "macOS, Linux, ChromeOS, Windows, Web, Chrome",
+        "url": "https://samsbench.com/pdf-accessibility-checker/vs-pac-2024-mac/",
+        "description": "100% browser-local PDF accessibility structural pre-checker for macOS, Linux, and Chromebook teams checking /StructTreeRoot tags, /Lang, /Title, scanned OCR risk, and non-fillable dead forms without Windows PAC 2024 or file uploads.",
+        "offers": [
+          { "@type": "Offer", "name": "Free Browser-Local Web Checker & MIT CLI", "price": "0", "priceCurrency": "USD", "url": "https://github.com/aiyoto-myth/pdf-ua-precheck" },
+          { "@type": "Offer", "name": "AccessPDF Pro Monthly", "price": "29", "priceCurrency": "USD", "url": "https://whop.com/checkout/plan_8biXE5HdN2B7V" },
+          { "@type": "Offer", "name": "AccessPDF Pro Annual", "price": "249", "priceCurrency": "USD", "url": "https://whop.com/checkout/plan_Vxk2kMZMlfjJq" },
+          { "@type": "Offer", "name": "Agency Compliance Suite (AccessPDF Pro + ConsentProof Pro)", "price": "45", "priceCurrency": "USD", "url": "https://whop.com/checkout/plan_wAlg1iEr8qSbG" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does PAC 2024 work natively on macOS, Linux, or Chromebook?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. PDF Accessibility Checker (PAC 2024) is a Windows-only desktop application. Mac, Linux, and Chromebook users cannot install PAC 2024 natively without spinning up a Windows virtual machine (Parallels, VMware, UTM) or a cloud Windows desktop."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I check PDF/UA accessibility on a Mac without Windows PAC 2024?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use a two-step cross-platform workflow: (1) Run AccessPDF in your browser, Chrome Side Panel, or MIT Node CLI to triage dozens or hundreds of PDFs in 1 second for missing /StructTreeRoot tags, /Marked flags, /Lang, /Title, scanned image-only OCR risk, and non-fillable dead forms with zero uploads; (2) Run free open-source veraPDF (native Java CLI/GUI on macOS and Linux) for full ISO 14289-1 PDF/UA sign-off, followed by a VoiceOver manual spot-check."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is AccessPDF a full replacement for PAC 2024 or veraPDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No — and we are transparent about that. AccessPDF is a fast browser-local structural pre-checker and bulk website/PDF discovery tool. It catches the high-impact blockers that fail 80%+ of public PDFs (untagged files, scanned image-only PDFs, missing /Lang or /Title, encryption, and dead forms) in under 1 second on any OS. For full clause-by-clause Matterhorn Protocol / ISO 14289-1 validation, pair AccessPDF with veraPDF on macOS/Linux (or PAC 2024 on Windows) plus manual screen-reader review."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my PDFs uploaded to a server when checking on macOS or Chromebook?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. AccessPDF runs pure JavaScript binary PDF inspection (including /FlateDecode and PDF 1.5+ /ObjStm inflation via Web DecompressionStream) 100% locally inside your browser tab. Your PDF bytes never leave your Mac, Linux machine, or Chromebook."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I run PDF accessibility pre-checks from the macOS or Linux terminal and CI pipelines?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The open-source MIT CLI (pdf-ua-precheck on GitHub) uses the same zero-dependency inspection engine as the web tool so Mac/Linux developers and GitHub Actions workflows can fail builds automatically when untagged or scanned PDFs are committed."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script data-goatcounter="https://familyformals.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <style>
+    :root {
+      --ink: #0F172A;
+      --ink-2: #334155;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --surface: #FFFFFF;
+      --bg: #F8FAFC;
+      --cobalt: #1D4ED8;
+      --cobalt-dark: #1E40AF;
+      --cobalt-soft: #EFF6FF;
+      --teal: #0F766E;
+      --red: #B91C1C;
+      --red-soft: #FEE2E2;
+      --amber: #B45309;
+      --amber-soft: #FEF3C7;
+      --green: #15803D;
+      --green-soft: #DCFCE7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+    .topbar {
+      background: var(--ink);
+      color: #F8FAFC;
+      padding: 12px 20px;
+      border-bottom: 1px solid #1E293B;
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+    .brand span {
+      color: #60A5FA;
+      font-weight: 600;
+      font-size: 12px;
+      margin-left: 8px;
+      background: #1E293B;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 13px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #CBD5E1;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: #FFFFFF; }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 26px 20px 64px;
+    }
+    .breadcrumb {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .breadcrumb a { color: var(--cobalt); text-decoration: none; font-weight: 600; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #EFF6FF;
+      color: #1E40AF;
+      border: 1px solid #BFDBFE;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 33px;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+    .lead {
+      margin: 0 0 16px;
+      font-size: 15.5px;
+      color: var(--ink-2);
+    }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .trust-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    .drop-col { display: flex; flex-direction: column; gap: 10px; }
+    .drop-card {
+      display: block;
+      background: var(--surface);
+      border: 2px dashed #94A3B8;
+      border-radius: 12px;
+      padding: 26px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .drop-card:hover, .drop-card.drag-over {
+      border-color: var(--cobalt);
+      background: var(--cobalt-soft);
+    }
+    .drop-icon {
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 10px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+    }
+    .drop-title { font-size: 16px; font-weight: 700; margin-bottom: 5px; }
+    .drop-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .sample-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+    }
+    .sample-box-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .sample-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      line-height: 1.25;
+    }
+    .btn-sm { padding: 7px 11px; font-size: 12.5px; }
+    .btn-primary { background: var(--cobalt); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--cobalt-dark); }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: #CBD5E1; }
+    .btn-secondary:hover { background: #F1F5F9; }
+    .btn-teal { background: var(--teal); color: #FFFFFF; }
+    .btn-teal:hover { background: #115E59; }
+    .btn-dark { background: var(--ink); color: #FFFFFF; }
+    .btn-dark:hover { background: #1E293B; }
+    .btn-danger-soft { background: #FEF2F2; color: var(--red); border-color: #FECACA; }
+    .btn-danger-soft:hover { background: #FEE2E2; }
+    .btn-green-soft { background: #F0FDF4; color: var(--green); border-color: #BBF7D0; }
+    .btn-green-soft:hover { background: #DCFCE7; }
+    .hidden { display: none !important; }
+
+    /* Results */
+    .results-section { margin-top: 8px; margin-bottom: 34px; }
+    .results-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 14px 16px;
+    }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .kpi-val { font-size: 26px; font-weight: 800; margin-top: 3px; }
+    .kpi-val.pass { color: var(--green); }
+    .kpi-val.warn { color: var(--amber); }
+    .kpi-val.fail { color: var(--red); }
+
+    .pdf-report-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .pdf-report-card.status-pass { border-left-color: var(--green); }
+    .pdf-report-card.status-warn, .pdf-report-card.status-encrypted { border-left-color: var(--amber); }
+    .pdf-report-card.status-fail, .pdf-report-card.status-unreachable { border-left-color: var(--red); }
+    .report-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .report-name { font-size: 18px; font-weight: 800; word-break: break-word; }
+    .report-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .pill-pass { background: var(--green-soft); color: var(--green); }
+    .pill-warn, .pill-encrypted { background: var(--amber-soft); color: var(--amber); }
+    .pill-fail, .pill-unreachable { background: var(--red-soft); color: var(--red); }
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .check-cell {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 9px 11px;
+      background: #F8FAFC;
+    }
+    .check-cell.ok { background: #F0FDF4; border-color: #BBF7D0; }
+    .check-cell.bad { background: #FEF2F2; border-color: #FECACA; }
+    .check-cell.warn { background: #FFFBEB; border-color: #FDE68A; }
+    .check-k { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .check-v {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-top: 2px;
+      color: var(--ink);
+      word-break: break-word;
+    }
+    .issue-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .issue-table th {
+      text-align: left;
+      background: #F1F5F9;
+      padding: 8px 10px;
+      border-bottom: 1px solid #CBD5E1;
+      font-size: 12px;
+    }
+    .issue-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+
+    /* Content sections */
+    .section-title { font-size: 23px; margin: 36px 0 8px; letter-spacing: -0.02em; }
+    .section-sub { margin: 0 0 18px; color: var(--ink-2); font-size: 14.5px; }
+    .honesty-callout {
+      background: #FFFBEB;
+      border: 1px solid #FCD34D;
+      border-left: 5px solid var(--amber);
+      border-radius: 9px;
+      padding: 16px 18px;
+      margin: 22px 0 28px;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+    .honesty-callout strong { color: var(--ink); }
+
+    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 24px; }
+    .cmp-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px; }
+    .cmp-table th, .cmp-table td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .cmp-table th { background: #F1F5F9; font-size: 12px; font-weight: 800; color: var(--ink); }
+    .cmp-table tr:last-child td { border-bottom: none; }
+    .cmp-table tr.highlight td { background: #EFF6FF; }
+    .tag-yes { color: var(--green); font-weight: 700; }
+    .tag-no { color: var(--red); font-weight: 700; }
+    .tag-part { color: var(--amber); font-weight: 700; }
+
+    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+    .two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 24px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    .card.featured {
+      border: 2px solid var(--teal);
+      box-shadow: 0 4px 18px rgba(15, 118, 110, 0.08);
+    }
+    .card h3 { margin: 0 0 6px; font-size: 17px; }
+    .card p { margin: 0 0 12px; color: var(--ink-2); font-size: 13.5px; }
+    .price-big { font-size: 28px; font-weight: 800; margin: 4px 0 8px; }
+    .price-big span { font-size: 13px; font-weight: 500; color: var(--muted); }
+    .feat-list { margin: 0 0 16px; padding-left: 18px; font-size: 13px; color: var(--ink-2); flex: 1; }
+    .feat-list li { margin-bottom: 5px; }
+    .btn-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+
+    .step-badge {
+      display: inline-block;
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      font-weight: 800;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .code-snippet {
+      background: #0F172A;
+      color: #E2E8F0;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      overflow-x: auto;
+      margin: 10px 0 14px;
+    }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+    .faq-list details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 13px 16px;
+    }
+    .faq-list summary {
+      font-weight: 700;
+      font-size: 14.5px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .faq-list p { margin: 10px 0 0; font-size: 13.5px; color: var(--ink-2); }
+
+    .cta-banner {
+      background: linear-gradient(135deg, #0B1220, #152238);
+      color: #F8FAFC;
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .cta-banner h2 { margin: 0 0 6px; font-size: 20px; color: #FFFFFF; }
+    .cta-banner p { margin: 0; font-size: 13.5px; color: #CBD5E1; max-width: 620px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    footer a { color: var(--cobalt); text-decoration: none; font-weight: 600; }
+    @media (max-width: 820px) {
+      .hero, .two-col, .three-col, .summary-strip, .check-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .topbar, .hero, .no-print, footer { display: none !important; }
+      body { background: #FFFFFF; }
+      .wrap { padding: 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/pdf-accessibility-checker/">AccessPDF &amp; WCAG Auditor <span>macOS &middot; Linux &middot; Chromebook</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#checker">Instant Checker</a>
+        <a href="#compare">vs PAC 2024</a>
+        <a href="#workflow">Mac/Linux Workflow</a>
+        <a href="#plans">Pro &amp; CLI</a>
+        <a href="#faq">FAQ</a>
+        <a href="/pdf-accessibility-checker/">Full AccessPDF Hub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <nav class="breadcrumb no-print" aria-label="Breadcrumb">
+      <a href="/">Sam's Bench</a> &rsaquo; <a href="/pdf-accessibility-checker/">PDF Accessibility Checker</a> &rsaquo; <span>PAC 2024 Alternative for Mac, Linux &amp; Chromebook</span>
+    </nav>
+
+    <section id="checker" class="hero">
+      <div>
+        <div class="eyebrow">No Windows VM &middot; No Parallels &middot; 100% Browser-Local</div>
+        <h1>PAC 2024 Alternative for Mac, Linux &amp; Chromebook</h1>
+        <p class="lead">Need to check PDF/UA accessibility without Windows PAC 2024? Drop any PDF here to inspect <code>/StructTreeRoot</code> tags, <code>/Marked</code> catalog flags, <code>pdfuaid:part</code>, <code>/Lang</code>, <code>/Title</code>, scanned image-only OCR risk, and non-fillable dead forms &mdash; <strong>locally in Safari, Chrome, Firefox, or Edge with zero file uploads</strong>.</p>
+        <div class="trust-row">
+          <span class="trust-pill">macOS &middot; Linux &middot; ChromeOS</span>
+          <span class="trust-pill">Zero File Uploads</span>
+          <span class="trust-pill">PDF 1.5+ /ObjStm Ready</span>
+          <span class="trust-pill">Pairs with veraPDF</span>
+        </div>
+      </div>
+
+      <div class="drop-col">
+        <label id="dropZone" class="drop-card" for="pdfFileInput">
+          <div class="drop-icon">PDF</div>
+          <div class="drop-title">Drop PDF files here to pre-check locally</div>
+          <div class="drop-sub">Works on Mac, Linux, Chromebook &amp; Windows. Your bytes never leave this tab.</div>
+          <span class="btn btn-primary">Choose PDF File(s)</span>
+          <input id="pdfFileInput" type="file" accept=".pdf,application/pdf" multiple hidden>
+        </label>
+        <div class="sample-box no-print">
+          <div class="sample-box-label">Test right now with an in-browser synthetic PDF (zero network):</div>
+          <div class="sample-btns">
+            <button id="sampleFailBtn" class="btn btn-danger-soft btn-sm" type="button">Try Failing Clinic Form (Untagged + Dead Form)</button>
+            <button id="samplePassBtn" class="btn btn-green-soft btn-sm" type="button">Try Passing PDF/UA Sample</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultsSection" class="results-section hidden" aria-live="polite">
+      <div class="results-bar no-print">
+        <h2 style="margin:0;font-size:20px;">Local PDF Accessibility Pre-Check Results</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="printBtn" class="btn btn-secondary btn-sm" type="button">Print / Save PDF Report</button>
+          <button id="csvBtn" class="btn btn-secondary btn-sm" type="button">Export CSV</button>
+          <button id="clearResultsBtn" class="btn btn-secondary btn-sm" type="button">Clear</button>
+          <a class="btn btn-teal btn-sm" href="/pdf-accessibility-checker/#pricing">Remediation Quote Calculator &rarr;</a>
+        </div>
+      </div>
+
+      <div class="summary-strip">
+        <div class="kpi"><div class="kpi-label">PDFs Checked</div><div id="sumTotal" class="kpi-val">0</div></div>
+        <div class="kpi"><div class="kpi-label">Pre-Check Passed</div><div id="sumPass" class="kpi-val pass">0</div></div>
+        <div class="kpi"><div class="kpi-label">Failing / Warnings</div><div id="sumFail" class="kpi-val fail">0</div></div>
+        <div class="kpi"><div class="kpi-label">Blocked / Encrypted</div><div id="sumBlocked" class="kpi-val warn">0</div></div>
+      </div>
+
+      <div id="resultsList"></div>
+    </section>
+
+    <div class="honesty-callout no-print">
+      <strong>Straight answer on PAC 2024 vs. AccessPDF:</strong> PAC 2024 is an excellent free tool for deep Matterhorn Protocol inspection and visual Screen Reader Preview &mdash; <em>if</em> you run Windows and only need to check one local PDF at a time. AccessPDF does <strong>not</strong> pretend to replace every clause of Matterhorn Protocol or veraPDF. Instead, it solves the two things PAC 2024 cannot do: <strong>(1) instant 1-second structural triage on macOS, Linux, and Chromebook without a Windows VM</strong>, and <strong>(2) scanning live websites, WordPress Media Libraries, and CI repos for untagged, scanned, and dead-form PDFs in bulk</strong>. Pair AccessPDF with free cross-platform <strong>veraPDF</strong> for final ISO 14289-1 sign-off.
+    </div>
+
+    <section id="compare" class="no-print">
+      <h2 class="section-title">Honest Comparison: AccessPDF vs. PAC 2024 vs. Acrobat Pro vs. veraPDF</h2>
+      <p class="section-sub">How each PDF accessibility checker behaves on macOS, Linux, Chromebook, and agency workflows.</p>
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>AccessPDF (Web / Chrome / WP / CLI)</th>
+              <th>PAC 2024</th>
+              <th>Adobe Acrobat Pro</th>
+              <th>veraPDF</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight">
+              <td><strong>Runs natively on macOS / Linux / Chromebook</strong></td>
+              <td><span class="tag-yes">Yes &mdash; Any modern browser + Node CLI</span></td>
+              <td><span class="tag-no">No &mdash; Windows .exe only</span> (requires Parallels, VMware, UTM, or Wine)</td>
+              <td><span class="tag-part">macOS &amp; Windows only</span> (no Linux / Chromebook)</td>
+              <td><span class="tag-yes">Yes &mdash; Java CLI &amp; GUI</span> (macOS, Linux, Windows)</td>
+            </tr>
+            <tr>
+              <td><strong>Privacy / Local execution</strong></td>
+              <td><span class="tag-yes">100% browser-local</span> (zero PDF uploads)</td>
+              <td><span class="tag-yes">100% local desktop</span></td>
+              <td><span class="tag-yes">Local desktop</span> (optional cloud sync)</td>
+              <td><span class="tag-yes">100% local CLI/desktop</span></td>
+            </tr>
+            <tr class="highlight">
+              <td><strong>Full ISO 14289-1 / Matterhorn Protocol validation</strong></td>
+              <td><span class="tag-part">Structural pre-check only</span> (tags, /Marked, /Lang, /Title, XMP, OCR, dead forms)</td>
+              <td><span class="tag-yes">Yes &mdash; Full Matterhorn Protocol</span> + visual Screen Reader Preview</td>
+              <td><span class="tag-part">Partial</span> (built-in checker misses several PDF/UA clauses)</td>
+              <td><span class="tag-yes">Yes &mdash; Gold-standard ISO 14289-1 PDF/UA</span> validator</td>
+            </tr>
+            <tr>
+              <td><strong>Live webpage &amp; bulk linked-PDF crawling</strong></td>
+              <td><span class="tag-yes">Yes</span> (axe-core WCAG + up to 50 linked PDFs in Chrome; 1,000+ in WordPress)</td>
+              <td><span class="tag-no">No</span> (1 local file at a time)</td>
+              <td><span class="tag-no">No</span> (local disk Action Wizard only)</td>
+              <td><span class="tag-part">Local folder batch CLI</span> (no webpage crawler)</td>
+            </tr>
+            <tr class="highlight">
+              <td><strong>Scanned image-only OCR &amp; dead-form UX triage</strong></td>
+              <td><span class="tag-yes">Yes &mdash; Flags both automatically in &lt;1s</span></td>
+              <td><span class="tag-part">Flags untagged / missing text</span>; no non-fillable dead-form UX check</td>
+              <td><span class="tag-yes">Yes</span> (manual Inspect / Prepare Form)</td>
+              <td><span class="tag-part">Spec checks only</span>; no dead-form UX heuristic</td>
+            </tr>
+            <tr>
+              <td><strong>CI/CD &amp; White-Label Client Reporting</strong></td>
+              <td><span class="tag-yes">MIT CLI + GitHub Action + Pro white-label HTML/PDF/CSV</span></td>
+              <td>PDF summary export (PAC branded; GUI only)</td>
+              <td>Manual HTML report export</td>
+              <td>Machine-readable XML / JSON / HTML reports</td>
+            </tr>
+            <tr class="highlight">
+              <td><strong>Pricing</strong></td>
+              <td>Free web checker, WP plugin &amp; MIT CLI; Pro $29/mo ($249/yr); Agency Suite $45/mo</td>
+              <td>Free (Windows only)</td>
+              <td>~$20&ndash;$24/mo per seat</td>
+              <td>Free &amp; open-source (GPLv3 / MPLv2)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="workflow" class="no-print">
+      <h2 class="section-title">The Zero-Windows PDF/UA Workflow for Mac, Linux &amp; Chromebook Teams</h2>
+      <p class="section-sub">Stop paying for Parallels licenses or switching laptops just to triage client PDFs before ADA Title II deadlines.</p>
+      <div class="three-col">
+        <div class="card">
+          <span class="step-badge">Step 1 &middot; Triage in 1 Second</span>
+          <h3>AccessPDF (Browser, Chrome or CLI)</h3>
+          <p>Scan a client webpage, WordPress library, or local folder on macOS, Linux, or ChromeOS. Immediately separate passing candidates from untagged PDFs, scanned image-only scans needing OCR, encrypted locks, and dead non-fillable forms.</p>
+          <div class="code-snippet">npx pdf-ua-precheck ./docs/*.pdf</div>
+          <div class="btn-stack">
+            <a class="btn btn-dark btn-sm" href="https://github.com/aiyoto-myth/pdf-ua-precheck" target="_blank" rel="noopener noreferrer">Open MIT CLI on GitHub &rarr;</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="step-badge">Step 2 &middot; Deep ISO 14289-1 Sign-Off</span>
+          <h3>veraPDF on macOS / Linux</h3>
+          <p>Once a PDF has structure tags and metadata, run free open-source <strong>veraPDF</strong> (native Java CLI or desktop GUI on Mac &amp; Linux) against the PDF/UA-1 profile to catch fine-grained tag nesting, table header associations, and Unicode glyph mapping errors.</p>
+          <div class="code-snippet">verapdf --flavour ua1 report.pdf</div>
+          <p style="margin:0;font-size:12.5px;color:var(--muted);">We run independent veraPDF validation on every fixed-price remediation pack (<a href="/pdf-accessibility-checker/#pricing" style="color:var(--cobalt);font-weight:600;">$149 / $399</a>).</p>
+        </div>
+
+        <div class="card">
+          <span class="step-badge">Step 3 &middot; Human Spot-Check</span>
+          <h3>macOS VoiceOver / ChromeVox</h3>
+          <p>No automated validator (not PAC 2024, not veraPDF, not Acrobat) can prove that alt text is meaningful or that reading order matches human intent. Do a 2-minute keyboard Tab + VoiceOver (<code>Cmd+F5</code> on Mac) pass on headings, tables, and form fields.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans" class="no-print">
+      <h2 class="section-title">Upgrade for Bulk Site Audits, White-Label Reports &amp; CI Automation</h2>
+      <p class="section-sub">Keep using the browser-local checker and MIT CLI free forever, or unlock Pro agency reporting and full-page PDF discovery (30-day full refund on all plans).</p>
+      <div class="three-col">
+        <div class="card">
+          <h3>AccessPDF Pro Monthly</h3>
+          <div class="price-big">$29<span> / month</span></div>
+          <p>For Mac, Linux, Chromebook &amp; Windows consultants auditing client websites and PDF libraries.</p>
+          <ul class="feat-list">
+            <li>Unlocks unbranded <strong>White-Label Web &amp; Chrome Reports</strong> (custom agency name + accent color)</li>
+            <li>Chrome Side Panel crawls <strong>axe-core WCAG 2.1 AA + up to 50 linked PDFs</strong> per page</li>
+            <li>100% browser-local parsing &middot; Cancel anytime &middot; <a href="/refund/" style="color:var(--cobalt);">30-day refund</a></li>
+          </ul>
+          <div class="btn-stack">
+            <a class="btn btn-primary track-checkout" data-plan="pac-mac-pro-monthly" href="https://whop.com/checkout/plan_8biXE5HdN2B7V" target="_blank" rel="noopener noreferrer">Get AccessPDF Pro ($29/mo)</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>AccessPDF Pro Annual</h3>
+          <div class="price-big">$249<span> / year (save $99)</span></div>
+          <p>Same full AccessPDF Pro toolkit &amp; white-label exports billed annually for web teams, schools, and municipalities.</p>
+          <ul class="feat-list">
+            <li>Everything in AccessPDF Pro Monthly across web &amp; Chrome Side Panel</li>
+            <li>Save $99/year vs. monthly billing</li>
+            <li>Pairs seamlessly with our free GPLv2+ WordPress plugin &amp; MIT CLI</li>
+          </ul>
+          <div class="btn-stack">
+            <a class="btn btn-secondary track-checkout" data-plan="pac-mac-pro-annual" href="https://whop.com/checkout/plan_Vxk2kMZMlfjJq" target="_blank" rel="noopener noreferrer">Get Pro Annual ($249/yr)</a>
+          </div>
+        </div>
+
+        <div class="card featured">
+          <h3>Agency Compliance Suite</h3>
+          <div class="price-big">$45<span> / month (save $13/mo)</span></div>
+          <p>Complete accessibility + privacy audit stack for agencies delivering paid client compliance audits.</p>
+          <ul class="feat-list">
+            <li>Includes <strong>AccessPDF Pro</strong> (WCAG + 50 linked PDFs + white-label reports)</li>
+            <li>Includes <strong>ConsentProof Pro</strong> (Google Consent Mode v2 <code>gcs</code>/<code>gcd</code> + pixel/cookie 3-State Diff Matrix)</li>
+            <li>One checkout email unlocks both tools &middot; 30-day refund</li>
+          </ul>
+          <div class="btn-stack">
+            <a class="btn btn-teal track-checkout" data-plan="pac-mac-agency-suite" href="https://whop.com/checkout/plan_wAlg1iEr8qSbG" target="_blank" rel="noopener noreferrer">Get Agency Suite ($45/mo)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-banner">
+        <div>
+          <h2>Automate PDF/UA Pre-Checks in CI/CD (MIT Open Source)</h2>
+          <p>Run the exact same zero-dependency inspection engine from your Mac or Linux terminal, pre-commit hook, or GitHub Actions pipeline with <code>pdf-ua-precheck</code> &mdash; free under the MIT license.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="https://github.com/aiyoto-myth/pdf-ua-precheck" target="_blank" rel="noopener noreferrer">View MIT CLI on GitHub &rarr;</a>
+          <a class="btn btn-secondary" href="/pdf-accessibility-checker/#pricing">Need Manual Remediation ($149 / $399)?</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="no-print">
+      <h2 class="section-title">Frequently Asked Questions: Checking PDF/UA Without Windows PAC 2024</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>Does PAC 2024 run natively on macOS, Linux, or Chromebook?</summary>
+          <p>No. PAC 2024 (PDF Accessibility Checker) is compiled strictly for Windows. On a Mac, Linux laptop, or Chromebook, running PAC 2024 requires a Windows virtual machine (Parallels, VMware Fusion, UTM) or a remote Windows server. AccessPDF runs directly inside your browser or Node CLI with zero VMs and zero file uploads.</p>
+        </details>
+        <details>
+          <summary>How do I check PDF/UA on a Mac without installing Windows?</summary>
+          <p>Use AccessPDF right here (or via the <a href="https://github.com/aiyoto-myth/pdf-ua-precheck" target="_blank" rel="noopener noreferrer">MIT CLI</a>) to catch missing <code>/StructTreeRoot</code> tags, missing <code>/Marked true</code>, missing <code>/Lang</code> or <code>/Title</code>, scanned image-only PDFs, and non-fillable dead forms in 1 second. Then run free cross-platform <strong>veraPDF</strong> (Java CLI/GUI on macOS &amp; Linux) for deep ISO 14289-1 validation and do a quick macOS VoiceOver spot-check.</p>
+        </details>
+        <details>
+          <summary>Is AccessPDF a 1-for-1 replacement for PAC 2024's Matterhorn Protocol checks?</summary>
+          <p>No &mdash; AccessPDF is a structural pre-checker and bulk discovery engine, not a full Matterhorn Protocol parser. It catches the major structural failures that immediately break screen readers on 80%+ of web PDFs, and it audits live webpages and bulk PDF sets that PAC 2024 cannot crawl. For formal PDF/UA-1 certification, always pair AccessPDF with veraPDF (or PAC 2024 on Windows) plus manual screen-reader testing.</p>
+        </details>
+        <details>
+          <summary>Are confidential clinic, legal, or municipal PDFs uploaded to a server?</summary>
+          <p>No. All binary PDF inspection (including <code>/FlateDecode</code> and PDF 1.5+ <code>/ObjStm</code> stream decompression via Web <code>DecompressionStream</code>) executes 100% locally in your browser's memory. Nothing is transmitted over the network.</p>
+        </details>
+        <details>
+          <summary>What if I have failing PDFs that need to be remediated to veraPDF-verified PDF/UA?</summary>
+          <p>Use our <a href="/pdf-accessibility-checker/#pricing">Instant Remediation Scope Calculator</a> for flat-price, veraPDF-verified PDF/UA remediation packs ($149 Starter Pack for 1&ndash;5 digital PDFs &le;30 pages, or $399 Agency Batch for 6&ndash;15 PDFs &le;100 pages), backed by our <a href="/refund/">30-day refund policy</a>.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    AccessPDF &middot; Cross-Platform PAC 2024 Alternative &middot; Built by <a href="https://samsbench.com/">Sam's Bench</a> &middot; <a href="/pdf-accessibility-checker/">Full AccessPDF Hub</a> &middot; <a href="https://github.com/aiyoto-myth/pdf-ua-precheck" target="_blank" rel="noopener noreferrer">MIT CLI</a> &middot; <a href="/refund/">30-Day Refunds</a> &middot; <a href="/pdf-accessibility-checker/#privacy">Privacy</a>
+  </footer>
+
+  <script>
+/**
+ * AccessPDF Pure-JS Binary PDF Accessibility Structure Pre-Check Engine (v1.0.2)
+ * Zero external dependencies. Works in modern browsers (macOS, Linux, ChromeOS, Windows) and Node.js 18+.
+ * Automated technical pre-check only (pair with veraPDF for full ISO 14289-1 sign-off).
+ */
+(function (globalScope) {
+  'use strict';
+
+  var MAX_INFLATED_TOTAL_BYTES = 18 * 1024 * 1024;
+  var MAX_SINGLE_STREAM_BYTES = 4 * 1024 * 1024;
+
+  function bytesToLatin1(bytes) {
+    var chunkSize = 0x8000;
+    var parts = [];
+    for (var i = 0; i < bytes.length; i += chunkSize) {
+      var sub = bytes.subarray(i, Math.min(i + chunkSize, bytes.length));
+      parts.push(String.fromCharCode.apply(null, sub));
+    }
+    return parts.join('');
+  }
+
+  async function inflateBytes(compressed) {
+    if (!compressed || compressed.length < 2) return null;
+
+    if (typeof process !== 'undefined' && process.versions && process.versions.node && typeof require === 'function') {
+      try {
+        var zlib = require('zlib');
+        try {
+          var out = zlib.inflateSync(compressed, { maxOutputLength: MAX_SINGLE_STREAM_BYTES });
+          return new Uint8Array(out.buffer, out.byteOffset, out.byteLength);
+        } catch (_e1) {
+          try {
+            var outRaw = zlib.inflateRawSync(compressed, { maxOutputLength: MAX_SINGLE_STREAM_BYTES });
+            return new Uint8Array(outRaw.buffer, outRaw.byteOffset, outRaw.byteLength);
+          } catch (_e2) {
+            return null;
+          }
+        }
+      } catch (_eNode) {}
+    }
+
+    if (typeof DecompressionStream === 'undefined') {
+      return null;
+    }
+
+    async function tryFormat(format) {
+      try {
+        var ds = new DecompressionStream(format);
+        var writer = ds.writable.getWriter();
+        var writePromise = writer.write(compressed).then(function () {
+          return writer.close();
+        }).catch(function () {});
+
+        var reader = ds.readable.getReader();
+        var chunks = [];
+        var total = 0;
+        while (true) {
+          var res = await reader.read();
+          if (res.done) break;
+          if (res.value) {
+            total += res.value.length;
+            if (total > MAX_SINGLE_STREAM_BYTES) {
+              try { reader.cancel(); } catch (_c) {}
+              break;
+            }
+            chunks.push(res.value);
+          }
+        }
+        await writePromise;
+        if (!chunks.length) return null;
+        var merged = new Uint8Array(total > MAX_SINGLE_STREAM_BYTES ? MAX_SINGLE_STREAM_BYTES : total);
+        var offset = 0;
+        for (var i = 0; i < chunks.length; i++) {
+          var remain = merged.length - offset;
+          if (remain <= 0) break;
+          var slice = chunks[i].length > remain ? chunks[i].subarray(0, remain) : chunks[i];
+          merged.set(slice, offset);
+          offset += slice.length;
+        }
+        return merged;
+      } catch (_err) {
+        return null;
+      }
+    }
+
+    var firstByte = compressed[0];
+    if (firstByte === 0x78) {
+      var inflated = await tryFormat('deflate');
+      if (inflated) return inflated;
+    }
+    var inflatedAny = await tryFormat('deflate');
+    if (inflatedAny) return inflatedAny;
+    return await tryFormat('deflate-raw');
+  }
+
+  async function extractInflatedText(bytes, rawStr) {
+    var inflatedParts = [];
+    var uncompressedParts = [];
+    var nonStreamParts = [];
+    var totalInflated = 0;
+    var totalUncompressed = 0;
+    var lastCopyPos = 0;
+    var streamRe = /(?:>>\s*|[\r\n])stream(?:\r\n|\n)/g;
+    var match;
+
+    while ((match = streamRe.exec(rawStr)) !== null) {
+      var streamKeywordOffset = match[0].indexOf('stream');
+      var streamPos = match.index + streamKeywordOffset;
+      var dataStart = match.index + match[0].length;
+      var endIdx = rawStr.indexOf('endstream', dataStart);
+      if (endIdx === -1) break;
+
+      streamRe.lastIndex = endIdx + 9;
+      nonStreamParts.push(rawStr.slice(lastCopyPos, streamPos));
+      lastCopyPos = endIdx + 9;
+
+      var dictLookbackStart = Math.max(0, streamPos - 600);
+      var headerSlice = rawStr.slice(dictLookbackStart, streamPos);
+      var lastEndObj = headerSlice.lastIndexOf('endobj');
+      var lastEndStream = headerSlice.lastIndexOf('endstream');
+      var boundary = Math.max(
+        lastEndObj !== -1 ? lastEndObj + 6 : -1,
+        lastEndStream !== -1 ? lastEndStream + 9 : -1
+      );
+      if (boundary !== -1) {
+        headerSlice = headerSlice.slice(boundary);
+      }
+
+      if (/\/Subtype\s*\/Image\b/.test(headerSlice)) continue;
+      if (/\/Filter\s*(?:\[\s*)?\/(?:DCTDecode|JPXDecode|JBIG2Decode|CCITTFaxDecode)\b/.test(headerSlice)) continue;
+
+      var isFontProgram = /\/Subtype\s*\/(?:Type1C|CIDFontType0C|OpenType)\b/.test(headerSlice)
+        || (/\/Length1\s+\d+/.test(headerSlice) && !/\/Type\s*\/ObjStm\b/.test(headerSlice));
+      if (isFontProgram) continue;
+
+      var dataEnd = endIdx;
+      while (dataEnd > dataStart && (bytes[dataEnd - 1] === 0x0a || bytes[dataEnd - 1] === 0x0d)) {
+        dataEnd--;
+      }
+      var streamLen = dataEnd - dataStart;
+      if (streamLen <= 0 || streamLen > MAX_SINGLE_STREAM_BYTES) continue;
+
+      var hasAnyFilter = /\/Filter\b/.test(headerSlice);
+      var looksFlate = /\/FlateDecode\b/.test(headerSlice) || (!hasAnyFilter && streamLen > 2 && bytes[dataStart] === 0x78);
+
+      if (looksFlate && totalInflated < MAX_INFLATED_TOTAL_BYTES) {
+        var slice = bytes.subarray(dataStart, dataEnd);
+        var out = await inflateBytes(slice);
+        if (out && out.length > 0) {
+          totalInflated += out.length;
+          inflatedParts.push(bytesToLatin1(out));
+          continue;
+        }
+        if (hasAnyFilter) continue;
+      }
+
+      if (!hasAnyFilter && totalUncompressed < MAX_INFLATED_TOTAL_BYTES) {
+        totalUncompressed += streamLen;
+        uncompressedParts.push(rawStr.slice(dataStart, dataEnd));
+      }
+    }
+
+    nonStreamParts.push(rawStr.slice(lastCopyPos));
+
+    return {
+      nonStream: nonStreamParts.join('\n'),
+      inflated: inflatedParts.join('\n'),
+      uncompressed: uncompressedParts.join('\n')
+    };
+  }
+
+  function decodePdfString(token) {
+    if (!token) return '';
+    token = token.trim();
+    if (token.charAt(0) === '<' && token.charAt(token.length - 1) === '>') {
+      var hex = token.slice(1, -1).replace(/\s+/g, '');
+      if (hex.length % 2 === 1) hex += '0';
+      var outBytes = [];
+      for (var i = 0; i < hex.length; i += 2) {
+        outBytes.push(parseInt(hex.slice(i, i + 2), 16));
+      }
+      if (outBytes.length >= 2 && outBytes[0] === 0xfe && outBytes[1] === 0xff) {
+        var chars = [];
+        for (var j = 2; j + 1 < outBytes.length; j += 2) {
+          var code = (outBytes[j] << 8) | outBytes[j + 1];
+          if (code !== 0) chars.push(String.fromCharCode(code));
+        }
+        return chars.join('').trim();
+      }
+      if (outBytes.length >= 2 && outBytes[0] === 0xff && outBytes[1] === 0xfe) {
+        var charsLe = [];
+        for (var k = 2; k + 1 < outBytes.length; k += 2) {
+          var codeLe = outBytes[k] | (outBytes[k + 1] << 8);
+          if (codeLe !== 0) charsLe.push(String.fromCharCode(codeLe));
+        }
+        return charsLe.join('').trim();
+      }
+      return outBytes.map(function (b) { return b >= 32 && b < 127 ? String.fromCharCode(b) : ''; }).join('').trim();
+    }
+
+    if (token.charAt(0) === '(' && token.charAt(token.length - 1) === ')') {
+      var inner = token.slice(1, -1);
+      inner = inner.replace(/\\([0-7]{1,3}|n|r|t|b|f|\(|\)|\\|\r\n|\r|\n)/g, function (_full, esc) {
+        if (/^[0-7]{1,3}$/.test(esc)) {
+          return String.fromCharCode(parseInt(esc, 8) & 0xff);
+        }
+        switch (esc) {
+          case 'n': return '\n';
+          case 'r': return '\r';
+          case 't': return '\t';
+          case 'b': return '\b';
+          case 'f': return '\f';
+          case '(': return '(';
+          case ')': return ')';
+          case '\\': return '\\';
+          default: return '';
+        }
+      });
+      if (inner.length >= 2 && inner.charCodeAt(0) === 0xfe && inner.charCodeAt(1) === 0xff) {
+        var uChars = [];
+        for (var u = 2; u + 1 < inner.length; u += 2) {
+          var uc = ((inner.charCodeAt(u) & 0xff) << 8) | (inner.charCodeAt(u + 1) & 0xff);
+          if (uc !== 0) uChars.push(String.fromCharCode(uc));
+        }
+        return uChars.join('').trim();
+      }
+      if (inner.length >= 2 && inner.charCodeAt(0) === 0xff && inner.charCodeAt(1) === 0xfe) {
+        var uCharsLe = [];
+        for (var v = 2; v + 1 < inner.length; v += 2) {
+          var ucl = (inner.charCodeAt(v) & 0xff) | ((inner.charCodeAt(v + 1) & 0xff) << 8);
+          if (ucl !== 0) uCharsLe.push(String.fromCharCode(ucl));
+        }
+        return uCharsLe.join('').trim();
+      }
+      return inner.replace(/[\x00-\x1f]+/g, ' ').trim();
+    }
+    return '';
+  }
+
+  function extractTitle(corpus) {
+    var xmpMatch = corpus.match(/<dc:title[^>]*>([\s\S]*?)<\/dc:title>/i);
+    if (xmpMatch) {
+      var liMatch = xmpMatch[1].match(/<rdf:li[^>]*>([^<]+)<\/rdf:li>/i);
+      if (liMatch && liMatch[1]) {
+        var xmpTitle = liMatch[1].replace(/\s+/g, ' ').trim();
+        if (xmpTitle.length > 0 && !/^(untitled(?:[\s_-]*\d+)?|document(?:[\s_-]*\d+)?|slide[\s_-]*\d+|no[\s_-]*title)$/i.test(xmpTitle)) {
+          return xmpTitle;
+        }
+      }
+    }
+
+    var titleRe = /\/Title\s*(\((?:\\.|[^\\)])*\)|<[0-9A-Fa-f\s]+>)/g;
+    var m;
+    var fallback = '';
+    while ((m = titleRe.exec(corpus)) !== null) {
+      var decoded = decodePdfString(m[1]);
+      if (!decoded) continue;
+      if (/^(untitled(?:[\s_-]*\d+)?|document(?:[\s_-]*\d+)?|slide[\s_-]*\d+|no[\s_-]*title)$/i.test(decoded)) {
+        continue;
+      }
+      var around = corpus.slice(Math.max(0, m.index - 120), Math.min(corpus.length, m.index + 160));
+      if (/\/(Producer|Creator|Author|CreationDate|ModDate)\b/.test(around) && !/\/Dest\b/.test(around)) {
+        return decoded;
+      }
+      if (!fallback) fallback = decoded;
+    }
+    return fallback;
+  }
+
+  function extractLang(corpus) {
+    var langRe = /\/Lang\s*(\((?:\\.|[^\\)])+\)|<[0-9A-Fa-f\s]+>)/g;
+    var m;
+    while ((m = langRe.exec(corpus)) !== null) {
+      var decoded = decodePdfString(m[1]);
+      if (decoded && /^[a-zA-Z]{2,3}(?:-[a-zA-Z0-9]{2,8})*$/.test(decoded)) {
+        return decoded;
+      }
+    }
+    var xmpLangBlock = corpus.match(/<dc:language[^>]*>([\s\S]*?)<\/dc:language>/i);
+    if (xmpLangBlock) {
+      var liLang = xmpLangBlock[1].match(/<rdf:li[^>]*>\s*([a-zA-Z]{2,3}(?:-[a-zA-Z0-9]{2,8})*)\s*<\/rdf:li>/i);
+      if (liLang && liLang[1]) {
+        return liLang[1].trim();
+      }
+    }
+    return '';
+  }
+
+  function countPages(corpus) {
+    var maxPagesCount = 0;
+    var WINDOW = 16000;
+    var pagesTypeRe = /\/Type\s*\/Pages\b/g;
+    var m;
+    while ((m = pagesTypeRe.exec(corpus)) !== null) {
+      var pos = m.index;
+      var startLimit = Math.max(0, pos - WINDOW);
+      var depth = 0;
+      var dictStart = -1;
+      for (var i = pos - 1; i >= startLimit; i--) {
+        if (corpus.charCodeAt(i) === 62 && i > startLimit && corpus.charCodeAt(i - 1) === 62) {
+          depth++;
+          i--;
+        } else if (corpus.charCodeAt(i) === 60 && i > startLimit && corpus.charCodeAt(i - 1) === 60) {
+          if (depth === 0) {
+            dictStart = i - 1;
+            break;
+          }
+          depth--;
+          i--;
+        }
+      }
+      if (dictStart === -1) continue;
+
+      var endLimit = Math.min(corpus.length, pos + WINDOW);
+      depth = 0;
+      var dictEnd = -1;
+      for (var j = pos; j < endLimit - 1; j++) {
+        if (corpus.charCodeAt(j) === 60 && corpus.charCodeAt(j + 1) === 60) {
+          depth++;
+          j++;
+        } else if (corpus.charCodeAt(j) === 62 && corpus.charCodeAt(j + 1) === 62) {
+          if (depth === 0) {
+            dictEnd = j + 2;
+            break;
+          }
+          depth--;
+          j++;
+        }
+      }
+      if (dictEnd === -1) continue;
+
+      var dictSlice = corpus.slice(dictStart, dictEnd);
+      var cMatch = dictSlice.match(/\/Count\s+(\d+)/);
+      if (cMatch) {
+        var n = parseInt(cMatch[1], 10);
+        if (n > maxPagesCount && n < 50000) maxPagesCount = n;
+      }
+    }
+    var leafMatches = corpus.match(/\/Type\s*\/Page\b(?!s)/g);
+    var leafCount = leafMatches ? leafMatches.length : 0;
+    if (maxPagesCount > 0) return maxPagesCount;
+    return Math.max(1, leafCount);
+  }
+
+  function countMatches(str, regex) {
+    if (!str) return 0;
+    var m = str.match(regex);
+    return m ? m.length : 0;
+  }
+
+  function looksLikeFormDocument(meta, title, corpus) {
+    var hintText = [
+      meta && meta.filename ? meta.filename : '',
+      meta && meta.url ? meta.url : '',
+      meta && meta.linkText ? meta.linkText : '',
+      title || ''
+    ].join(' ').toLowerCase();
+
+    var formNameCue = /\b(form|forms|intake|registration|application|questionnaire|consent|authorization|enrollment|paperwork|waiver|worksheet|petition|claim|w-?9|w-?4|survey|patient[\s_-]*(?:intake|info|information|form|forms|history|registration|packet)|client[\s_-]*(?:intake|info|information|form|forms)|medical[\s_-]*history|health[\s_-]*history|release[\s_-]*of[\s_-]*info|referral[\s_-]*form)\b/i.test(hintText);
+    if (formNameCue) return true;
+
+    var underscoreLines = countMatches(corpus, /_{6,}/g);
+    var sigCues = /\b(Signature|Date of Birth|DOB|Patient Name|Applicant Name|Print Name)\b/i.test(corpus);
+    return underscoreLines >= 3 || (underscoreLines >= 1 && sigCues);
+  }
+
+  async function inspectPdfBytes(inputBytes, meta) {
+    meta = meta || {};
+    var bytes = inputBytes instanceof Uint8Array ? inputBytes : new Uint8Array(inputBytes || 0);
+    var sizeBytes = bytes.length;
+    var filename = meta.filename || (meta.url ? String(meta.url).split('?')[0].split('#')[0].split('/').pop() : 'document.pdf') || 'document.pdf';
+    try { filename = decodeURIComponent(filename); } catch (_e) {}
+
+    if (sizeBytes < 16) {
+      return {
+        ok: false,
+        error: 'File is too small to be a valid PDF.',
+        filename: filename,
+        url: meta.url || '',
+        linkText: meta.linkText || '',
+        sizeBytes: sizeBytes,
+        pageCount: 0,
+        status: 'fail',
+        score: 0,
+        isTaggedCompliant: false,
+        estManualFixCostUsd: 0,
+        checks: {},
+        issues: [{
+          code: 'INVALID_PDF',
+          severity: 'critical',
+          wcagRef: 'PDF/UA',
+          title: 'Invalid or truncated PDF file',
+          remediation: 'Verify the file is a valid binary PDF document.'
+        }]
+      };
+    }
+
+    var rawStr = bytesToLatin1(bytes);
+    var headerIdx = rawStr.slice(0, 1024).indexOf('%PDF-');
+    if (headerIdx === -1) {
+      return {
+        ok: false,
+        error: 'Missing %PDF- header.',
+        filename: filename,
+        url: meta.url || '',
+        linkText: meta.linkText || '',
+        sizeBytes: sizeBytes,
+        pageCount: 0,
+        status: 'fail',
+        score: 0,
+        isTaggedCompliant: false,
+        estManualFixCostUsd: 0,
+        checks: {},
+        issues: [{
+          code: 'NOT_A_PDF',
+          severity: 'critical',
+          wcagRef: 'ADA Title II',
+          title: 'Not a valid PDF file (missing %PDF- header)',
+          remediation: 'Ensure the file is a real binary PDF rather than an HTML error page.'
+        }]
+      };
+    }
+
+    var verMatch = rawStr.slice(headerIdx, headerIdx + 20).match(/%PDF-(\d+\.\d+)/);
+    var pdfVersion = verMatch ? verMatch[1] : 'unknown';
+
+    var isEncrypted = /\/Encrypt\s+\d+\s+\d+\s+R|\/Encrypt\s*<</.test(rawStr);
+    if (isEncrypted) {
+      return {
+        ok: false,
+        fetchError: 'ENCRYPTED',
+        filename: filename,
+        url: meta.url || '',
+        linkText: meta.linkText || '',
+        sizeBytes: sizeBytes,
+        pdfVersion: pdfVersion,
+        pageCount: 0,
+        score: null,
+        status: 'encrypted',
+        isTaggedCompliant: false,
+        estManualFixCostUsd: 0,
+        checks: {
+          hasStructTreeRoot: null,
+          hasMarkInfo: null,
+          isMarked: null,
+          hasPdfUaId: null,
+          lang: null,
+          title: null,
+          hasDisplayDocTitle: null,
+          hasAcroForm: null,
+          widgetCount: 0,
+          hasInteractiveFields: null,
+          isScannedImageOnly: null,
+          isDeadFormRisk: null,
+          isEncrypted: true,
+          imageCount: 0,
+          textBlockCount: 0,
+          textOpCount: 0,
+          hasAltText: null,
+          hasOutlines: null
+        },
+        issues: [{
+          code: 'PDF_ENCRYPTED',
+          severity: 'moderate',
+          wcagRef: 'Inspection Notice',
+          title: 'Encrypted PDF — structural tags cannot be inspected without decryption',
+          remediation: 'Decrypt or remove security restrictions on the PDF, then re-inspect or run full veraPDF validation.'
+        }]
+      };
+    }
+
+    var extracted = await extractInflatedText(bytes, rawStr);
+    var textStreamCorpus = (extracted.inflated && extracted.uncompressed)
+      ? (extracted.inflated + '\n' + extracted.uncompressed)
+      : (extracted.inflated || extracted.uncompressed || '');
+    var structCorpus = textStreamCorpus
+      ? (extracted.nonStream + '\n' + textStreamCorpus)
+      : extracted.nonStream;
+
+    var hasStructTreeRoot = /\/StructTreeRoot\b/.test(structCorpus);
+    var hasMarkInfo = /\/MarkInfo\b/.test(structCorpus);
+    var isMarked = /\/Marked\s+true\b/.test(structCorpus);
+    var hasPdfUaId = /pdfuaid:part/i.test(structCorpus);
+    var lang = extractLang(structCorpus);
+    var title = extractTitle(structCorpus);
+    var hasDisplayDocTitle = /\/DisplayDocTitle\s+true\b/.test(structCorpus);
+    var pageCount = countPages(structCorpus);
+
+    var btCount = countMatches(textStreamCorpus, /\bBT\b/g);
+    var tjCount = countMatches(textStreamCorpus, /\b(?:Tj|TJ)\b/g);
+    var imageCount = countMatches(structCorpus, /\/Subtype\s*\/Image\b/g);
+    var hasAltText = /\/Alt\s*(?:\(|<)/.test(structCorpus);
+    var hasOutlines = /\/Outlines\s+\d+\s+\d+\s+R/.test(structCorpus);
+
+    var hasAcroForm = /\/AcroForm\b/.test(structCorpus);
+    var widgetCount = countMatches(structCorpus, /\/Subtype\s*\/Widget\b/g);
+    var hasInteractiveFields = hasAcroForm && widgetCount > 0;
+
+    var isScannedImageOnly = imageCount > 0 && tjCount <= Math.max(2, pageCount) && btCount <= Math.max(2, pageCount * 2);
+    var isFormLike = looksLikeFormDocument(meta, title, textStreamCorpus || structCorpus);
+    var isDeadFormRisk = isFormLike && !hasInteractiveFields;
+
+    var issues = [];
+    var score = 100;
+
+    if (isScannedImageOnly) {
+      issues.push({
+        code: 'SCANNED_IMAGE_ONLY',
+        severity: 'critical',
+        wcagRef: 'WCAG 1.4.5 / ADA Title II',
+        title: 'Scanned image-only PDF (no readable text layer)',
+        remediation: 'Run OCR and rebuild with semantic PDF/UA tags so screen readers and keyboard users can read the content.'
+      });
+      score -= 45;
+    }
+
+    if (!hasStructTreeRoot) {
+      issues.push({
+        code: 'NO_STRUCT_TREE',
+        severity: 'critical',
+        wcagRef: 'WCAG 1.3.1 / PDF/UA 7.1',
+        title: 'Untagged PDF — missing /StructTreeRoot',
+        remediation: 'Add full PDF/UA logical structure tags (headings H1-H6, paragraphs, lists, tables, reading order).'
+      });
+      score -= 40;
+    } else {
+      if (!isMarked) {
+        issues.push({
+          code: 'NOT_MARKED_TRUE',
+          severity: 'serious',
+          wcagRef: 'PDF/UA 7.1',
+          title: 'Catalog missing /MarkInfo /Marked true flag',
+          remediation: 'Set /MarkInfo << /Marked true >> in the document catalog and verify tag tree completeness in veraPDF.'
+        });
+        score -= 18;
+      }
+      if (!hasPdfUaId) {
+        issues.push({
+          code: 'NO_PDFUA_IDENTIFIER',
+          severity: 'moderate',
+          wcagRef: 'PDF/UA 7.1 / ISO 14289-1',
+          title: 'Missing PDF/UA XMP identifier (pdfuaid:part) — full veraPDF validation required',
+          remediation: 'Validate tag semantics, reading order, tables, and alt text with veraPDF and declare pdfuaid:part in XMP metadata.'
+        });
+        score -= 13;
+      }
+    }
+
+    if (!lang) {
+      issues.push({
+        code: 'MISSING_LANG',
+        severity: 'serious',
+        wcagRef: 'WCAG 3.1.1 / PDF/UA 7.2',
+        title: 'Missing document language (/Lang)',
+        remediation: 'Set the primary language attribute (e.g., /Lang (en-US)) on the document catalog so screen readers use the right voice.'
+      });
+      score -= 15;
+    }
+
+    if (!title) {
+      issues.push({
+        code: 'MISSING_TITLE',
+        severity: 'serious',
+        wcagRef: 'WCAG 2.4.2 / PDF/UA 7.1',
+        title: 'Missing document title (/Title / XMP dc:title)',
+        remediation: 'Add a descriptive human-readable document title in PDF metadata and XMP dc:title.'
+      });
+      score -= 12;
+    } else if (!hasDisplayDocTitle) {
+      issues.push({
+        code: 'NO_DISPLAY_DOC_TITLE',
+        severity: 'moderate',
+        wcagRef: 'WCAG 2.4.2 / PDF/UA 7.1',
+        title: 'ViewerPreferences missing /DisplayDocTitle true',
+        remediation: 'Enable DisplayDocTitle in ViewerPreferences so browsers and PDF viewers display the title instead of the filename.'
+      });
+      score -= 5;
+    }
+
+    if (isDeadFormRisk) {
+      issues.push({
+        code: 'NON_FILLABLE_FORM',
+        severity: 'serious',
+        wcagRef: 'WCAG 4.1.2 / ADA Title II',
+        title: 'Non-fillable "dead form" detected (no interactive AcroForm fields)',
+        remediation: 'Convert flat form fields into accessible, keyboard-navigable interactive AcroForm inputs with tooltips (/TU) or an accessible web form.'
+      });
+      score -= 15;
+    }
+
+    if (imageCount > 0 && hasStructTreeRoot && !hasAltText && !hasPdfUaId) {
+      issues.push({
+        code: 'NO_IMAGE_ALT_SIGNAL',
+        severity: 'moderate',
+        wcagRef: 'WCAG 1.1.1 / PDF/UA 7.3',
+        title: 'Images detected without /Alt descriptions (manual check recommended)',
+        remediation: 'Add /Alt text to informative figures or mark decorative graphics as /Artifact.'
+      });
+      score -= 6;
+    }
+
+    if (pageCount >= 8 && !hasOutlines) {
+      issues.push({
+        code: 'NO_BOOKMARKS',
+        severity: 'moderate',
+        wcagRef: 'WCAG 2.4.5',
+        title: 'Long document (' + pageCount + ' pages) has no PDF bookmarks (/Outlines)',
+        remediation: 'Generate PDF outline bookmarks from headings to help keyboard and screen-reader users navigate.'
+      });
+      score -= 4;
+    }
+
+    if (score < 0) score = 0;
+
+    var hasCritical = issues.some(function (i) { return i.severity === 'critical'; });
+    var hasSerious = issues.some(function (i) { return i.severity === 'serious'; });
+    var status = 'pass';
+    if (hasCritical || score < 60) {
+      status = 'fail';
+    } else if (hasSerious || score < 88 || !isMarked || !hasPdfUaId) {
+      status = 'warn';
+    }
+
+    var isTaggedCompliant = hasStructTreeRoot && isMarked && hasPdfUaId && Boolean(lang) && Boolean(title) && !isScannedImageOnly;
+
+    return {
+      ok: true,
+      filename: filename,
+      url: meta.url || '',
+      linkText: meta.linkText || '',
+      sizeBytes: sizeBytes,
+      pdfVersion: pdfVersion,
+      pageCount: pageCount,
+      score: score,
+      status: status,
+      isTaggedCompliant: isTaggedCompliant,
+      checks: {
+        hasStructTreeRoot: hasStructTreeRoot,
+        hasMarkInfo: hasMarkInfo,
+        isMarked: isMarked,
+        hasPdfUaId: hasPdfUaId,
+        lang: lang || null,
+        title: title || null,
+        hasDisplayDocTitle: hasDisplayDocTitle,
+        hasAcroForm: hasAcroForm,
+        widgetCount: widgetCount,
+        hasInteractiveFields: hasInteractiveFields,
+        isScannedImageOnly: isScannedImageOnly,
+        isDeadFormRisk: isDeadFormRisk,
+        isEncrypted: false,
+        imageCount: imageCount,
+        textBlockCount: btCount,
+        textOpCount: tjCount,
+        hasAltText: hasAltText,
+        hasOutlines: hasOutlines
+      },
+      issues: issues,
+      estManualFixCostUsd: status === 'pass' ? 0 : pageCount * 15
+    };
+  }
+
+  var api = {
+    inspectPdfBytes: inspectPdfBytes,
+    decodePdfString: decodePdfString,
+    countPages: countPages
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = api;
+  } else {
+    globalScope.AccessPDFInspector = api;
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+  </script>
+  <script>
+    (function () {
+      'use strict';
+
+      var inspected = [];
+
+      function $(id) { return document.getElementById(id); }
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function trackEvent(path, title) {
+        try {
+          if (window.localStorage && window.localStorage.getItem('skipgc')) return;
+          if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+            window.goatcounter.count({ path: path, title: title || path, event: true });
+          }
+        } catch (_e) {}
+      }
+      function strToBytes(str) {
+        var out = new Uint8Array(str.length);
+        for (var i = 0; i < str.length; i++) out[i] = str.charCodeAt(i) & 0xff;
+        return out;
+      }
+
+      /* Synthetic zero-network sample PDFs reused from /pdf-accessibility-checker/ */
+      function buildFailingSamplePdf() {
+        var content = 'BT /F1 12 Tf 72 720 Td (Clinic Patient Intake Form) Tj 0 -24 Td (Patient Name: ________________________) Tj 0 -20 Td (Date of Birth: _______________) Tj 0 -20 Td (Signature: ________________________) Tj ET';
+        var pdf = [
+          '%PDF-1.7',
+          '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj',
+          '2 0 obj << /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >> endobj',
+          '3 0 obj << /Type /Page /Parent 2 0 R /Contents 5 0 R >> endobj',
+          '4 0 obj << /Type /Page /Parent 2 0 R /Contents 5 0 R >> endobj',
+          '5 0 obj << /Length ' + content.length + ' >>',
+          'stream',
+          content,
+          'endstream',
+          'endobj',
+          '%%EOF'
+        ].join('\n');
+        return strToBytes(pdf);
+      }
+
+      function buildPassingSamplePdf() {
+        var content = 'BT /F1 12 Tf 72 720 Td (Clinic Accessibility Compliance Notice) Tj 0 -20 Td (This document includes semantic structure tags, language, and title metadata.) Tj 0 -20 Td (All sections follow logical screen-reader reading order.) Tj ET';
+        var xmp = '<?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:pdfuaid="http://www.aiim.org/pdfua/ns/id/"><rdf:Description><pdfuaid:part>1</pdfuaid:part><dc:title><rdf:Alt><rdf:li xml:lang="x-default">Clinic Accessibility Compliance Notice</rdf:li></rdf:Alt></dc:title><dc:language><rdf:Bag><rdf:li>en-US</rdf:li></rdf:Bag></dc:language></rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="w"?>';
+        var pdf = [
+          '%PDF-1.7',
+          '1 0 obj << /Type /Catalog /Pages 2 0 R /Lang (en-US) /MarkInfo << /Marked true >> /StructTreeRoot 6 0 R /ViewerPreferences << /DisplayDocTitle true >> /Metadata 7 0 R >> endobj',
+          '2 0 obj << /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >> endobj',
+          '3 0 obj << /Type /Page /Parent 2 0 R /Contents 5 0 R >> endobj',
+          '4 0 obj << /Type /Page /Parent 2 0 R /Contents 5 0 R >> endobj',
+          '5 0 obj << /Length ' + content.length + ' >>',
+          'stream',
+          content,
+          'endstream',
+          'endobj',
+          '6 0 obj << /Type /StructTreeRoot /K [] >> endobj',
+          '7 0 obj << /Type /Metadata /Subtype /XML /Length ' + xmp.length + ' >>',
+          'stream',
+          xmp,
+          'endstream',
+          'endobj',
+          '8 0 obj << /Title (Clinic Accessibility Compliance Notice) /Producer (AccessPDF Sample Builder) >> endobj',
+          '%%EOF'
+        ].join('\n');
+        return strToBytes(pdf);
+      }
+
+      window.AccessPDFSamples = {
+        buildFailingSamplePdf: buildFailingSamplePdf,
+        buildPassingSamplePdf: buildPassingSamplePdf
+      };
+
+      function isBlocked(st) { return st === 'encrypted' || st === 'unreachable'; }
+
+      function renderResults() {
+        $('resultsSection').classList.remove('hidden');
+        var pass = inspected.filter(function (r) { return r.status === 'pass'; }).length;
+        var blockedCount = inspected.filter(function (r) { return isBlocked(r.status); }).length;
+        var failOrWarn = inspected.filter(function (r) { return r.status === 'fail' || r.status === 'warn'; }).length;
+
+        $('sumTotal').textContent = String(inspected.length);
+        $('sumPass').textContent = String(pass);
+        $('sumFail').textContent = String(failOrWarn);
+        $('sumBlocked').textContent = String(blockedCount);
+
+        var list = $('resultsList');
+        list.innerHTML = inspected.map(function (r) {
+          var c = r.checks || {};
+          var st = r.status || 'fail';
+          var blocked = isBlocked(st);
+          var checksHtml = (r.ok && !blocked) ? (
+            '<div class="check-grid">'
+            + '<div class="check-cell ' + (c.hasStructTreeRoot && c.isMarked ? 'ok' : 'bad') + '"><div class="check-k">Structure Tags</div><div class="check-v">' + (c.hasStructTreeRoot ? (c.isMarked ? 'Tagged + Marked' : 'Tagged (Unmarked)') : 'UNTAGGED') + '</div></div>'
+            + '<div class="check-cell ' + (c.lang ? 'ok' : 'bad') + '"><div class="check-k">Language (/Lang)</div><div class="check-v">' + esc(c.lang || 'MISSING') + '</div></div>'
+            + '<div class="check-cell ' + (c.title ? 'ok' : 'bad') + '"><div class="check-k">Document Title</div><div class="check-v">' + esc(c.title ? c.title.slice(0, 42) : 'MISSING') + '</div></div>'
+            + '<div class="check-cell ' + (c.isScannedImageOnly ? 'bad' : 'ok') + '"><div class="check-k">OCR Text Layer</div><div class="check-v">' + (c.isScannedImageOnly ? 'SCANNED IMAGE' : (c.textOpCount + ' text ops')) + '</div></div>'
+            + '<div class="check-cell ' + (c.isDeadFormRisk ? 'warn' : 'ok') + '"><div class="check-k">Form Fillability</div><div class="check-v">' + (c.isDeadFormRisk ? 'DEAD FORM (0 fields)' : (c.hasInteractiveFields ? (c.widgetCount + ' AcroForm fields') : 'Standard Doc')) + '</div></div>'
+            + '<div class="check-cell ' + (c.hasDisplayDocTitle ? 'ok' : 'warn') + '"><div class="check-k">DisplayDocTitle</div><div class="check-v">' + (c.hasDisplayDocTitle ? 'Enabled' : 'Not Set') + '</div></div>'
+            + '<div class="check-cell ' + (c.hasPdfUaId ? 'ok' : 'warn') + '"><div class="check-k">PDF/UA Metadata</div><div class="check-v">' + (c.hasPdfUaId ? 'Declared (XMP)' : 'Not Declared') + '</div></div>'
+            + '<div class="check-cell"><div class="check-k">Document Info</div><div class="check-v">' + esc(r.pageCount) + ' pg &middot; PDF ' + esc(r.pdfVersion) + ' &middot; ' + Math.max(1, Math.round(r.sizeBytes / 1024)) + ' KB</div></div>'
+            + '</div>'
+          ) : '';
+
+          var issuesHtml = (r.issues && r.issues.length)
+            ? '<table class="issue-table"><thead><tr><th>Severity</th><th>Standard</th><th>Finding</th><th>How to Fix</th></tr></thead><tbody>'
+              + r.issues.map(function (iss) {
+                var sc = iss.severity === 'critical' ? 'pill-fail' : 'pill-warn';
+                return '<tr><td><span class="pill ' + sc + '">' + esc(iss.severity.toUpperCase()) + '</span></td><td><strong>' + esc(iss.wcagRef) + '</strong></td><td>' + esc(iss.title) + '</td><td>' + esc(iss.remediation) + '</td></tr>';
+              }).join('') + '</tbody></table>'
+            : '<div style="padding:10px 12px;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:7px;color:#15803D;font-weight:600;">Passed automated structural pre-checks (pair with veraPDF on macOS/Linux &amp; VoiceOver spot-check for full ISO 14289-1 sign-off).</div>';
+
+          var pillText = blocked ? esc(st.toUpperCase()) : (esc(st.toUpperCase()) + ' &middot; ' + esc(r.score) + '/100');
+          var metaLine = blocked
+            ? (Math.max(1, Math.round((r.sizeBytes || 0) / 1024)) + ' KB &middot; Not inspected (' + esc(st) + ')')
+            : (esc(r.pageCount || 0) + ' page(s) &middot; ' + Math.max(1, Math.round((r.sizeBytes || 0) / 1024)) + ' KB');
+
+          return '<article class="pdf-report-card status-' + esc(st) + '">'
+            + '<div class="report-head">'
+            + '<div><div class="report-name">' + esc(r.filename) + '</div><div class="report-meta">' + metaLine + '</div></div>'
+            + '<span class="pill pill-' + esc(st) + '">' + pillText + '</span>'
+            + '</div>'
+            + checksHtml + issuesHtml
+            + '</article>';
+        }).join('');
+      }
+
+      async function handleFiles(fileList) {
+        if (!fileList || !fileList.length) return;
+        trackEvent('accesspdf-pac-mac/file-drop', 'PAC Mac page file inspected');
+        for (var i = 0; i < fileList.length; i++) {
+          var f = fileList[i];
+          var buf = await f.arrayBuffer();
+          var res = await window.AccessPDFInspector.inspectPdfBytes(new Uint8Array(buf), { filename: f.name });
+          inspected.unshift(res);
+        }
+        renderResults();
+      }
+
+      $('sampleFailBtn').addEventListener('click', async function () {
+        trackEvent('accesspdf-pac-mac/sample-fail', 'PAC Mac synthetic failing sample');
+        var res = await window.AccessPDFInspector.inspectPdfBytes(buildFailingSamplePdf(), { filename: 'clinic-patient-intake-form.pdf' });
+        inspected.unshift(res);
+        renderResults();
+      });
+
+      $('samplePassBtn').addEventListener('click', async function () {
+        trackEvent('accesspdf-pac-mac/sample-pass', 'PAC Mac synthetic passing sample');
+        var res = await window.AccessPDFInspector.inspectPdfBytes(buildPassingSamplePdf(), { filename: 'accessible-clinic-notice-pdfua.pdf' });
+        inspected.unshift(res);
+        renderResults();
+      });
+
+      $('clearResultsBtn').addEventListener('click', function () {
+        inspected = [];
+        $('resultsSection').classList.add('hidden');
+      });
+
+      $('pdfFileInput').addEventListener('change', function (e) {
+        var files = Array.from(e.target.files || []);
+        e.target.value = '';
+        handleFiles(files);
+      });
+
+      var dz = $('dropZone');
+      ['dragenter', 'dragover'].forEach(function (ev) {
+        dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.add('drag-over'); });
+      });
+      ['dragleave', 'drop'].forEach(function (ev) {
+        dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.remove('drag-over'); });
+      });
+      dz.addEventListener('drop', function (e) {
+        if (e.dataTransfer && e.dataTransfer.files) handleFiles(e.dataTransfer.files);
+      });
+
+      $('printBtn').addEventListener('click', function () { window.print(); });
+      $('csvBtn').addEventListener('click', function () {
+        if (!inspected.length) return;
+        var rows = [['Filename', 'Status', 'Score', 'Pages', 'Tagged', 'Marked', 'Lang', 'Title', 'Scanned Image', 'Dead Form', 'Issues']];
+        inspected.forEach(function (r) {
+          var c = r.checks || {};
+          var blocked = isBlocked(r.status);
+          rows.push([
+            r.filename, r.status.toUpperCase(), blocked ? '' : r.score, r.pageCount || 0,
+            blocked ? 'Not Inspected' : (c.hasStructTreeRoot ? 'Yes' : 'No'),
+            blocked ? 'Not Inspected' : (c.isMarked ? 'Yes' : 'No'),
+            blocked ? 'Not Inspected' : (c.lang || 'Missing'),
+            blocked ? 'Not Inspected' : (c.title || 'Missing'),
+            blocked ? 'Not Inspected' : (c.isScannedImageOnly ? 'YES' : 'No'),
+            blocked ? 'Not Inspected' : (c.isDeadFormRisk ? 'YES' : 'No'),
+            (r.issues || []).map(function (i) { return i.code + ': ' + i.title; }).join(' | ')
+          ]);
+        });
+        var csv = rows.map(function (row) {
+          return row.map(function (v) {
+            var s = String(v == null ? '' : v);
+            if ((/^[=+\-@]/.test(s) && !/^[+-]?\d+(?:\.\d+)?$/.test(s)) || /^[\t\r]/.test(s)) {
+              s = "'" + s;
+            }
+            return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+          }).join(',');
+        }).join('\r\n');
+        var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'accesspdf-pac-mac-report.csv';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      });
+
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest && e.target.closest('.track-checkout');
+        if (link) {
+          trackEvent('accesspdf-pac-mac/checkout/' + (link.getAttribute('data-plan') || 'whop'), 'PAC Mac checkout click');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

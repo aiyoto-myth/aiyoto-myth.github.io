@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Order Confirmed · samsbench / fix</title>
+<meta name="description" content="Post-checkout confirmation and async kickoff guide for fixed-price Make.com, n8n, WordPress, and API workflow builds on samsbench.com/fix/.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23241A11'/%3E%3Crect x='5' y='5' width='54' height='54' rx='8' fill='%23C9A272'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Impact,Arial Black,sans-serif' font-size='32' font-weight='800' fill='%23241A11'%3ESB%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#C9A272">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script data-goatcounter="https://familyformals.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{
+  --board:#C9A272; --hole:#6E4F2E; --ink:#241A11; --paint:#8A2B1D;
+  --paper:#F4EBDD; --paper-ink:#211A14; --rule:#D8C7AC; --accent:#A23B2A;
+  --tag:#EAD7A6; --tag-ink:#241A11; --tag-edge:#C9B07A;
+  --clipboard:#7A4B25;
+  --ok:#166534; --ok-bg:#DCFCE7; --ok-border:#86EFAC;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--paper-ink);
+  font:17px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px}
+code{background:rgba(36,26,17,.08);padding:1px 6px;border-radius:4px;font-size:.88em;overflow-wrap:anywhere}
+
+/* Pegboard header */
+.board{background-color:var(--board);
+  background-image:radial-gradient(circle,var(--hole) 0 3px,rgba(0,0,0,0) 4px);
+  background-size:30px 30px;background-position:15px 15px;
+  color:var(--ink);padding:24px 0 42px;border-bottom:10px solid var(--clipboard)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.mark{font:800 clamp(40px,7vw,68px)/.92 "Big Shoulders Stencil Display",Impact,sans-serif;
+  letter-spacing:.02em;margin:0;color:var(--ink)}
+.mark a{color:inherit;text-decoration:none}
+.topnav{display:flex;flex-wrap:wrap;gap:8px}
+.topnav a{font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;background:var(--board);
+  padding:5px 12px;border:2px solid var(--ink);border-radius:999px}
+.topnav a:hover{background:var(--ink);color:var(--board)}
+
+.hero{margin-top:26px}
+.confirm-pill{display:inline-flex;align-items:center;gap:8px;background:var(--ok-bg);color:#14532D;
+  border:2px solid var(--ok);border-radius:999px;padding:5px 14px;font-size:14px;font-weight:700;margin-bottom:14px}
+.hero h1{font:800 clamp(38px,6.2vw,60px)/.98 "Big Shoulders Stencil Display",Impact,sans-serif;
+  letter-spacing:.015em;margin:0 0 12px;background:var(--board);display:inline-block;padding:2px 10px 4px 0}
+.lede{font-size:clamp(16.5px,2vw,19.5px);font-weight:600;margin:0;background:var(--board);display:inline-block;padding:4px 10px 4px 0;max-width:780px}
+
+/* Main paper */
+.paper{padding:44px 0 40px}
+.h{font:800 clamp(30px,4.5vw,42px)/1.04 "Big Shoulders Stencil Display",Impact,sans-serif;letter-spacing:.01em;margin:0 0 16px}
+
+.order-card{background:#FCF6E8;border:2px solid var(--tag-edge);border-top:10px solid var(--ok);
+  border-radius:6px 6px 12px 12px;padding:22px 24px;margin-bottom:30px}
+.order-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;
+  padding-bottom:14px;border-bottom:1px dashed var(--tag-edge);margin-bottom:14px}
+.order-tier-name{font:800 28px/1.05 "Big Shoulders Stencil Display",Impact,sans-serif;color:var(--ink);margin:0}
+.order-price-tag{font:800 32px/1 "Big Shoulders Stencil Display",Impact,sans-serif;color:var(--ok)}
+.order-card p{margin:0 0 12px;font-size:15.5px}
+.order-card ul{margin:8px 0 0;padding-left:20px;font-size:15px}
+.order-card li{margin:6px 0}
+
+.cta-panel{background:#EFE3CA;border:2px solid var(--tag-edge);border-radius:12px;padding:22px 24px;margin-bottom:36px}
+.cta-panel h2{margin-top:0;font-size:28px}
+.cta-panel p{margin:0 0 14px;font-size:15.5px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+  font:700 15.5px/1.15 "Instrument Sans",sans-serif;color:#FCFAF5;background:#7C2A1C;
+  border:2px solid #7C2A1C;border-radius:9px;padding:12px 20px;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:#5E1F14;border-color:#5E1F14}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.ok:hover{background:#14532D;border-color:#14532D}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.copy-status{font-size:14px;font-weight:700;color:var(--ok)}
+
+.rules{list-style:none;counter-reset:r;margin:0 0 34px;padding:0}
+.rules li{counter-increment:r;position:relative;padding:16px 0 16px 56px;border-top:2px solid var(--rule)}
+.rules li:last-child{border-bottom:2px solid var(--rule)}
+.rules li::before{content:counter(r);position:absolute;left:0;top:8px;
+  font:800 44px/1 "Big Shoulders Stencil Display",Impact,sans-serif;color:var(--accent)}
+.rules b{display:block;font-size:18px;margin-bottom:3px}
+.rules a{color:var(--accent);font-weight:700}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:30px}
+@media (max-width:700px){.two-col{grid-template-columns:1fr}}
+.box{background:#FCF6E8;border:2px solid var(--tag-edge);border-radius:10px;padding:18px 20px}
+.box h3{font:800 24px/1.05 "Big Shoulders Stencil Display",Impact,sans-serif;margin:0 0 10px}
+.box p{margin:0 0 10px;font-size:14.5px}
+.box ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}
+.box li{margin:5px 0}
+.box a{color:var(--accent);font-weight:700}
+
+.tier-switcher{margin-top:8px;font-size:13.5px;color:#574B3E}
+.tier-switcher a{display:inline-block;margin:4px 4px 0 0;padding:3px 9px;border-radius:999px;
+  border:1.5px solid var(--tag-edge);background:#FCF6E8;color:var(--ink);text-decoration:none;font-weight:700;font-size:13px}
+.tier-switcher a:hover,.tier-switcher a.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+.foot{padding:24px 0 48px;font-size:15px;color:#574B3E;border-top:2px solid var(--rule)}
+.foot a{color:var(--accent);font-weight:700}
+
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  .board{padding:18px 0 34px}
+  .order-card,.cta-panel,.box{padding:16px}
+  .btn-row{flex-direction:column;align-items:stretch}
+  .btn-row .btn{width:100%}
+  .rules li{padding:14px 0 14px 44px}
+  .rules li::before{font-size:36px}
+}
+</style>
+</head>
+<body>
+
+<header class="board">
+  <div class="wrap">
+    <div class="bar">
+      <p class="mark"><a href="/">SAMSBENCH</a></p>
+      <nav class="topnav" aria-label="Site">
+        <a href="/fix/">&larr; Back to /fix/</a>
+        <a href="/">All tools</a>
+        <a href="/refund/">Refunds</a>
+        <a href="/about/">About</a>
+      </nav>
+    </div>
+
+    <div class="hero">
+      <div class="confirm-pill" id="tier-pill">Payment received via Whop &middot; Build slot reserved</div><br>
+      <h1 id="hero-heading">PAYMENT CONFIRMED — ASYNC KICKOFF READY</h1><br>
+      <p class="lede" id="hero-lede">Your Whop receipt is on its way. No Zoom calls or scheduling links needed: Sam will email your checkout address within 1 business day to kick off staging-first delivery.</p>
+    </div>
+  </div>
+</header>
+
+<main class="paper">
+  <div class="wrap">
+    <section class="order-card" aria-labelledby="order-tier-name">
+      <div class="order-head">
+        <h2 class="order-tier-name" id="order-tier-name">Fixed-Price Workflow Build</h2>
+        <div class="order-price-tag" id="order-price">$149&ndash;$599</div>
+      </div>
+      <p id="order-desc">Every fixed-price tier on <code>samsbench.com/fix/</code> includes full source files you own (importable Make.com / n8n JSON blueprints, WordPress/SQL/Docker scripts), a plain-English setup checklist, staging-first verification, a 7-day bug-fix warranty, and our 30-day refund policy.</p>
+      <strong style="font-size:15px;">What to expect in your package:</strong>
+      <ul id="order-deliverables">
+        <li>Complete source package (importable JSON blueprints, code, schema, or config files)</li>
+        <li>Plain-English setup &amp; OAuth / webhook wiring checklist</li>
+        <li>Staging-first verification on test data before live production cutover</li>
+        <li>7-day bug-fix warranty against the agreed spec once wired to your accounts</li>
+      </ul>
+      <div class="tier-switcher" aria-label="View kickoff checklist by tier">
+        Purchased a specific tier? View tailored kickoff notes:
+        <a href="?tier=149" data-tier="149">$149</a>
+        <a href="?tier=229" data-tier="229">$229</a>
+        <a href="?tier=249" data-tier="249">$249</a>
+        <a href="?tier=299" data-tier="299">$299</a>
+        <a href="?tier=349" data-tier="349">$349</a>
+        <a href="?tier=599" data-tier="599">$599</a>
+      </div>
+    </section>
+
+    <section class="cta-panel" aria-labelledby="kickoff-cta-heading">
+      <h2 class="h" id="kickoff-cta-heading">Want to start immediately? Email Sam your kickoff notes</h2>
+      <p>Sam automatically emails your Whop checkout address within <strong>1 business day</strong>. If you want to save a round trip, send your workflow notes or target stack details right now (no Zoom call needed).</p>
+      <div class="btn-row">
+        <a class="btn ok" id="mailto-btn" href="mailto:sam@samsbench.com?subject=Whop%20Order%20Confirmed%20%E2%80%94%20Async%20Kickoff%20Specs" data-gc="fix-thanks/email-click" data-label="primary-mailto">Email sam@samsbench.com &rarr;</a>
+        <button class="btn ghost" id="copy-checklist-btn" type="button">Copy Kickoff Template</button>
+        <a class="btn ghost" href="/fix/" data-gc="fix-thanks/back-fix" data-label="back-to-fix">&larr; Back to /fix/ Demos</a>
+      </div>
+      <p id="copy-status" class="copy-status" role="status" aria-live="polite" style="margin:10px 0 0;"></p>
+    </section>
+
+    <h2 class="h">Exact async handover steps (zero Zoom calls)</h2>
+    <ol class="rules">
+      <li>
+        <b>Receipt &amp; slot locked (right now)</b>
+        Whop sends your payment receipt to your checkout email. Nothing else is required from you today unless you want to send specs ahead of time.
+      </li>
+      <li>
+        <b>Sam emails your checkout address within 1 business day</b>
+        Watch for an email from <code>sam@samsbench.com</code> (check Spam/Promotions if you don't see it). I confirm your exact scope, edge cases, and the minimal staging/sandbox inputs needed.
+      </li>
+      <li>
+        <b>Staging-first build &amp; verification</b>
+        We test against staging or sandbox payloads first (duplicate webhooks, malformed payloads, OAuth/rate-limit guardrails) so live production data is never put at risk. You receive the complete source files and plain-English setup steps.
+      </li>
+      <li>
+        <b>7-day bug-fix warranty + 30-day refund policy</b>
+        Once connected to your live accounts, if anything misfires against the agreed spec within <strong>7 days</strong>, I fix it free. Every purchase is also covered by our straightforward <a href="/refund/">30-day full refund policy</a>.
+      </li>
+    </ol>
+
+    <div class="two-col">
+      <section class="box">
+        <h3>Helpful details to include</h3>
+        <p id="checklist-intro">When you reply to Sam's email (or click the button above), share whichever of these apply:</p>
+        <ul id="kickoff-checklist">
+          <li>The Whop checkout email or order confirmation number</li>
+          <li>Which live demo or custom workflow spec you are matching</li>
+          <li>Your target platform (Make.com, n8n self-hosted/cloud, WordPress staging URL)</li>
+          <li>The top 1&ndash;2 edge cases or failure modes you want verified on staging</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h3>Credential &amp; safety hygiene</h3>
+        <p>Keep your accounts safe during async handover:</p>
+        <ul>
+          <li><strong>Never email raw account passwords.</strong> Use team-member invites, staging logins, or scoped sandbox API tokens instead.</li>
+          <li>For Make.com / n8n builds, you can import the delivered JSON blueprint directly into your own account and connect your own OAuth apps in minutes.</li>
+          <li>Need a refund or scope check? Email <a href="mailto:sam@samsbench.com">sam@samsbench.com</a> anytime &mdash; covered by our <a href="/refund/">30-day refund policy</a>.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    samsbench / fix &middot; <a href="/fix/">Back to Fixed-Price Fixes</a> &middot; <a href="/">All tools</a> &middot; <a href="/refund/">30-Day Refund Policy</a> &middot; <a href="/about/">About</a> &middot; <a href="mailto:sam@samsbench.com" data-gc="fix-thanks/email-click" data-label="footer-email">sam@samsbench.com</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var TIERS = {
+    '149': {
+      price: '$149 USD',
+      name: 'Single Workflow / Rescue Fix',
+      pill: 'Payment received · $149 Single Workflow / Rescue Fix',
+      lede: 'Your $149 Single Workflow / Rescue Fix slot is reserved. No Zoom calls needed — Sam will email your Whop checkout address within 1 business day to confirm your failing module or trigger spec.',
+      desc: 'Covers one focused Make.com, n8n, or API scenario build or broken-flow repair (webhook deduplication, Stripe/form-to-Sheet sync, OAuth fix, or failing module rescue).',
+      deliverables: [
+        'Fixed or newly built single-scenario blueprint/script with full source ownership',
+        'Staging test run showing clean handling of duplicate or malformed payloads',
+        'Plain-English import & OAuth/webhook connection checklist',
+        '7-day bug-fix warranty + 30-day full refund policy'
+      ],
+      checklist: [
+        'Screenshot or short note of the failing module / error message (or desired trigger -> action)',
+        'Platform & plan tier (e.g., Make.com Core/Pro, n8n Cloud/Self-Hosted, or API script)',
+        'Sample anonymized test payload (no real customer passwords or sensitive data)',
+        'Any duplicate-trigger or edge-case behavior you want blocked'
+      ],
+      subject: 'Whop Order ($149 Single Workflow Fix) — Kickoff Notes'
+    },
+    '229': {
+      price: '$229 USD',
+      name: 'Paid Invoice -> Google Review Flow (2 Scenarios)',
+      pill: 'Payment received · $229 Paid Invoice -> Google Review Flow',
+      lede: 'Your $229 QuickBooks Online -> Google Review build is reserved. No Zoom calls needed — Sam will email your checkout address within 1 business day with async handover steps.',
+      desc: 'Two-scenario Make.com flow using native QuickBooks Online modules, Balance === 0 & TotalAmt > 0 partial-deposit/void guard, 180-day customer cooldown Data Store, and business-hours dispatcher.',
+      deliverables: [
+        '2 importable Make.com JSON blueprints (QBO Paid-Invoice Collector + Business-Hours Dispatcher)',
+        '180-day customer cooldown Data Store schema & Google-policy-compliant feedback pulse routing',
+        'Staging verification proving partial deposits/voids never trigger review invites',
+        '7-day bug-fix warranty + 30-day full refund policy'
+      ],
+      checklist: [
+        'Your Google Business Profile review link & desired send window (timezone + business hours)',
+        'Preferred channel(s): Email (Gmail/SMTP/Postmark) and/or SMS (Twilio/OpenPhone)',
+        'Manager escalation email for 1-3 star private feedback alerts',
+        'Whether you want the default 180-day repeat-client cooldown adjusted'
+      ],
+      subject: 'Whop Order ($229 QBO -> Google Review Flow) — Kickoff Notes'
+    },
+    '249': {
+      price: '$249 USD',
+      name: 'Standard Automation Build',
+      pill: 'Payment received · $249 Standard Automation Build',
+      lede: 'Your $249 Standard Automation Build is reserved. No Zoom calls needed — Sam will email your checkout address within 1 business day to begin staging-first delivery.',
+      desc: 'Covers a complete multi-step build: Class Enrolment (Stripe + Gmail + Google Classroom), Shopify -> Lulu POD Option A, or WordPress Contractor Technical Cleanup.',
+      deliverables: [
+        'Complete importable Make.com JSON blueprints or WordPress staging patches/templates',
+        'Deduplication Data Store / idempotency guard & OAuth setup walkthrough',
+        'Staging-first verification log covering replay/edge-case payloads',
+        '7-day bug-fix warranty + 30-day full refund policy'
+      ],
+      checklist: [
+        'Which $249 build you ordered (Class Enrolment, Shopify -> Lulu POD, WP Contractor Cleanup, or custom)',
+        'Staging URL or sandbox account readiness (never send raw passwords by email)',
+        'List of payment links / SKUs / city pages to map during setup',
+        'Any special notifications or edge cases to test before live cutover'
+      ],
+      subject: 'Whop Order ($249 Standard Automation Build) — Kickoff Notes'
+    },
+    '299': {
+      price: '$299 USD',
+      name: 'Multi-Scenario / Full-Stack Phase 1',
+      pill: 'Payment received · $299 Multi-Scenario / Full-Stack Phase 1',
+      lede: 'Your $299 Full-Stack Phase 1 build is reserved. No Zoom calls needed — Sam will email your checkout address within 1 business day with your staging handover checklist.',
+      desc: 'Covers heavier multi-module stacks: Audit Microservice + n8n Speed-to-Lead (Docker/Postgres/SSRF), Gravity Forms + Stripe + CRM Renewal Engine, or POD Option B photo pipeline.',
+      deliverables: [
+        'Full source bundle (docker-compose.yml, SQL schema, SSRF/rate-limit guards, n8n/Make JSON, or WP plugin/export scripts)',
+        'Staging-first verification pass (including dependency map & zero-downtime deployment steps)',
+        'Written ops & rollback guide with zero vendor lock-in',
+        '7-day bug-fix warranty + 30-day full refund policy'
+      ],
+      checklist: [
+        'Which $299 stack you ordered (Audit + Speed-to-Lead VPS, WP Association CRM, POD Option B, or custom)',
+        'Target host details (Ubuntu VPS specs or WordPress staging URL — no plain-text root passwords)',
+        'CRM / Stripe / webhook endpoints to target on staging first',
+        'Any compliance or data-retention constraints (e.g., consent guard, photo purge timing)'
+      ],
+      subject: 'Whop Order ($299 Full-Stack Phase 1) — Kickoff Notes'
+    },
+    '349': {
+      price: '$349 USD',
+      name: 'Home Services n8n Ops Stack — Package A',
+      pill: 'Payment received · $349 Home Services n8n Stack (Pkg A)',
+      lede: 'Your $349 Home Services n8n Package A build is reserved. No Zoom calls needed — Sam will email your checkout address within 1 business day to kick off staging-first setup.',
+      desc: 'Pure n8n Package A inside your own account: <60s missed-call SMS loop, strict consent === true web-lead callback router, STOP opt-out guardrail, and call-summary fan-out.',
+      deliverables: [
+        'Importable pure-n8n JSON workflows (zero third-party SaaS lock-in)',
+        'Strict consent === true & instant STOP opt-out + no-price-invention guardrails',
+        'Sheets + generic webhook CRM adapters with staging test logs',
+        '7-day bug-fix warranty + 30-day full refund policy'
+      ],
+      checklist: [
+        'Your n8n setup (n8n Cloud or self-hosted URL) & Twilio/SMS provider',
+        'Number of service locations & after-hours / timezone rules',
+        'Booking link or intake URL used in the <60s missed-call SMS reply',
+        'Destination for call-summary fan-out (Google Sheet, Slack, or CRM webhook)'
+      ],
+      subject: 'Whop Order ($349 Home Services n8n Pkg A) — Kickoff Notes'
+    },
+    '599': {
+      price: '$599 USD',
+      name: 'Home Services n8n Ops Stack — Full Stack A+B',
+      pill: 'Payment received · $599 Home Services n8n Full Stack (A+B)',
+      lede: 'Your $599 Home Services n8n Full Stack (A+B) build is reserved. No Zoom calls needed — Sam will email your checkout address within 1 business day with the staging-first rollout plan.',
+      desc: 'Complete multi-location n8n ops layer: Package A (<60s missed-call SMS + consent-gated callback router) plus Package B (auto-halting D2/D5/D10 quote drip, 6m/12m maintenance sweeps & Monday call-scoring rollup).',
+      deliverables: [
+        'Full Package A + Package B pure-n8n JSON workflow suite (zero third-party SaaS lock-in)',
+        'Auto-halting D2/D5/D10 quote drip (cancels immediately on reply or booking) + 6m/12m maintenance sweeps',
+        'Monday call-scoring digest + staging verification across all guardrails',
+        '7-day bug-fix warranty + 30-day full refund policy'
+      ],
+      checklist: [
+        'Your n8n environment (Cloud or self-hosted) & Twilio/SMS + email provider',
+        'Locations, trades (HVAC/plumbing/roofing), and business hours / timezones',
+        'CRM or Google Sheet structure for open quotes & completed-job maintenance dates',
+        'Recipients for the Monday call-scoring executive rollup'
+      ],
+      subject: 'Whop Order ($599 Home Services n8n Full A+B) — Kickoff Notes'
+    }
+  };
+
+  var ALIASES = {
+    '149': '149', 'single': '149', 'rescue': '149', 'single-fix': '149', 'fix149': '149',
+    '229': '229', 'qbo': '229', 'quickbooks': '229', 'qbo-review': '229', 'review': '229',
+    '249': '249', 'standard': '249', 'enrolment': '249', 'lulu': '249', 'pod': '249', 'contractor': '249',
+    '299': '299', 'fullstack': '299', 'full-stack': '299', 'phase1': '299', 'audit': '299', 'crm': '299', 'association': '299',
+    '349': '349', 'hs-a': '349', 'pkg-a': '349', 'pkga': '349', 'home-services-a': '349',
+    '599': '599', 'hs-ab': '599', 'full': '599', 'full-ab': '599', 'home-services-ab': '599', 'home-services': '599'
+  };
+
+  function getTierKey() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var raw = (params.get('tier') || params.get('plan') || '').toLowerCase().replace(/^\$/, '').trim();
+      return ALIASES[raw] || '';
+    } catch (_e) {
+      return '';
+    }
+  }
+
+  var tierKey = getTierKey();
+  var cfg = tierKey ? TIERS[tierKey] : null;
+  var currentSubject = cfg ? cfg.subject : 'Whop Order Confirmed (/fix/) — Async Kickoff Notes';
+  var currentChecklist = cfg ? cfg.checklist : [
+    'Whop checkout email / order reference',
+    'Tier purchased ($149 / $229 / $249 / $299 / $349 / $599) and matching demo or custom spec',
+    'Target platform (Make.com, n8n, or WordPress staging URL)',
+    'Top 1-2 edge cases to verify on staging first'
+  ];
+
+  function buildBodyText() {
+    var lines = [
+      'Hi Sam,',
+      '',
+      'I just completed checkout on samsbench.com/fix/' + (cfg ? (' (' + cfg.price + ' — ' + cfg.name + ')') : '') + '.',
+      '',
+      'Async kickoff notes:'
+    ];
+    currentChecklist.forEach(function (item, i) {
+      lines.push((i + 1) + '. ' + item + ': ');
+    });
+    lines.push('', '(Reminder: no raw passwords attached — happy to use staging/sandbox tokens.)');
+    return lines.join('\n');
+  }
+
+  if (cfg) {
+    document.title = 'Order Confirmed (' + cfg.price + ') · samsbench / fix';
+    document.getElementById('tier-pill').textContent = cfg.pill;
+    document.getElementById('hero-heading').textContent = 'ORDER CONFIRMED — ' + cfg.price + ' BUILD RESERVED';
+    document.getElementById('hero-lede').textContent = cfg.lede;
+    document.getElementById('order-tier-name').textContent = cfg.name;
+    document.getElementById('order-price').textContent = cfg.price;
+    document.getElementById('order-desc').textContent = cfg.desc;
+
+    var delivEl = document.getElementById('order-deliverables');
+    delivEl.innerHTML = '';
+    cfg.deliverables.forEach(function (d) {
+      var li = document.createElement('li');
+      li.textContent = d;
+      delivEl.appendChild(li);
+    });
+
+    var checkEl = document.getElementById('kickoff-checklist');
+    checkEl.innerHTML = '';
+    cfg.checklist.forEach(function (c) {
+      var li = document.createElement('li');
+      li.textContent = c;
+      checkEl.appendChild(li);
+    });
+
+    var links = document.querySelectorAll('.tier-switcher a[data-tier]');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute('data-tier') === tierKey) {
+        links[i].classList.add('active');
+        links[i].setAttribute('aria-current', 'page');
+      }
+    }
+  }
+
+  var mailtoBtn = document.getElementById('mailto-btn');
+  mailtoBtn.href = 'mailto:sam@samsbench.com?subject=' + encodeURIComponent(currentSubject) + '&body=' + encodeURIComponent(buildBodyText());
+
+  function copyText(text, onOk) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onOk, fallback);
+    } else {
+      fallback();
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); onOk(); } catch (_e) {}
+      ta.remove();
+    }
+  }
+
+  var copyBtn = document.getElementById('copy-checklist-btn');
+  var copyStatus = document.getElementById('copy-status');
+  copyBtn.addEventListener('click', function () {
+    var payload = 'To: sam@samsbench.com\nSubject: ' + currentSubject + '\n\n' + buildBodyText();
+    copyText(payload, function () {
+      copyStatus.textContent = 'Kickoff template copied — paste into any email to sam@samsbench.com.';
+      setTimeout(function () { copyStatus.textContent = ''; }, 3500);
+    });
+  });
+
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-gc]') : null;
+    if (!el) return;
+    try {
+      if (window.localStorage && window.localStorage.getItem('skipgc')) return;
+      if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+        window.goatcounter.count({
+          path: el.getAttribute('data-gc'),
+          title: el.getAttribute('data-label') || el.textContent.trim(),
+          event: true
+        });
+      }
+    } catch (_e) {}
+  });
+})();
+</script>
+</body>
+</html>

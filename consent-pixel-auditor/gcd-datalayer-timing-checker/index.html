@@ -1,0 +1,1768 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Consent Mode v2 gcd Decoder &amp; dataLayer Timing Checker | ConsentProof</title>
+  <meta name="description" content="Free 100% browser-local Google Consent Mode v2 gcd decoder &amp; dataLayer consent timing checker. Fix 'Tag read consent before a default was set', decode 13l3l3l3l1l1 &amp; 13r3rPr2r5l1, and generate a 1-click &lt;head&gt; fix snippet.">
+  <link rel="canonical" href="https://samsbench.com/consent-pixel-auditor/gcd-datalayer-timing-checker/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23059669'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-size='13' font-weight='900' fill='%23fff'%3ECP%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sam's Bench">
+  <meta property="og:url" content="https://samsbench.com/consent-pixel-auditor/gcd-datalayer-timing-checker/">
+  <meta property="og:title" content="Google Consent Mode v2 gcd Decoder &amp; dataLayer Timing Checker | ConsentProof">
+  <meta property="og:description" content="Debug 'Tag read consent before a default was set' in seconds. Paste gcd (13p3p3p3p5l1, 13l3l3l3l1l1, 13r3rPr2r5l1), gcs, /g/collect URLs, or window.dataLayer JSON to detect race conditions and copy a tailored &lt;head&gt; fix snippet.">
+  <meta property="og:image" content="https://samsbench.com/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Google Consent Mode v2 gcd Decoder &amp; dataLayer Timing Checker | ConsentProof">
+  <meta name="twitter:description" content="100% browser-local Consent Mode v2 gcd/gcs decoder &amp; dataLayer race-condition checker with 1-click &lt;head&gt; fix snippet generator. Zero uploads, zero external JS.">
+  <meta name="twitter:image" content="https://samsbench.com/img/og.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "ConsentProof — Google Consent Mode v2 gcd Decoder & dataLayer Timing Checker",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web, Chrome",
+        "url": "https://samsbench.com/consent-pixel-auditor/gcd-datalayer-timing-checker/",
+        "description": "100% browser-local Google Consent Mode v2 gcd & gcs decoder and dataLayer consent timing checker. Detects 'Tag read consent before a default was set' race conditions and generates a 1-click copyable <head> gtag('consent','default') fix snippet with wait_for_update: 500.",
+        "offers": [
+          { "@type": "Offer", "name": "Free Browser-Local Timing Checker & gcd Decoder", "price": "0", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "ConsentProof Pro Monthly", "price": "29", "priceCurrency": "USD", "url": "https://whop.com/checkout/plan_0o8FohOAnSSHu" },
+          { "@type": "Offer", "name": "ConsentProof Pro Annual", "price": "249", "priceCurrency": "USD", "url": "https://whop.com/checkout/plan_vXSAPfgk4OI4M" },
+          { "@type": "Offer", "name": "Agency Compliance Suite (ConsentProof Pro + AccessPDF Pro)", "price": "45", "priceCurrency": "USD", "url": "https://whop.com/checkout/plan_wAlg1iEr8qSbG" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does Tag Assistant say 'A tag read consent state before a default was set'?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This race condition occurs when Google Tag Manager (gtm.js), gtag('config', ...), or a Google Ads / GA4 tag executes and reads consent state at a lower window.dataLayer index than gtag('consent', 'default', ...), or when no consent default command was pushed at all. In GA4 /g/collect beacons, this typically shows up as gcd=13l3l3l3l1l1 or gcs=G1--."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does gcd=13l3l3l3l1l1 mean in Google Consent Mode v2?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In gcd=13l3l3l3l1l1, all four Consent Mode v2 signal slots (ad_storage, analytics_storage, ad_user_data, and ad_personalization) are encoded as 'l' (default unset and update unset). It means no Consent Mode v2 default had been registered when the GA4 beacon fired, causing lost EEA/UK conversion modeling and remarketing eligibility."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does gcd=13r3rPr2r5l1 mean and is it compliant?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In gcd=13r3rPr2r5l1, all four core signals (ad_storage, analytics_storage, ad_user_data, ad_personalization) carry the letter 'r' (denied by default, then granted via CMP update). Uppercase letters like 'P' and digits like '3' or '2' are delimiter/CMP metadata markers. This indicates a clean, compliant opt-in Consent Mode v2 sequence."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why should my <head> consent default include wait_for_update: 500?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Setting wait_for_update: 500 tells Google tags to wait up to 500 milliseconds for an asynchronous CMP (such as OneTrust, Cookiebot, CookieYes, or Didomi) to read a returning visitor's stored consent cookie and push gtag('consent', 'update', ...) before dispatching the first page_view beacon."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I set gtag('consent','default') inline in <head> or inside GTM Consent Initialization?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Placing the lightweight inline gtag('consent', 'default', ...) snippet at the very top of <head> before your GTM or gtag.js loader guarantees zero race conditions across all tags. If you manage defaults via a GTM CMP template instead, ensure it fires exclusively on the 'Consent Initialization - All Pages' trigger and never on 'Initialization' or 'All Pages'."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --navy: #0B1220;
+      --navy-2: #152238;
+      --ink: #0F172A;
+      --ink-2: #334155;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --emerald: #059669;
+      --emerald-dk: #047857;
+      --emerald-soft: #ECFDF5;
+      --red: #DC2626;
+      --red-soft: #FEF2F2;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --blue: #2563EB;
+      --blue-soft: #EFF6FF;
+      --slate: #334155;
+      --slate-soft: #E2E8F0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+    code, pre, textarea.mono-area {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .topbar {
+      background: var(--navy);
+      color: #F8FAFC;
+      padding: 13px 20px;
+      border-bottom: 2px solid #10B981;
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #10B981, #047857);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .brand-tag {
+      background: #1E293B;
+      color: #34D399;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 13px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #CBD5E1;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: #FFFFFF; }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+    .breadcrumb {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .breadcrumb a {
+      color: var(--emerald-dk);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .hero { margin-bottom: 24px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--emerald-soft);
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 33px;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+    }
+    .lead {
+      margin: 0 0 16px;
+      font-size: 16px;
+      color: var(--ink-2);
+      max-width: 850px;
+    }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .trust-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      letter-spacing: -0.015em;
+    }
+    .sub-copy {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .sample-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .sample-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    textarea.mono-area {
+      width: 100%;
+      min-height: 126px;
+      padding: 12px 14px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink);
+      background: #F8FAFC;
+      resize: vertical;
+    }
+    textarea.mono-area:focus {
+      outline: 2px solid var(--emerald);
+      background: #FFFFFF;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      line-height: 1.25;
+    }
+    .btn-sm { padding: 6px 11px; font-size: 12px; }
+    .btn-primary { background: var(--emerald); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--emerald-dk); }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: #CBD5E1; }
+    .btn-secondary:hover { background: #F1F5F9; }
+    .btn-navy { background: var(--navy); color: #FFFFFF; }
+    .btn-navy:hover { background: var(--navy-2); }
+    .btn-blue { background: var(--blue); color: #FFFFFF; }
+    .btn-blue:hover { background: #1D4ED8; }
+    .btn-preset-active {
+      background: #ECFDF5;
+      color: #065F46;
+      border-color: #10B981;
+    }
+
+    /* Output */
+    .hidden { display: none !important; }
+    .results-box {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .verdict-banner {
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .verdict-race {
+      background: var(--red-soft);
+      border-color: #FCA5A5;
+      border-left: 5px solid var(--red);
+    }
+    .verdict-warn {
+      background: var(--amber-soft);
+      border-color: #FCD34D;
+      border-left: 5px solid var(--amber);
+    }
+    .verdict-pass {
+      background: var(--emerald-soft);
+      border-color: #6EE7B7;
+      border-left: 5px solid var(--emerald);
+    }
+    .verdict-title {
+      font-weight: 800;
+      font-size: 15.5px;
+      margin-bottom: 4px;
+    }
+    .verdict-sub {
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+    .out-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .out-summary { font-size: 13.5px; color: var(--ink); }
+    .out-summary code {
+      background: #F1F5F9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12.5px;
+    }
+
+    /* GCD Strip */
+    .gcd-strip {
+      background: #0F172A;
+      color: #F8FAFC;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+    .gcd-strip-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94A3B8;
+      margin-bottom: 8px;
+    }
+    .gcd-tokens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: stretch;
+    }
+    .gcd-tok {
+      background: #1E293B;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 6px 9px;
+      text-align: center;
+      min-width: 58px;
+    }
+    .gcd-tok.tok-sig { border-color: #10B981; background: #064E3B; }
+    .gcd-tok.tok-warn { border-color: #F59E0B; background: #451A03; }
+    .gcd-tok.tok-blue { border-color: #60A5FA; background: #172554; }
+    .gcd-tok-ch { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 16px; font-weight: 800; color: #FFFFFF; }
+    .gcd-tok-lbl { font-size: 10px; color: #CBD5E1; margin-top: 2px; white-space: nowrap; }
+
+    /* dataLayer Timeline */
+    .timeline-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .timeline-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .timeline-head h3 { margin: 0; font-size: 14.5px; }
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tl-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+    }
+    .tl-row.tl-bad {
+      border-color: #FCA5A5;
+      background: #FEF2F2;
+    }
+    .tl-row.tl-good {
+      border-color: #A7F3D0;
+      background: #ECFDF5;
+    }
+    .tl-idx {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800;
+      color: var(--muted);
+      min-width: 28px;
+    }
+    .tl-body { flex: 1; min-width: 0; }
+    .tl-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--ink-2);
+      word-break: break-word;
+      margin-top: 3px;
+    }
+
+    /* Signals Grid */
+    .signal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .sig-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px;
+    }
+    .sig-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .sig-label {
+      margin-top: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    .sig-meta {
+      margin-top: 5px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .pill-green { background: #DCFCE7; color: #166534; }
+    .pill-red { background: #FEE2E2; color: #991B1B; }
+    .pill-amber { background: #FEF3C7; color: #92400E; }
+    .pill-blue { background: #DBEAFE; color: #1E40AF; }
+    .pill-slate { background: #E2E8F0; color: #334155; }
+
+    /* Flags */
+    .flag-item {
+      border: 1px solid var(--border);
+      border-left: 4px solid #94A3B8;
+      border-radius: 8px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .flag-critical { border-left-color: var(--red); background: var(--red-soft); }
+    .flag-warning { border-left-color: var(--amber); background: var(--amber-soft); }
+    .flag-pass { border-left-color: var(--emerald); background: var(--emerald-soft); }
+    .flag-title { font-weight: 800; margin-bottom: 3px; }
+
+    /* Head Fix Snippet Generator Box */
+    .fix-box {
+      margin-top: 16px;
+      background: #0B1220;
+      color: #F8FAFC;
+      border: 2px solid #10B981;
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .fix-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .fix-head h3 {
+      margin: 0;
+      font-size: 15.5px;
+      color: #FFFFFF;
+    }
+    .fix-meta {
+      font-size: 12.5px;
+      color: #CBD5E1;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .fix-pre {
+      margin: 0;
+      background: #020617;
+      border: 1px solid #1E293B;
+      border-radius: 8px;
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #E2E8F0;
+    }
+    .fix-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Reference Tables */
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    .ref-table th, .ref-table td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .ref-table th {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: #F8FAFC;
+    }
+    .table-wrap { overflow-x: auto; }
+
+    /* Upsell & Pricing */
+    .upsell-banner {
+      margin-top: 18px;
+      background: linear-gradient(135deg, #0B1220, #152238);
+      color: #F8FAFC;
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .upsell-banner h3 { margin: 0 0 4px; font-size: 15.5px; color: #FFFFFF; }
+    .upsell-banner p { margin: 0; font-size: 12.5px; color: #CBD5E1; max-width: 560px; }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .tier-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      background: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tier-pro {
+      background: var(--surface);
+      border: 2px solid var(--emerald);
+      box-shadow: 0 8px 24px rgba(5, 150, 105, 0.08);
+    }
+    .tier-name { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+    .tier-price { font-size: 26px; font-weight: 900; margin-bottom: 4px; }
+    .tier-price span { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .tier-sub { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .tier-list { margin: 0 0 16px; padding-left: 18px; font-size: 13px; color: var(--ink-2); }
+    .tier-list li { margin-bottom: 6px; }
+    .roi-strip {
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .faq-list details {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 15px;
+    }
+    .faq-list summary { font-weight: 700; font-size: 14.5px; cursor: pointer; color: var(--ink); }
+    .faq-list p { margin: 9px 0 0; font-size: 13.5px; color: var(--ink-2); }
+
+    /* Cross-Sell Stack */
+    .stack-card {
+      background: linear-gradient(135deg, #0B1220, #1E293B);
+      color: #F8FAFC;
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .stack-card h2 { margin: 0 0 6px; font-size: 19px; color: #FFFFFF; }
+    .stack-card p { margin: 0; font-size: 13.5px; color: #CBD5E1; max-width: 620px; }
+
+    .disclaimer {
+      margin-top: 24px;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+    .site-footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .site-footer a { color: var(--emerald-dk); font-weight: 600; text-decoration: none; }
+    @media (max-width: 640px) {
+      h1 { font-size: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/consent-pixel-auditor/">
+        <span class="brand-mark">CP</span>
+        ConsentProof
+        <span class="brand-tag">by Sam's Bench</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#checker">Timing Checker</a>
+        <a href="#gcd-guide">Race Condition Guide</a>
+        <a href="#pricing">Pro &amp; Agency Suite</a>
+        <a href="#faq">FAQ</a>
+        <a href="/consent-pixel-auditor/">Full Decoder Hub</a>
+        <a href="/pdf-accessibility-checker/">AccessPDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Sam's Bench</a>
+      <span>/</span>
+      <a href="/consent-pixel-auditor/">ConsentProof Hub</a>
+      <span>/</span>
+      <span>gcd &amp; dataLayer Consent Timing Checker</span>
+    </nav>
+
+    <section class="hero">
+      <div class="eyebrow">100% Browser-Local &bull; Zero Uploads &bull; Zero External JS</div>
+      <h1>Google Consent Mode v2 <code>gcd</code> Decoder &amp; <code>dataLayer</code> Consent Timing Checker</h1>
+      <p class="lead">
+        Fix <strong>&ldquo;Tag read consent before a default was set&rdquo;</strong> in seconds. Paste any <code>gcd</code> string (<code>13p3p3p3p5l1</code>, <code>13l3l3l3l1l1</code>, <code>13r3rPr2r5l1</code>), <code>gcs</code> (<code>G100</code>, <code>G1--</code>), GA4 <code>/g/collect</code> beacon URL, or <code>window.dataLayer</code> JSON to detect timing race conditions and copy a tailored <code>&lt;head&gt;</code> fix snippet with <code>wait_for_update: 500</code>.
+      </p>
+      <div class="trust-row">
+        <span class="trust-pill">Detects Tag-Before-Default Races</span>
+        <span class="trust-pill">Decodes 12-char gcd &amp; Legacy gcs</span>
+        <span class="trust-pill">Generates 1-Click &lt;head&gt; Fix</span>
+        <span class="trust-pill">Local PII Redaction</span>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE TIMING & GCD CHECKER -->
+    <section id="checker" class="card">
+      <h2>Check Consent Timing Race Conditions &amp; Generate <code>&lt;head&gt;</code> Fix</h2>
+      <p class="sub-copy">
+        Paste <code>copy(JSON.stringify(window.dataLayer))</code> from Chrome DevTools Console, a GA4 <code>/g/collect</code> request URL, or a raw <code>gcd</code> / <code>gcs</code> parameter. Supports <code>?gcd=</code>, <code>?gcs=</code>, and local <code>#q=</code> share links. Everything runs locally in your browser.
+      </p>
+
+      <div class="sample-row">
+        <span class="sample-label">One-click presets:</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="presetRaceBtn">1. Timing Race Bug (dataLayer)</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="presetMissingBtn">2. Missing Default (13l3l3l3l1l1)</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="presetCleanBtn">3. Clean CMP Update (13r3rPr2r5l1)</button>
+      </div>
+
+      <textarea id="checkerInput" class="mono-area" placeholder="Paste window.dataLayer JSON array, GA4 /g/collect URL, raw gcd (e.g. 13p3p3p3p5l1, 13l3l3l3l1l1, 13r3rPr2r5l1), or gcs (e.g. G100, G1--)..."></textarea>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="runCheckBtn">Check Timing &amp; Decode Locally</button>
+        <button type="button" class="btn btn-secondary" id="clearCheckBtn">Clear</button>
+      </div>
+
+      <div id="checkerOutput" class="results-box hidden">
+        <!-- Race / Timing Verdict Banner -->
+        <div id="verdictBanner" class="verdict-banner">
+          <div>
+            <div id="verdictTitle" class="verdict-title"></div>
+            <div id="verdictSub" class="verdict-sub"></div>
+          </div>
+          <div id="verdictBadge"></div>
+        </div>
+
+        <div class="out-toolbar">
+          <div id="checkerSummaryLine" class="out-summary"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn btn-secondary btn-sm" id="copySummaryBtn">Copy Diagnostic Summary</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="copyShareLinkBtn">Copy Share Link (#q=)</button>
+            <span id="copyActionMsg" style="font-size:12px;font-weight:700;color:var(--emerald-dk);"></span>
+          </div>
+        </div>
+
+        <!-- GCD Character Anatomy Strip -->
+        <div id="gcdBreakdown" class="gcd-strip hidden"></div>
+
+        <!-- dataLayer Execution Timeline -->
+        <div id="dlTimelineWrap" class="timeline-box hidden">
+          <div class="timeline-head">
+            <h3><code>window.dataLayer</code> Execution Order Timeline</h3>
+            <span id="dlTimelineBadge"></span>
+          </div>
+          <div id="dlTimelineList" class="timeline-list"></div>
+        </div>
+
+        <!-- 4 Consent Mode v2 Signals -->
+        <div id="checkerSignalsGrid" class="signal-grid"></div>
+
+        <!-- Detailed Findings -->
+        <div id="checkerFlags"></div>
+
+        <!-- 1-Click Copyable <head> Fix Snippet -->
+        <div id="fixSnippetBox" class="fix-box">
+          <div class="fix-head">
+            <h3 id="fixBoxTitle">Tailored <code>&lt;head&gt;</code> Fix Snippet (<code>gtag('consent', 'default')</code> + <code>wait_for_update: 500</code>)</h3>
+            <div class="fix-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="copyFixBtn">Copy &lt;head&gt; Fix Snippet</button>
+              <span id="copyFixMsg" style="font-size:12px;font-weight:700;color:#34D399;"></span>
+            </div>
+          </div>
+          <div id="fixBoxMeta" class="fix-meta"></div>
+          <pre class="fix-pre"><code id="fixSnippetCode"></code></pre>
+        </div>
+
+        <!-- Dynamic Pro Upsell Banner -->
+        <div id="proUpsellBanner" class="upsell-banner">
+          <div>
+            <h3 id="proUpsellTitle">Verify Your Fix Live Across Pre-Consent, Reject All &amp; Accept All</h3>
+            <p id="proUpsellDesc">After deploying the <code>&lt;head&gt;</code> snippet, use ConsentProof Pro in Chrome Side Panel to capture 3-State Evidence Diffs, HttpOnly cookies, and white-label client PDF reports.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn btn-primary btn-sm" href="https://whop.com/checkout/plan_0o8FohOAnSSHu" target="_blank" rel="noopener noreferrer">Pro ($29/mo)</a>
+            <a class="btn btn-secondary btn-sm" href="https://whop.com/checkout/plan_vXSAPfgk4OI4M" target="_blank" rel="noopener noreferrer">Annual ($249/yr)</a>
+            <a class="btn btn-blue btn-sm" href="https://whop.com/checkout/plan_wAlg1iEr8qSbG" target="_blank" rel="noopener noreferrer">Agency Suite ($45/mo)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO DIAGNOSE & FIX RACE CONDITIONS -->
+    <section id="gcd-guide" class="card">
+      <h2>How &ldquo;Tag Read Consent Before a Default Was Set&rdquo; Shows Up in <code>gcd</code> &amp; <code>dataLayer</code></h2>
+      <p class="sub-copy">
+        Google Tag Assistant warns <em>&ldquo;A tag read consent state before a default was set&rdquo;</em> whenever GTM or <code>gtag.js</code> initializes before <code>gtag('consent', 'default', ...)</code> enters <code>window.dataLayer</code>. Match your beacon or <code>dataLayer</code> pattern below:
+      </p>
+
+      <div class="table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Observed Pattern</th>
+              <th>What Actually Happened</th>
+              <th>Severity</th>
+              <th>Required Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>dataLayer</code>: <code>gtm.js</code> or <code>gtag('config')</code> at index #0/#1, <code>consent default</code> at #2+</td>
+              <td>Race condition: Google tags read empty consent before your CMP or tag pushed defaults.</td>
+              <td><span class="pill pill-red">RACE BUG</span></td>
+              <td>Move inline <code>gtag('consent','default',...)</code> above GTM/<code>gtag.js</code> in <code>&lt;head&gt;</code> or use GTM's <strong>Consent Initialization</strong> trigger.</td>
+            </tr>
+            <tr>
+              <td><code>gcd=13l3l3l3l1l1</code> or <code>gcs=G1--</code></td>
+              <td>All four v2 signals are <code>l</code> (unset). No default was registered before GA4 fired.</td>
+              <td><span class="pill pill-red">MISSING DEFAULT</span></td>
+              <td>Deploy the 4-key <code>&lt;head&gt;</code> default snippet with <code>wait_for_update: 500</code> before GTM loads.</td>
+            </tr>
+            <tr>
+              <td><code>gcd=13p3p3l3l5l1</code></td>
+              <td>Partial v1 setup: <code>ad_storage</code> &amp; <code>analytics_storage</code> defaulted, but <code>ad_user_data</code> &amp; <code>ad_personalization</code> are missing (<code>l</code>).</td>
+              <td><span class="pill pill-amber">INCOMPLETE V2</span></td>
+              <td>Add <code>ad_user_data: 'denied'</code> and <code>ad_personalization: 'denied'</code> to both default and CMP update calls.</td>
+            </tr>
+            <tr>
+              <td><code>gcd=13m3m3m3m5l1</code> or <code>13n3n3n3n5l1</code></td>
+              <td>CMP fired <code>consent update</code> (<code>m</code>=denied, <code>n</code>=granted) without a prior <code>consent default</code>.</td>
+              <td><span class="pill pill-amber">UPDATE BEFORE DEFAULT</span></td>
+              <td>Register initial defaults in <code>&lt;head&gt;</code> so early tags wait instead of firing with unset state.</td>
+            </tr>
+            <tr>
+              <td><code>gcd=13p3p3p3p5l1</code></td>
+              <td>All 4 v2 signals are <code>p</code> (denied by default, awaiting user CMP choice).</td>
+              <td><span class="pill pill-blue">CLEAN PRE-CONSENT</span></td>
+              <td>Compliant EEA/UK pre-consent state. Verify CMP updates to <code>q</code> on Reject All and <code>r</code> on Accept All.</td>
+            </tr>
+            <tr>
+              <td><code>gcd=13r3rPr2r5l1</code></td>
+              <td>All 4 v2 signals are <code>r</code> (denied by default &rarr; granted on CMP opt-in).</td>
+              <td><span class="pill pill-green">CLEAN CMP UPDATE</span></td>
+              <td>Compliant post-opt-in state with zero timing race.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PRICING & CONVERSION CTAS -->
+    <section id="pricing" class="card">
+      <h2>Upgrade Single-Snippet Debugging to Full Client Consent Evidence</h2>
+      <p class="sub-copy">
+        Fixing a <code>dataLayer</code> race is step one. Prove to PPC clients and legal teams that tags stay blocked Pre-Consent, stay blocked after Reject All, and fire cleanly after Accept All with the ConsentProof Chrome Side Panel extension.
+      </p>
+
+      <div class="compare-grid">
+        <div class="tier-card">
+          <div>
+            <div class="tier-name">Free Web Tools &amp; Extension</div>
+            <div class="tier-price">$0 <span>/ forever</span></div>
+            <div class="tier-sub">Instant browser-local debugging for PPC &amp; GTM engineers.</div>
+            <ul class="tier-list">
+              <li><code>gcd</code> / <code>gcs</code> decoder &amp; <code>dataLayer</code> timing checker</li>
+              <li>1-click tailored <code>&lt;head&gt;</code> fix snippet generator</li>
+              <li>Full <a href="/consent-pixel-auditor/">ConsentProof Web Decoder Hub</a> (cookie whitelist + PII redaction)</li>
+              <li>Single-page live audits inside Chrome Side Panel</li>
+            </ul>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <a class="btn btn-navy btn-sm" href="/consent-pixel-auditor/">Open Full ConsentProof Hub</a>
+          </div>
+        </div>
+
+        <div class="tier-card tier-pro">
+          <div>
+            <div class="tier-name">ConsentProof Pro</div>
+            <div class="tier-price">$29 <span>/ mo &bull; or $249/yr</span></div>
+            <div class="roi-strip">Save $99/yr on Annual &bull; Bill clients $250&ndash;$500/audit &bull; 30-day refund</div>
+            <ul class="tier-list">
+              <li><strong>3-State Evidence Diff Matrix:</strong> Pre-Consent &rarr; Reject All &rarr; Accept All per signal &amp; pixel</li>
+              <li><strong>HttpOnly / SameSite Cookie Audit:</strong> Catch non-essential cookies leaking before opt-in</li>
+              <li><strong>White-Label Client PDF / HTML Reports:</strong> Agency branding &amp; full Evidence CSV</li>
+              <li><strong>Multi-Page Funnel Recorder:</strong> Track <code>gclid</code>, <code>fbclid</code>, <code>utm_*</code> &amp; GA4 events</li>
+            </ul>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <a class="btn btn-primary btn-sm" href="https://whop.com/checkout/plan_0o8FohOAnSSHu" target="_blank" rel="noopener noreferrer">Get Pro ($29/mo)</a>
+            <a class="btn btn-secondary btn-sm" href="https://whop.com/checkout/plan_vXSAPfgk4OI4M" target="_blank" rel="noopener noreferrer">Annual ($249/yr)</a>
+          </div>
+        </div>
+
+        <div class="tier-card">
+          <div>
+            <div class="tier-name">Agency Compliance Suite</div>
+            <div class="tier-price">$45 <span>/ mo</span></div>
+            <div class="roi-strip">Includes ConsentProof Pro + AccessPDF Pro (Save $13/mo)</div>
+            <div class="tier-sub">Complete privacy + ADA/WCAG compliance toolkit for agencies.</div>
+            <ul class="tier-list">
+              <li><strong>ConsentProof Pro</strong> — full Consent Mode v2, pixel &amp; 3-state client auditor</li>
+              <li><strong>AccessPDF Pro</strong> — browser-local PDF/UA &amp; ADA Title II accessibility auditor</li>
+              <li>White-label client reports across both tools</li>
+              <li>Instant email activation in Chrome Side Panel</li>
+            </ul>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <a class="btn btn-blue btn-sm" href="https://whop.com/checkout/plan_wAlg1iEr8qSbG" target="_blank" rel="noopener noreferrer">Get Agency Suite ($45/mo)</a>
+            <a class="btn btn-secondary btn-sm" href="/pdf-accessibility-checker/">Try Free AccessPDF Checker &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="card">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>Why does Tag Assistant say &ldquo;A tag read consent state before a default was set&rdquo;?</summary>
+          <p>This race condition happens when GTM (<code>gtm.js</code>), <code>gtag('config', ...)</code>, or a Google Ads / GA4 tag executes at a lower <code>window.dataLayer</code> index than <code>gtag('consent', 'default', ...)</code>, or when no default command exists at all. In GA4 <code>/g/collect</code> beacons, this typically shows up as <code>gcd=13l3l3l3l1l1</code> or <code>gcs=G1--</code>.</p>
+        </details>
+        <details>
+          <summary>What does <code>gcd=13l3l3l3l1l1</code> mean in Google Consent Mode v2?</summary>
+          <p>In <code>13l3l3l3l1l1</code>, all four Consent Mode v2 signal positions (<code>ad_storage</code>, <code>analytics_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>) are encoded as <code>l</code> (default unset and update unset). That means GA4 fired without any Consent Mode v2 default registered, breaking EEA/UK conversion modeling and remarketing audiences.</p>
+        </details>
+        <details>
+          <summary>What does <code>gcd=13r3rPr2r5l1</code> mean and is it compliant?</summary>
+          <p>In <code>13r3rPr2r5l1</code>, all four core signals are encoded as <code>r</code> (denied by default &rarr; granted on CMP update). Characters such as <code>P</code>, <code>3</code>, and <code>2</code> sit in delimiter/metadata slots. This indicates a properly ordered Consent Mode v2 opt-in flow with zero timing race.</p>
+        </details>
+        <details>
+          <summary>Why should my <code>&lt;head&gt;</code> consent default include <code>wait_for_update: 500</code>?</summary>
+          <p><code>wait_for_update: 500</code> instructs Google tags to pause up to 500 ms before firing the initial <code>page_view</code> so an asynchronous CMP (OneTrust, Cookiebot, CookieYes, Didomi, Complianz) has time to read a returning visitor's consent cookie and emit <code>gtag('consent', 'update', ...)</code>.</p>
+        </details>
+        <details>
+          <summary>Should I set <code>gtag('consent', 'default')</code> inline in <code>&lt;head&gt;</code> or in GTM Consent Initialization?</summary>
+          <p>Placing the inline <code>gtag('consent', 'default', ...)</code> script at the very top of <code>&lt;head&gt;</code> before GTM or <code>gtag.js</code> guarantees defaults are always pushed at <code>dataLayer</code> index <code>#0</code>. If you rely on a GTM CMP community template instead, assign it strictly to the <strong>Consent Initialization &ndash; All Pages</strong> trigger (never <em>Initialization</em> or <em>All Pages</em>).</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CROSS-SELL STACK -->
+    <section class="stack-card">
+      <div>
+        <h2>Need Cookie Whitelist Auditing or PDF/UA Accessibility Checks?</h2>
+        <p>Use the full <a href="/consent-pixel-auditor/" style="color:#34D399;font-weight:700;">ConsentProof Web Decoder Hub</a> for cookie classification &amp; 3-state audits, or pair it with <strong>AccessPDF</strong> for ADA Title II &amp; WCAG PDF checks. Get both Pro extensions together in the <strong>Agency Compliance Suite ($45/mo)</strong>.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="https://whop.com/checkout/plan_wAlg1iEr8qSbG" target="_blank" rel="noopener noreferrer">Get Agency Suite ($45/mo)</a>
+        <a class="btn btn-secondary" href="/pdf-accessibility-checker/">Open AccessPDF Checker &rarr;</a>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Important Disclaimer:</strong> Automated technical pre-check only &mdash; not legal advice or a formal GDPR/DMA/CCPA compliance certification. All decoding and <code>dataLayer</code> analysis runs 100% locally in your browser with zero external JavaScript.
+    </div>
+
+    <footer class="site-footer">
+      Built by <a href="/">Sam's Bench</a> &bull; <a href="/consent-pixel-auditor/">ConsentProof Hub</a> &bull; <a href="/pdf-accessibility-checker/">AccessPDF Checker</a> &bull; <a href="/refund/">30-Day Refunds</a> &bull; <a href="/consent-pixel-auditor/#privacy">Privacy Policy</a>
+    </footer>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var CORE_V2 = ['ad_storage', 'analytics_storage', 'ad_user_data', 'ad_personalization'];
+    var GCD_MAP = {
+      l: { status: 'not_set', def: 'unset', upd: 'unset', label: 'Not set (default & update absent)' },
+      p: { status: 'denied', def: 'denied', upd: 'unset', label: 'Denied by default' },
+      q: { status: 'denied', def: 'denied', upd: 'denied', label: 'Denied by default, denied on update' },
+      r: { status: 'granted', def: 'denied', upd: 'granted', label: 'Denied by default \u2192 Granted on update' },
+      t: { status: 'granted', def: 'granted', upd: 'unset', label: 'Granted by default' },
+      u: { status: 'denied', def: 'granted', upd: 'denied', label: 'Granted by default \u2192 Denied on update' },
+      v: { status: 'granted', def: 'granted', upd: 'granted', label: 'Granted by default, granted on update' },
+      m: { status: 'denied', def: 'unset', upd: 'denied', label: 'Denied on update (no default)' },
+      n: { status: 'granted', def: 'unset', upd: 'granted', label: 'Granted on update (no default)' },
+      e: { status: 'granted', def: 'unset', upd: 'granted', label: 'Granted (implicit/legacy)' }
+    };
+
+    var PRESETS = {
+      timing_race: JSON.stringify([
+        { 'gtm.start': 1766740200000, event: 'gtm.js' },
+        ['config', 'G-DEMO1234'],
+        { event: 'page_view', page_location: 'https://shop.example.com/checkout' },
+        ['consent', 'default', { ad_storage: 'denied', analytics_storage: 'denied' }]
+      ], null, 2),
+      missing_default: 'https://www.google-analytics.com/g/collect?v=2&tid=G-DEMO1234&en=page_view&gcs=G1--&gcd=13l3l3l3l1l1',
+      clean_cmp_update: 'https://www.google-analytics.com/g/collect?v=2&tid=G-DEMO1234&en=page_view&gcs=G111&gcd=13r3rPr2r5l1'
+    };
+
+    function esc(s) {
+      return String(s === null || s === undefined ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function signalPill(sig) {
+      var st = String((sig && sig.status) || 'not_set').toLowerCase();
+      var def = String((sig && sig.def) || 'unset').toLowerCase();
+      var upd = String((sig && sig.upd) || 'unset').toLowerCase();
+      if (st === 'granted') {
+        if (def === 'granted') {
+          return '<span class="pill pill-red">GRANTED (BY DEFAULT)</span>';
+        }
+        if (def === 'denied' && upd === 'granted') {
+          return '<span class="pill pill-green">GRANTED (OPT-IN)</span>';
+        }
+        if (def === 'unset') {
+          return '<span class="pill pill-amber">GRANTED (NO DEFAULT)</span>';
+        }
+        return '<span class="pill pill-green">GRANTED</span>';
+      }
+      if (st === 'denied') {
+        if (def === 'granted') {
+          return '<span class="pill pill-amber">DENIED (DEFAULT WAS GRANTED)</span>';
+        }
+        if (def === 'unset' && upd === 'denied') {
+          return '<span class="pill pill-amber">DENIED (NO DEFAULT)</span>';
+        }
+        return '<span class="pill pill-blue">DENIED (COMPLIANT)</span>';
+      }
+      return '<span class="pill pill-amber">' + esc(st.toUpperCase()) + '</span>';
+    }
+
+    function decodeGcs(raw) {
+      var m = /(?:^|[^A-Za-z0-9_])(G1([01-])([01-]))(?=$|[^A-Za-z0-9_-])/i.exec(raw);
+      if (!m) return null;
+      function mapD(c) { return c === '1' ? 'granted' : (c === '0' ? 'denied' : 'not_set'); }
+      return { raw: m[1].toUpperCase(), ad_storage: mapD(m[2]), analytics_storage: mapD(m[3]) };
+    }
+
+    function decodeGcd(raw) {
+      var m = /(?:^|[^A-Za-z0-9_])(\d{2})([a-z])([0-9A-Z])([a-z])([0-9A-Z])([a-z])([0-9A-Z])([a-z])(\d+[a-z0-9]*)(?=$|[^A-Za-z0-9_])/i.exec(raw);
+      if (!m) return null;
+      var full = m[1] + m[2] + m[3] + m[4] + m[5] + m[6] + m[7] + m[8] + m[9];
+      var letters = [m[2].toLowerCase(), m[4].toLowerCase(), m[6].toLowerCase(), m[8].toLowerCase()];
+      var sigs = {};
+      for (var i = 0; i < 4; i++) {
+        var ch = letters[i];
+        sigs[CORE_V2[i]] = Object.assign({ code: ch }, GCD_MAP[ch] || { status: 'unknown', def: 'unknown', upd: 'unknown', label: 'Unknown code' });
+      }
+      return {
+        raw: full,
+        parts: {
+          prefix: m[1],
+          c1: m[2], d1: m[3],
+          c2: m[4], d2: m[5],
+          c3: m[6], d3: m[7],
+          c4: m[8], trailer: m[9]
+        },
+        signals: sigs
+      };
+    }
+
+    function extractBeaconContext(raw) {
+      var ctx = {};
+      var tid = /(?:[?&]|\b)tid=([A-Za-z0-9_-]+)/i.exec(raw);
+      if (tid) ctx.tid = tid[1];
+      var en = /(?:[?&]|\b)en=([A-Za-z0-9_.-]+)/i.exec(raw);
+      if (en) ctx.en = en[1];
+      var np = /(?:[?&]|\b)np=([01])(?=$|[&\s])/i.exec(raw);
+      if (np) ctx.np = np[1];
+      return ctx;
+    }
+
+    function safeDecodePerToken(str) {
+      return String(str || '').replace(/[^&\s]+/g, function (tok) {
+        var cur = tok;
+        for (var p = 0; p < 3; p++) {
+          try {
+            var next = decodeURIComponent(cur);
+            if (next === cur) break;
+            cur = next;
+          } catch (_e) {
+            break;
+          }
+        }
+        return cur;
+      });
+    }
+
+    function redactPiiString(str) {
+      return String(str || '')
+        .replace(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi, '[REDACTED_EMAIL]')
+        .replace(/(?:\+?1[\s.-]?)?\(\d{3}\)[\s.-]?\d{3}[\s.-]?\d{4}|\b\d{3}-\d{3}-\d{4}\b/g, '[REDACTED_PHONE]');
+    }
+
+    function buildHeadFixSnippet(analysis) {
+      var missing = analysis.missingKeys || [];
+      var overPerm = analysis.overPermissiveKeys || [];
+      var missingMap = {};
+      var overMap = {};
+      missing.forEach(function (k) { missingMap[k] = true; });
+      overPerm.forEach(function (k) { overMap[k] = true; });
+
+      var headerComment;
+      if (analysis.raceDetected && missing.length > 0) {
+        headerComment = '<!-- ConsentProof Fix: Place at VERY TOP of <head> BEFORE GTM / gtag.js. Fixes timing race & adds missing keys: ' + missing.join(', ') + ' -->';
+      } else if (analysis.raceDetected) {
+        headerComment = '<!-- ConsentProof Fix: Place at VERY TOP of <head> BEFORE GTM / gtag.js so tags never read consent before default -->';
+      } else if (missing.length > 0) {
+        headerComment = '<!-- ConsentProof Fix: Adds missing Consent Mode v2 keys (' + missing.join(', ') + ') before GTM / gtag.js -->';
+      } else if (overPerm.length > 0) {
+        headerComment = '<!-- ConsentProof Fix: Switches pre-consent default from granted to denied for EEA/UK compliance (' + overPerm.join(', ') + ') -->';
+      } else {
+        headerComment = '<!-- Verified Clean Baseline: Place at VERY TOP of <head> BEFORE GTM / gtag.js -->';
+      }
+
+      var signalLines = CORE_V2.map(function (k) {
+        var note = '';
+        if (missingMap[k]) note = ' // <-- MISSING default detected';
+        else if (overMap[k]) note = ' // <-- WAS granted by default';
+        return "    '" + k + "': 'denied'," + note;
+      });
+
+      var lines = [
+        headerComment,
+        '<script>',
+        '  window.dataLayer = window.dataLayer || [];',
+        '  function gtag(){dataLayer.push(arguments);}',
+        "  gtag('consent', 'default', {",
+        signalLines[0],
+        signalLines[1],
+        signalLines[2],
+        signalLines[3],
+        "    'wait_for_update': 500",
+        '  });',
+        "  gtag('set', 'ads_data_redaction', true);",
+        '<' + '/script>',
+        '<!-- Load GTM (gtm.js) or Google Tag (gtag.js) AFTER this block -->'
+      ];
+      return lines.join('\n');
+    }
+
+    function analyzeInput(rawInput) {
+      var raw = String(rawInput || '').trim();
+      var gcs = decodeGcs(raw);
+      var gcd = decodeGcd(raw);
+      var beaconCtx = extractBeaconContext(raw);
+      var flags = [];
+      var dlTimeline = [];
+      var raceDetected = false;
+      var raceReasons = [];
+      var waitForUpdateFound = null;
+
+      var signals = {
+        ad_storage: { status: 'not_set', def: 'unset', upd: 'unset', code: '', label: 'Not set', src: 'none' },
+        analytics_storage: { status: 'not_set', def: 'unset', upd: 'unset', code: '', label: 'Not set', src: 'none' },
+        ad_user_data: { status: 'not_set', def: 'unset', upd: 'unset', code: '', label: 'Not set', src: 'none' },
+        ad_personalization: { status: 'not_set', def: 'unset', upd: 'unset', code: '', label: 'Not set', src: 'none' }
+      };
+
+      if (gcd) {
+        CORE_V2.forEach(function (k) {
+          signals[k] = {
+            status: gcd.signals[k].status,
+            def: gcd.signals[k].def,
+            upd: gcd.signals[k].upd,
+            code: gcd.signals[k].code,
+            label: gcd.signals[k].label,
+            src: 'gcd'
+          };
+        });
+      }
+      if (!gcd && gcs) {
+        signals.ad_storage = { status: gcs.ad_storage, def: 'unknown', upd: 'unknown', code: '', label: 'From legacy gcs (' + gcs.raw + ')', src: 'gcs' };
+        signals.analytics_storage = { status: gcs.analytics_storage, def: 'unknown', upd: 'unknown', code: '', label: 'From legacy gcs (' + gcs.raw + ')', src: 'gcs' };
+      }
+
+      /* Cross-check gcs vs gcd when BOTH are present */
+      if (gcd && gcs) {
+        var conflicts = [];
+        if (gcs.ad_storage !== 'not_set' && gcd.signals.ad_storage.status !== 'not_set' && gcs.ad_storage !== gcd.signals.ad_storage.status) {
+          conflicts.push('ad_storage: gcs=' + gcs.raw + ' says ' + gcs.ad_storage + ' but gcd=' + gcd.raw + ' (' + gcd.signals.ad_storage.code + ') says ' + gcd.signals.ad_storage.status);
+        }
+        if (gcs.analytics_storage !== 'not_set' && gcd.signals.analytics_storage.status !== 'not_set' && gcs.analytics_storage !== gcd.signals.analytics_storage.status) {
+          conflicts.push('analytics_storage: gcs=' + gcs.raw + ' says ' + gcs.analytics_storage + ' but gcd=' + gcd.raw + ' (' + gcd.signals.analytics_storage.code + ') says ' + gcd.signals.analytics_storage.status);
+        }
+        if (conflicts.length > 0) {
+          raceDetected = true;
+          raceReasons.push('gcs vs gcd contradiction');
+          flags.push({
+            level: 'critical',
+            title: 'Contradiction between gcs (' + gcs.raw + ') and gcd (' + gcd.raw + ')',
+            body: conflicts.join('; ') + '. Check for duplicate GTM/gtag containers or race conditions overwriting consent state.'
+          });
+        }
+      }
+
+      /* JSON dataLayer parsing & execution timeline */
+      var dlParsed = null;
+      if (raw && (raw[0] === '[' || raw[0] === '{')) {
+        try {
+          dlParsed = JSON.parse(raw);
+        } catch (_e) {
+          flags.push({
+            level: 'warning',
+            title: 'Invalid JSON input — could not parse window.dataLayer dump',
+            body: 'Input starts with "' + raw[0] + '" but failed JSON.parse(). Paste the output of JSON.stringify(window.dataLayer).'
+          });
+        }
+      }
+
+      if (Array.isArray(dlParsed)) {
+        var firstDef = -1;
+        var firstUpd = -1;
+        var firstTagFire = -1;
+        var firstTagLabel = '';
+        var earlyFires = [];
+
+        dlParsed.forEach(function (entry, idx) {
+          if (!entry || typeof entry !== 'object') return;
+          var cmd = Array.isArray(entry) ? entry[0] : entry['0'];
+          var act = Array.isArray(entry) ? entry[1] : entry['1'];
+          var obj = Array.isArray(entry) ? entry[2] : entry['2'];
+
+          var kind = 'other';
+          var badge = 'EVENT';
+          var desc = '';
+
+          if (cmd === 'consent' && act === 'default' && obj && typeof obj === 'object') {
+            kind = 'consent_default';
+            badge = 'CONSENT DEFAULT';
+            if (firstDef === -1) firstDef = idx;
+            if (typeof obj.wait_for_update === 'number') waitForUpdateFound = obj.wait_for_update;
+            var setKeys = [];
+            CORE_V2.forEach(function (k) {
+              if (obj[k] === 'granted' || obj[k] === 'denied') {
+                setKeys.push(k + '=' + obj[k]);
+                signals[k].def = obj[k];
+                if (signals[k].upd === 'unset') signals[k].status = obj[k];
+                signals[k].src = 'dataLayer';
+                signals[k].label = 'default: ' + signals[k].def + (signals[k].upd !== 'unset' ? (' \u2192 update: ' + signals[k].upd) : '');
+              }
+            });
+            desc = "gtag('consent', 'default', { " + (setKeys.join(', ') || 'no v2 keys') + (typeof obj.wait_for_update === 'number' ? (', wait_for_update: ' + obj.wait_for_update) : '') + ' })';
+          } else if (cmd === 'consent' && act === 'update' && obj && typeof obj === 'object') {
+            kind = 'consent_update';
+            badge = 'CONSENT UPDATE';
+            if (firstUpd === -1) firstUpd = idx;
+            var updKeys = [];
+            CORE_V2.forEach(function (k) {
+              if (obj[k] === 'granted' || obj[k] === 'denied') {
+                updKeys.push(k + '=' + obj[k]);
+                signals[k].upd = obj[k];
+                signals[k].status = obj[k];
+                signals[k].src = 'dataLayer';
+                signals[k].label = (signals[k].def !== 'unset' ? ('default: ' + signals[k].def) : 'no default') + ' \u2192 update: ' + signals[k].upd;
+              }
+            });
+            desc = "gtag('consent', 'update', { " + (updKeys.join(', ') || 'no v2 keys') + ' })';
+          } else if (entry.event === 'gtm.init_consent') {
+            kind = 'consent_init';
+            badge = 'GTM CONSENT INIT';
+            desc = 'event: "gtm.init_consent"';
+          } else if (cmd === 'config') {
+            kind = 'tag_fire';
+            badge = 'GTAG CONFIG';
+            desc = "gtag('config', '" + String(act || '') + "')";
+          } else if (cmd === 'js') {
+            kind = 'tag_fire';
+            badge = 'GTAG JS INIT';
+            desc = "gtag('js', ...)";
+          } else if (cmd === 'event') {
+            kind = 'tag_fire';
+            badge = 'GTAG EVENT';
+            desc = "gtag('event', '" + String(act || '') + "')";
+          } else if (entry.event === 'gtm.js' || typeof entry['gtm.start'] !== 'undefined') {
+            kind = 'tag_fire';
+            badge = 'GTM INIT (gtm.js)';
+            desc = 'GTM Container Loaded (gtm.js / gtm.start)';
+          } else if (entry.event === 'gtm.dom' || entry.event === 'gtm.load') {
+            kind = 'tag_fire';
+            badge = entry.event.toUpperCase();
+            desc = 'Lifecycle event: ' + entry.event;
+          } else if (typeof entry.event === 'string' && /^(page_view|purchase|begin_checkout|add_to_cart|generate_lead|conversion)$/i.test(entry.event)) {
+            kind = 'tag_fire';
+            badge = 'TAG EVENT';
+            desc = 'dataLayer.push({ event: "' + entry.event + '" })';
+          } else {
+            desc = redactPiiString(JSON.stringify(entry)).slice(0, 120);
+          }
+
+          if (kind === 'tag_fire' && firstTagFire === -1) {
+            firstTagFire = idx;
+            firstTagLabel = desc;
+          }
+
+          dlTimeline.push({
+            idx: idx,
+            kind: kind,
+            badge: badge,
+            desc: desc,
+            violation: false
+          });
+        });
+
+        /* Mark timeline entries that fired before consent default */
+        dlTimeline.forEach(function (item) {
+          if (item.kind === 'tag_fire' && (firstDef === -1 || item.idx < firstDef)) {
+            item.violation = true;
+            earlyFires.push('#' + item.idx + ' (' + item.badge + ')');
+          }
+          if (item.kind === 'consent_update' && (firstDef === -1 || item.idx < firstDef)) {
+            item.violation = true;
+          }
+        });
+
+        if (firstDef !== -1 && firstTagFire !== -1 && firstDef > firstTagFire) {
+          raceDetected = true;
+          raceReasons.push('Tag read consent before a default was set (' + earlyFires.join(', ') + ' fired before consent default at #' + firstDef + ')');
+          flags.push({
+            level: 'critical',
+            title: "Race Condition: Tag read consent BEFORE gtag('consent','default') was set",
+            body: 'Entry #' + firstTagFire + ' (' + firstTagLabel + ') executed before consent default at entry #' + firstDef + ' (' + earlyFires.length + ' early event' + (earlyFires.length === 1 ? '' : 's') + ': ' + earlyFires.join(', ') + '). Move gtag("consent","default",...) to the top of <head> above GTM/gtag.js.'
+          });
+        } else if (firstDef === -1 && firstTagFire !== -1) {
+          raceDetected = true;
+          raceReasons.push('Tag initialized with NO gtag("consent","default") in dataLayer');
+          flags.push({
+            level: 'critical',
+            title: "Tag read consent before a default was set — no consent default found in dataLayer",
+            body: 'Tag/GTM execution started at entry #' + firstTagFire + ' (' + firstTagLabel + ') with zero gtag("consent","default",...) calls present. Add the <head> default snippet below before GTM/gtag.js.'
+          });
+        }
+
+        if (firstUpd !== -1 && (firstDef === -1 || firstUpd < firstDef)) {
+          raceDetected = true;
+          raceReasons.push('consent update fired before consent default');
+          flags.push({
+            level: 'critical',
+            title: "Order Bug: gtag('consent','update') fired before gtag('consent','default')",
+            body: 'Consent update at entry #' + firstUpd + ' appeared ' + (firstDef === -1 ? 'without any consent default.' : ('before consent default at entry #' + firstDef + '.'))
+          });
+        }
+
+        if (firstDef !== -1 && (waitForUpdateFound === null || waitForUpdateFound <= 0)) {
+          flags.push({
+            level: 'warning',
+            title: 'Missing wait_for_update in consent default',
+            body: 'Your consent default call does not declare wait_for_update: 500. Adding wait_for_update: 500 gives async CMPs time to apply stored preferences before the first GA4/Ads hit fires.'
+          });
+        }
+      }
+
+      /* Analyze missing / unset / update-without-default signals from gcd/gcs/dataLayer */
+      var hasAny = CORE_V2.some(function (k) { return signals[k].status !== 'not_set'; });
+      var allNotSet = CORE_V2.every(function (k) { return signals[k].status === 'not_set'; });
+
+      var missingKeys = [];
+      var updateNoDefaultKeys = [];
+      var overPermissiveKeys = [];
+
+      CORE_V2.forEach(function (k) {
+        var s = signals[k];
+        if (s.status === 'not_set' || s.def === 'unset') {
+          missingKeys.push(k);
+        }
+        if (s.def === 'unset' && s.upd !== 'unset') {
+          updateNoDefaultKeys.push(k);
+        }
+        if (s.def === 'granted') {
+          overPermissiveKeys.push(k);
+        }
+      });
+
+      if ((gcd || gcs) && allNotSet) {
+        raceDetected = true;
+        raceReasons.push('All 4 Consent Mode v2 defaults missing (' + (gcd ? ('gcd=' + gcd.raw) : ('gcs=' + gcs.raw)) + ')');
+        flags.push({
+          level: 'critical',
+          title: 'Tag read consent before a default was set (All 4 v2 defaults missing)',
+          body: 'Beacon reports ' + (gcd ? ('gcd=' + gcd.raw) : ('gcs=' + gcs.raw)) + ' where every signal is unset ("l" / "-"). Google tags fired before any gtag("consent","default",...) registered.'
+        });
+      } else if (gcd && missingKeys.length > 0) {
+        raceDetected = true;
+        raceReasons.push('Missing consent default for ' + missingKeys.join(', '));
+        if (updateNoDefaultKeys.length > 0) {
+          flags.push({
+            level: 'critical',
+            title: 'Tag read consent before a default was set (Update without Default on ' + updateNoDefaultKeys.join(', ') + ')',
+            body: 'gcd=' + gcd.raw + ' shows consent update fired without an initial default for: ' + updateNoDefaultKeys.join(', ') + '. Add these keys to your inline <head> consent default.'
+          });
+        } else {
+          flags.push({
+            level: 'critical',
+            title: 'Incomplete Consent Mode v2 default — missing: ' + missingKeys.join(', '),
+            body: 'gcd=' + gcd.raw + ' shows unset ("l") signals for ' + missingKeys.join(', ') + '. Add all 4 v2 keys to your <head> consent default.'
+          });
+        }
+      } else if (!gcd && Array.isArray(dlParsed) && missingKeys.length > 0 && hasAny) {
+        flags.push({
+          level: 'critical',
+          title: 'Incomplete Consent Mode v2 default — missing keys: ' + missingKeys.join(', '),
+          body: 'Your dataLayer consent default omits ' + missingKeys.join(', ') + '. Under EU DMA / Consent Mode v2, all 4 core keys must be declared.'
+        });
+      } else if (!gcd && gcs && (signals.ad_user_data.status === 'not_set' || signals.ad_personalization.status === 'not_set')) {
+        flags.push({
+          level: 'warning',
+          title: 'Legacy gcs-only input (' + gcs.raw + ') — ad_user_data & ad_personalization cannot be verified',
+          body: 'gcs only encodes ad_storage and analytics_storage. Paste the full /g/collect URL with gcd= or your window.dataLayer JSON to verify all 4 v2 keys and timing.'
+        });
+      }
+
+      if (overPermissiveKeys.length > 0) {
+        flags.push({
+          level: 'warning',
+          title: 'Pre-consent default granted for: ' + overPermissiveKeys.join(', '),
+          body: 'EEA/UK Consent Mode v2 requires default="denied" prior to explicit user opt-in. Update your <head> default snippet below.'
+        });
+      }
+
+      /* Per-token safe decodeURIComponent for PII detection */
+      var decoded = safeDecodePerToken(raw);
+      var hasEmail = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i.test(decoded);
+      var hasPhone = /(?:\+?1[\s.-]?)?\(\d{3}\)[\s.-]?\d{3}[\s.-]?\d{4}|\b\d{3}-\d{3}-\d{4}\b/.test(decoded);
+      var hasPii = hasEmail || hasPhone;
+      if (hasPii) {
+        var redacted = redactPiiString(decoded);
+        flags.push({
+          level: 'critical',
+          title: 'Unhashed PII detected in pasted URL/payload (Redacted locally)',
+          body: 'Redacted preview: ' + redacted.slice(0, 220)
+        });
+      }
+
+      if ((hasAny || Array.isArray(dlParsed)) && flags.length === 0) {
+        flags.push({
+          level: 'pass',
+          title: 'Clean Consent Mode v2 timing — all 4 defaults set with zero race conditions detected',
+          body: 'All four core Consent Mode v2 signals are present with a valid default-before-update progression. Verify live Pre-Consent vs. Reject All vs. Accept All behavior with ConsentProof Pro.'
+        });
+      }
+
+      var issueCount = flags.filter(function (f) { return f.level === 'critical' || f.level === 'warning'; }).length;
+      var analysis = {
+        raw: raw,
+        gcs: gcs,
+        gcd: gcd,
+        beaconCtx: beaconCtx,
+        signals: signals,
+        flags: flags,
+        dlParsed: dlParsed,
+        dlTimeline: dlTimeline,
+        raceDetected: raceDetected,
+        raceReasons: raceReasons,
+        missingKeys: missingKeys,
+        overPermissiveKeys: overPermissiveKeys,
+        hasAny: hasAny,
+        hasPii: hasPii,
+        issueCount: issueCount
+      };
+      analysis.fixSnippet = buildHeadFixSnippet(analysis);
+      return analysis;
+    }
+
+    window.ConsentProofTimingChecker = {
+      PRESETS: PRESETS,
+      decodeGcs: decodeGcs,
+      decodeGcd: decodeGcd,
+      analyzeInput: analyzeInput,
+      buildHeadFixSnippet: buildHeadFixSnippet
+    };
+
+    if (typeof document === 'undefined') return;
+
+    var lastResult = null;
+
+    function setActivePresetBtn(activeId) {
+      ['presetRaceBtn', 'presetMissingBtn', 'presetCleanBtn'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        if (id === activeId) el.classList.add('btn-preset-active');
+        else el.classList.remove('btn-preset-active');
+      });
+    }
+
+    function renderGcdBreakdown(gcd) {
+      var el = document.getElementById('gcdBreakdown');
+      if (!gcd || !gcd.parts) {
+        el.classList.add('hidden');
+        return;
+      }
+      var p = gcd.parts;
+      function clsFor(ch) {
+        var info = GCD_MAP[ch.toLowerCase()];
+        if (!info) return 'tok-warn';
+        if (info.def === 'granted' || info.status === 'not_set' || info.def === 'unset') return 'tok-warn';
+        if (info.status === 'denied') return 'tok-blue';
+        return 'tok-sig';
+      }
+      var items = [
+        { ch: p.prefix, lbl: 'prefix', cls: '' },
+        { ch: p.c1, lbl: 'ad_storage', cls: clsFor(p.c1) },
+        { ch: p.d1, lbl: 'delim', cls: '' },
+        { ch: p.c2, lbl: 'analytics_storage', cls: clsFor(p.c2) },
+        { ch: p.d2, lbl: 'delim', cls: '' },
+        { ch: p.c3, lbl: 'ad_user_data', cls: clsFor(p.c3) },
+        { ch: p.d3, lbl: 'delim', cls: '' },
+        { ch: p.c4, lbl: 'ad_personalization', cls: clsFor(p.c4) },
+        { ch: p.trailer, lbl: 'trailer', cls: '' }
+      ];
+      el.innerHTML = '<div class="gcd-strip-title">Token-by-Token gcd Anatomy (' + esc(gcd.raw) + ')</div><div class="gcd-tokens">' +
+        items.map(function (it) {
+          return '<div class="gcd-tok ' + it.cls + '"><div class="gcd-tok-ch">' + esc(it.ch) + '</div><div class="gcd-tok-lbl">' + esc(it.lbl) + '</div></div>';
+        }).join('') + '</div>';
+      el.classList.remove('hidden');
+    }
+
+    function renderTimeline(res) {
+      var wrap = document.getElementById('dlTimelineWrap');
+      if (!res.dlTimeline || res.dlTimeline.length === 0) {
+        wrap.classList.add('hidden');
+        return;
+      }
+      var list = document.getElementById('dlTimelineList');
+      var badgeEl = document.getElementById('dlTimelineBadge');
+      badgeEl.innerHTML = res.raceDetected
+        ? '<span class="pill pill-red">RACE CONDITION DETECTED</span>'
+        : '<span class="pill pill-green">ORDER OK</span>';
+
+      list.innerHTML = res.dlTimeline.map(function (item) {
+        var rowCls = item.violation ? 'tl-bad' : (item.kind === 'consent_default' || item.kind === 'consent_update' ? 'tl-good' : '');
+        var pillCls = item.violation ? 'pill-red' : (item.kind === 'consent_default' ? 'pill-green' : (item.kind === 'consent_update' ? 'pill-blue' : 'pill-slate'));
+        var pillTxt = item.violation ? (item.badge + ' — FIRED BEFORE DEFAULT') : item.badge;
+        return '<div class="tl-row ' + rowCls + '">' +
+          '<div class="tl-idx">#' + item.idx + '</div>' +
+          '<div class="tl-body"><div><span class="pill ' + pillCls + '">' + esc(pillTxt) + '</span></div>' +
+          '<div class="tl-code">' + esc(item.desc) + '</div></div></div>';
+      }).join('');
+      wrap.classList.remove('hidden');
+    }
+
+    function runCheck() {
+      var raw = document.getElementById('checkerInput').value.trim();
+      var out = document.getElementById('checkerOutput');
+      if (!raw) {
+        out.classList.add('hidden');
+        lastResult = null;
+        return;
+      }
+
+      var res = analyzeInput(raw);
+      lastResult = res;
+
+      /* Verdict Banner */
+      var vBanner = document.getElementById('verdictBanner');
+      var vTitle = document.getElementById('verdictTitle');
+      var vSub = document.getElementById('verdictSub');
+      var vBadge = document.getElementById('verdictBadge');
+      vBanner.className = 'verdict-banner';
+      if (res.raceDetected) {
+        vBanner.classList.add('verdict-race');
+        vTitle.textContent = 'Race Condition Detected: Tag Read Consent Before a Default Was Set';
+        vSub.textContent = res.raceReasons.join(' \u2022 ') + '. Deploy the tailored <head> fix snippet below before GTM / gtag.js.';
+        vBadge.innerHTML = '<span class="pill pill-red">ACTION REQUIRED</span>';
+      } else if (res.issueCount > 0) {
+        vBanner.classList.add('verdict-warn');
+        vTitle.textContent = res.issueCount + ' Consent Configuration Issue' + (res.issueCount === 1 ? '' : 's') + ' Detected';
+        vSub.textContent = res.missingKeys.length > 0
+          ? ('Missing Consent Mode v2 keys: ' + res.missingKeys.join(', ') + '. Use the tailored <head> snippet below.')
+          : 'Review warnings below and verify your <head> baseline snippet.';
+        vBadge.innerHTML = '<span class="pill pill-amber">NEEDS REVIEW</span>';
+      } else if (res.hasAny) {
+        vBanner.classList.add('verdict-pass');
+        vTitle.textContent = 'Clean Consent Mode v2 Timing — No Race Conditions Found';
+        vSub.textContent = 'All 4 core signals are properly initialized with default-before-update ordering.';
+        vBadge.innerHTML = '<span class="pill pill-green">PASS</span>';
+      } else {
+        vBanner.classList.add('verdict-warn');
+        vTitle.textContent = 'No gcd, gcs, or dataLayer Consent Commands Found';
+        vSub.textContent = 'Paste a 12-character gcd code (e.g. 13l3l3l3l1l1), gcs code (G100), GA4 /g/collect URL, or window.dataLayer JSON array.';
+        vBadge.innerHTML = '<span class="pill pill-amber">NO SIGNAL</span>';
+      }
+
+      /* Summary line */
+      var ctxParts = [];
+      ctxParts.push('<code>gcs=' + esc(res.gcs ? res.gcs.raw : 'none') + '</code>');
+      ctxParts.push('<code>gcd=' + esc(res.gcd ? res.gcd.raw : 'none') + '</code>');
+      if (res.beaconCtx.tid) ctxParts.push('<code>tid=' + esc(res.beaconCtx.tid) + '</code>');
+      if (res.beaconCtx.en) ctxParts.push('<code>en=' + esc(res.beaconCtx.en) + '</code>');
+      if (Array.isArray(res.dlParsed)) ctxParts.push('<code>dataLayer (' + res.dlParsed.length + ' entries)</code>');
+      document.getElementById('checkerSummaryLine').innerHTML = '<strong>Detected:</strong> ' + ctxParts.join(' &nbsp; ');
+
+      renderGcdBreakdown(res.gcd);
+      renderTimeline(res);
+
+      /* Signal Grid */
+      var gridEl = document.getElementById('checkerSignalsGrid');
+      gridEl.innerHTML = CORE_V2.map(function (k) {
+        var s = res.signals[k];
+        return '<div class="sig-card"><div class="sig-name">' + esc(k) + '</div><div>' + signalPill(s) + (s.code ? ' <code>' + esc(s.code) + '</code>' : '') + '</div><div class="sig-label">' + esc(s.label || '') + '</div><div class="sig-meta">default: ' + esc(s.def) + ' &bull; update: ' + esc(s.upd) + '</div></div>';
+      }).join('');
+
+      /* Flags */
+      document.getElementById('checkerFlags').innerHTML = res.flags.map(function (f) {
+        return '<div class="flag-item flag-' + f.level + '"><div class="flag-title">' + esc(f.title) + '</div><div>' + esc(f.body) + '</div></div>';
+      }).join('');
+
+      /* Fix Snippet Box */
+      var metaParts = [];
+      if (res.missingKeys.length > 0) {
+        metaParts.push('<span class="pill pill-red">Missing default keys (' + res.missingKeys.length + '): ' + esc(res.missingKeys.join(', ')) + '</span>');
+      } else {
+        metaParts.push('<span class="pill pill-green">All 4 v2 keys present</span>');
+      }
+      if (res.raceDetected) {
+        metaParts.push('<span class="pill pill-amber">Place ABOVE GTM / gtag.js</span>');
+      }
+      metaParts.push('<span class="pill pill-blue">Includes wait_for_update: 500</span>');
+      document.getElementById('fixBoxMeta').innerHTML = metaParts.join(' ');
+      document.getElementById('fixSnippetCode').textContent = res.fixSnippet;
+
+      /* Dynamic Pro Upsell copy */
+      if (res.issueCount > 0 || res.raceDetected) {
+        document.getElementById('proUpsellTitle').textContent = 'Fixed the Race? Prove Live Pre-Consent, Reject All & Accept All with ConsentProof Pro';
+        document.getElementById('proUpsellDesc').textContent = 'After pasting the <head> fix, capture a 3-State Evidence Diff Matrix + HttpOnly cookie audit + white-label client PDF in Chrome Side Panel ($29/mo, $249/yr, or $45/mo Agency Suite).';
+      } else {
+        document.getElementById('proUpsellTitle').textContent = 'Clean Timing Check — Now Prove Reject All & Pre-Consent Cookies Across Client Sites';
+        document.getElementById('proUpsellDesc').textContent = 'A single clean gcd update cannot prove tags stay blocked before consent or after Reject All. Export white-label 3-State Evidence PDFs with ConsentProof Pro ($29/mo or $45/mo Agency Suite).';
+      }
+
+      out.classList.remove('hidden');
+    }
+
+    function copyText(text, targetId, msg) {
+      var statusEl = document.getElementById(targetId);
+      function done() {
+        statusEl.textContent = msg;
+        setTimeout(function () { statusEl.textContent = ''; }, 2800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (_e) {}
+        ta.remove();
+      }
+    }
+
+    document.getElementById('copyFixBtn').addEventListener('click', function () {
+      if (!lastResult) return;
+      copyText(lastResult.fixSnippet, 'copyFixMsg', 'Copied <head> snippet!');
+    });
+
+    document.getElementById('copySummaryBtn').addEventListener('click', function () {
+      if (!lastResult) return;
+      var r = lastResult;
+      var lines = [
+        'ConsentProof Timing & gcd Diagnostic Summary (100% Browser-Local)',
+        'Race Detected: ' + (r.raceDetected ? 'YES' : 'NO') + ' | Missing Keys: ' + (r.missingKeys.length ? r.missingKeys.join(', ') : 'none'),
+        'gcs: ' + (r.gcs ? r.gcs.raw : 'none') + ' | gcd: ' + (r.gcd ? r.gcd.raw : 'none'),
+        '',
+        'Signals:'
+      ];
+      CORE_V2.forEach(function (k) {
+        var s = r.signals[k];
+        lines.push('- ' + k + ': ' + s.status.toUpperCase() + (s.code ? (' [' + s.code + ']') : '') + ' (default=' + s.def + ', update=' + s.upd + ')');
+      });
+      if (r.flags.length) {
+        lines.push('', 'Findings:');
+        r.flags.forEach(function (f) {
+          lines.push('- [' + f.level.toUpperCase() + '] ' + f.title + ': ' + f.body);
+        });
+      }
+      copyText(lines.join('\n'), 'copyActionMsg', 'Summary copied!');
+    });
+
+    document.getElementById('copyShareLinkBtn').addEventListener('click', function () {
+      if (!lastResult) return;
+      var payload = lastResult.hasPii ? redactPiiString(safeDecodePerToken(lastResult.raw)) : lastResult.raw;
+      var url = window.location.origin + window.location.pathname + '#q=' + encodeURIComponent(payload);
+      copyText(url, 'copyActionMsg', lastResult.hasPii ? 'Redacted #q= share link copied!' : 'Local #q= share link copied!');
+    });
+
+    document.getElementById('runCheckBtn').addEventListener('click', function () {
+      setActivePresetBtn('');
+      runCheck();
+    });
+    document.getElementById('clearCheckBtn').addEventListener('click', function () {
+      setActivePresetBtn('');
+      document.getElementById('checkerInput').value = '';
+      document.getElementById('checkerOutput').classList.add('hidden');
+      lastResult = null;
+    });
+
+    document.getElementById('presetRaceBtn').addEventListener('click', function () {
+      setActivePresetBtn('presetRaceBtn');
+      document.getElementById('checkerInput').value = PRESETS.timing_race;
+      runCheck();
+    });
+    document.getElementById('presetMissingBtn').addEventListener('click', function () {
+      setActivePresetBtn('presetMissingBtn');
+      document.getElementById('checkerInput').value = PRESETS.missing_default;
+      runCheck();
+    });
+    document.getElementById('presetCleanBtn').addEventListener('click', function () {
+      setActivePresetBtn('presetCleanBtn');
+      document.getElementById('checkerInput').value = PRESETS.clean_cmp_update;
+      runCheck();
+    });
+
+    /* Auto-preview on load: ?gcd= / ?gcs= / ?q= / #q= or default Timing Race Bug preset */
+    var sp = new URLSearchParams(window.location.search);
+    var initialInput = '';
+    var defaultPresetId = '';
+    if (window.location.hash && window.location.hash.indexOf('#q=') === 0) {
+      try { initialInput = decodeURIComponent(window.location.hash.slice(3)); } catch (_e) {}
+    } else if (sp.get('q')) {
+      initialInput = sp.get('q');
+    } else if (sp.get('gcd') || sp.get('gcs')) {
+      var parts = [];
+      if (sp.get('gcs')) parts.push('gcs=' + sp.get('gcs'));
+      if (sp.get('gcd')) parts.push('gcd=' + sp.get('gcd'));
+      initialInput = parts.join('&');
+    } else {
+      initialInput = PRESETS.timing_race;
+      defaultPresetId = 'presetRaceBtn';
+    }
+    setActivePresetBtn(defaultPresetId);
+    document.getElementById('checkerInput').value = initialInput;
+    runCheck();
+  })();
+  </script>
+</body>
+</html>
