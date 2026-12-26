@@ -91,7 +91,7 @@
       --navy-2: #152238;
       --ink: #0F172A;
       --ink-2: #334155;
-      --muted: #64748B;
+      --muted: #475569;
       --border: #E2E8F0;
       --bg: #F8FAFC;
       --surface: #FFFFFF;
@@ -100,7 +100,7 @@
       --emerald-soft: #ECFDF5;
       --red: #DC2626;
       --red-soft: #FEF2F2;
-      --amber: #D97706;
+      --amber: #92400E;
       --amber-soft: #FFFBEB;
       --blue: #2563EB;
       --blue-soft: #EFF6FF;
@@ -114,6 +114,37 @@
       color: var(--ink);
       background: var(--bg);
       line-height: 1.55;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      background: var(--emerald-dk);
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      z-index: 1000;
+    }
+    .skip-link:focus {
+      position: fixed;
+      left: 12px;
+      top: 12px;
+      width: auto;
+      height: auto;
+      outline: 3px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid var(--emerald-dk);
+      outline-offset: 2px;
+    }
+    .topbar a:focus-visible, .upsell-banner a:focus-visible, .fix-box button:focus-visible, .fix-pre:focus-visible {
+      outline-color: #34D399;
     }
     code, pre, textarea.mono-area {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -304,8 +335,8 @@
       line-height: 1.25;
     }
     .btn-sm { padding: 6px 11px; font-size: 12px; }
-    .btn-primary { background: var(--emerald); color: #FFFFFF; }
-    .btn-primary:hover { background: var(--emerald-dk); }
+    .btn-primary { background: var(--emerald-dk); color: #FFFFFF; }
+    .btn-primary:hover { background: #065F46; }
     .btn-secondary { background: var(--surface); color: var(--ink); border-color: #CBD5E1; }
     .btn-secondary:hover { background: #F1F5F9; }
     .btn-navy { background: var(--navy); color: #FFFFFF; }
@@ -696,6 +727,8 @@
     .site-footer a { color: var(--emerald-dk); font-weight: 600; text-decoration: none; }
     @media (max-width: 640px) {
       h1 { font-size: 25px; }
+      .btn, .btn-sm { min-height: 44px; padding: 10px 14px; }
+      .nav-links a { min-height: 40px; display: inline-flex; align-items: center; }
     }
     @media print {
       .topbar, .breadcrumb, .sample-row, textarea.mono-area, .btn-row, .upsell-banner, .stack-card, #pricing, #faq, .site-footer, .no-print { display: none !important; }
@@ -706,6 +739,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="/consent-pixel-auditor/">
@@ -713,7 +747,7 @@
         ConsentProof
         <span class="brand-tag">by Sam's Bench</span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Primary">
         <a href="#checker">Timing Checker</a>
         <a href="#gcd-guide">Race Condition Guide</a>
         <a href="#pricing">Pro &amp; Agency Suite</a>
@@ -724,7 +758,7 @@
     </div>
   </header>
 
-  <main class="wrap">
+  <main id="main" class="wrap">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/">Sam's Bench</a>
       <span>/</span>
@@ -761,6 +795,7 @@
         <button type="button" class="btn btn-secondary btn-sm" id="presetCleanBtn">3. Clean CMP Update (13r3rPr2r5l1)</button>
       </div>
 
+      <label for="checkerInput" style="display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:6px;">Paste <code>window.dataLayer</code> JSON, GA4 <code>/g/collect</code> URL, or <code>gcd</code>/<code>gcs</code> parameter:</label>
       <textarea id="checkerInput" class="mono-area" placeholder="Paste window.dataLayer JSON array, GA4 /g/collect URL, raw gcd (e.g. 13p3p3p3p5l1, 13l3l3l3l1l1, 13r3rPr2r5l1), or gcs (e.g. G100, G1--)..."></textarea>
 
       <div class="btn-row">
@@ -768,7 +803,7 @@
         <button type="button" class="btn btn-secondary" id="clearCheckBtn">Clear</button>
       </div>
 
-      <div id="checkerOutput" class="results-box hidden">
+      <div id="checkerOutput" class="results-box hidden" aria-live="polite">
         <!-- Race / Timing Verdict Banner -->
         <div id="verdictBanner" class="verdict-banner">
           <div>
@@ -785,12 +820,12 @@
             <button type="button" class="btn btn-secondary btn-sm" id="exportCsvBtn">Export CSV</button>
             <button type="button" class="btn btn-secondary btn-sm" id="printBtn">Print / Save PDF</button>
             <button type="button" class="btn btn-secondary btn-sm" id="copyShareLinkBtn">Copy Share Link (#q=)</button>
-            <span id="copyActionMsg" style="font-size:12px;font-weight:700;color:var(--emerald-dk);" role="status"></span>
+            <span id="copyActionMsg" style="font-size:12px;font-weight:700;color:var(--emerald-dk);" role="status" aria-live="polite"></span>
           </div>
         </div>
 
         <!-- GCD Character Anatomy Strip -->
-        <div id="gcdBreakdown" class="gcd-strip hidden"></div>
+        <div id="gcdBreakdown" class="gcd-strip hidden" tabindex="0" role="region" aria-label="Token-by-token gcd anatomy"></div>
 
         <!-- dataLayer Execution Timeline -->
         <div id="dlTimelineWrap" class="timeline-box hidden">
@@ -813,11 +848,11 @@
             <h3 id="fixBoxTitle">Tailored <code>&lt;head&gt;</code> Fix Snippet (<code>gtag('consent', 'default')</code> + <code>wait_for_update: 500</code>)</h3>
             <div class="fix-actions">
               <button type="button" class="btn btn-primary btn-sm" id="copyFixBtn">Copy &lt;head&gt; Fix Snippet</button>
-              <span id="copyFixMsg" style="font-size:12px;font-weight:700;color:#34D399;"></span>
+              <span id="copyFixMsg" style="font-size:12px;font-weight:700;color:#34D399;" role="status" aria-live="polite"></span>
             </div>
           </div>
           <div id="fixBoxMeta" class="fix-meta"></div>
-          <pre class="fix-pre"><code id="fixSnippetCode"></code></pre>
+          <pre class="fix-pre" tabindex="0" role="region" aria-label="Tailored head consent default fix snippet"><code id="fixSnippetCode"></code></pre>
         </div>
 
         <!-- Dynamic Pro Upsell Banner -->
@@ -842,14 +877,14 @@
         Google Tag Assistant warns <em>&ldquo;A tag read consent state before a default was set&rdquo;</em> whenever GTM or <code>gtag.js</code> initializes before <code>gtag('consent', 'default', ...)</code> enters <code>window.dataLayer</code>. Match your beacon or <code>dataLayer</code> pattern below:
       </p>
 
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Consent timing race condition patterns reference table">
         <table class="ref-table">
           <thead>
             <tr>
-              <th>Observed Pattern</th>
-              <th>What Actually Happened</th>
-              <th>Severity</th>
-              <th>Required Fix</th>
+              <th scope="col">Observed Pattern</th>
+              <th scope="col">What Actually Happened</th>
+              <th scope="col">Severity</th>
+              <th scope="col">Required Fix</th>
             </tr>
           </thead>
           <tbody>

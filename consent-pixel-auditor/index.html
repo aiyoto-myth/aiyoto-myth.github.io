@@ -91,7 +91,7 @@
       --navy-2: #152238;
       --ink: #0F172A;
       --ink-2: #334155;
-      --muted: #64748B;
+      --muted: #475569;
       --border: #E2E8F0;
       --bg: #F8FAFC;
       --surface: #FFFFFF;
@@ -100,7 +100,7 @@
       --emerald-soft: #ECFDF5;
       --red: #DC2626;
       --red-soft: #FEF2F2;
-      --amber: #D97706;
+      --amber: #92400E;
       --amber-soft: #FFFBEB;
       --blue: #2563EB;
       --blue-soft: #EFF6FF;
@@ -114,6 +114,37 @@
       color: var(--ink);
       background: var(--bg);
       line-height: 1.55;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      background: var(--emerald-dk);
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      z-index: 1000;
+    }
+    .skip-link:focus {
+      position: fixed;
+      left: 12px;
+      top: 12px;
+      width: auto;
+      height: auto;
+      outline: 3px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid var(--emerald-dk);
+      outline-offset: 2px;
+    }
+    .topbar a:focus-visible, .upsell-banner a:focus-visible {
+      outline-color: #34D399;
     }
     code, pre, textarea.mono-area {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -303,8 +334,8 @@
       line-height: 1.25;
     }
     .btn-sm { padding: 6px 11px; font-size: 12px; }
-    .btn-primary { background: var(--emerald); color: #FFFFFF; }
-    .btn-primary:hover { background: var(--emerald-dk); }
+    .btn-primary { background: var(--emerald-dk); color: #FFFFFF; }
+    .btn-primary:hover { background: #065F46; }
     .btn-secondary { background: var(--surface); color: var(--ink); border-color: #CBD5E1; }
     .btn-secondary:hover { background: #F1F5F9; }
     .btn-navy { background: var(--navy); color: #FFFFFF; }
@@ -599,6 +630,8 @@
     .site-footer a { color: var(--emerald-dk); font-weight: 600; text-decoration: none; }
     @media (max-width: 640px) {
       h1 { font-size: 26px; }
+      .btn, .btn-sm { min-height: 44px; padding: 10px 14px; }
+      .nav-links a { min-height: 40px; display: inline-flex; align-items: center; }
     }
     @media print {
       .topbar, .sample-row, textarea.mono-area, .btn-row, .upsell-banner, .stack-card, #extension, #faq, #privacy, .site-footer, .no-print { display: none !important; }
@@ -609,6 +642,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="https://samsbench.com/consent-pixel-auditor/">
@@ -616,7 +650,7 @@
         ConsentProof
         <span class="brand-tag">by Sam's Bench</span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Primary">
         <a href="#decoder">Web Decoder</a>
         <a href="#reference">gcd/gcs Reference</a>
         <a href="#pricing">Chrome Extension &amp; Pro</a>
@@ -627,7 +661,7 @@
     </div>
   </header>
 
-  <main class="wrap">
+  <main id="main" class="wrap">
     <section id="activate" class="activate-banner hidden" aria-live="polite">
       <div>
         <h2>Purchase Confirmed — Activate ConsentProof Pro in Chrome Side Panel</h2>
@@ -670,6 +704,7 @@
         <button type="button" class="btn btn-secondary btn-sm" id="sampleCookiesBtn">Cookie Whitelist Test</button>
       </div>
 
+      <label for="decoderInput" style="display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:6px;">Consent beacon, <code>gcd</code>/<code>gcs</code> parameter, <code>dataLayer</code> JSON, or cookie list:</label>
       <textarea id="decoderInput" class="mono-area" placeholder="Paste gcd (e.g. 13p3p3p3p5l1), gcs (e.g. G100 or G1--), full /g/collect URL, dataLayer JSON array, or cookie names..."></textarea>
 
       <div class="btn-row">
@@ -677,7 +712,7 @@
         <button type="button" class="btn btn-secondary" id="clearDecodeBtn">Clear</button>
       </div>
 
-      <div id="decoderOutput" class="results-box hidden">
+      <div id="decoderOutput" class="results-box hidden" aria-live="polite">
         <div class="out-toolbar">
           <div id="decoderSummaryLine" class="out-summary"></div>
           <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -685,19 +720,19 @@
             <button type="button" class="btn btn-secondary btn-sm" id="exportCsvBtn">Export CSV</button>
             <button type="button" class="btn btn-secondary btn-sm" id="printBtn">Print / Save PDF</button>
             <button type="button" class="btn btn-secondary btn-sm" id="copyShareLinkBtn">Copy Share Link (#q=)</button>
-            <span id="copyActionMsg" style="font-size:12px;font-weight:700;color:var(--emerald-dk);" role="status"></span>
+            <span id="copyActionMsg" style="font-size:12px;font-weight:700;color:var(--emerald-dk);" role="status" aria-live="polite"></span>
           </div>
         </div>
 
-        <div id="gcdBreakdown" class="gcd-strip hidden"></div>
+        <div id="gcdBreakdown" class="gcd-strip hidden" tabindex="0" role="region" aria-label="Token-by-token gcd anatomy"></div>
         <div id="decoderSignalsGrid" class="signal-grid"></div>
         <div id="decoderFlags"></div>
 
         <div id="decoderCookiesWrap" class="hidden">
           <h3 style="margin:14px 0 6px;font-size:15px;">Classified Cookie Names</h3>
-          <div class="table-wrap">
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Classified cookie names table">
             <table class="cookie-table">
-              <thead><tr><th>Cookie Name</th><th>Category</th><th>Vendor</th><th>Whitelist Status</th></tr></thead>
+              <thead><tr><th scope="col">Cookie Name</th><th scope="col">Category</th><th scope="col">Vendor</th><th scope="col">Whitelist Status</th></tr></thead>
               <tbody id="decoderCookiesBody"></tbody>
             </table>
           </div>
@@ -725,10 +760,10 @@
       <p class="sub-copy">Every 12-character GA4 <code>gcd</code> string encodes all four Consent Mode v2 parameters in fixed order: <code>ad_storage</code>, <code>analytics_storage</code>, <code>ad_user_data</code>, and <code>ad_personalization</code>. Debugging a <em>"Tag read consent before a default was set"</em> race condition? Use our dedicated <a href="/consent-pixel-auditor/gcd-datalayer-timing-checker/">dataLayer Consent Timing Checker &amp; Head-Snippet Fixer</a>.</p>
 
       <h3 style="margin:14px 0 6px;font-size:15px;">1. Anatomy of a 12-Character <code>gcd</code> String (Example: <code>13r3rPr2r5l1</code>)</h3>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="12-character gcd string anatomy table">
         <table class="ref-table">
           <thead>
-            <tr><th>Position</th><th>Example Chars</th><th>Meaning</th></tr>
+            <tr><th scope="col">Position</th><th scope="col">Example Chars</th><th scope="col">Meaning</th></tr>
           </thead>
           <tbody>
             <tr><td>Chars 1&ndash;2</td><td><code>13</code> (or <code>11</code>)</td><td>Protocol prefix / format header</td></tr>
@@ -745,10 +780,10 @@
       </div>
 
       <h3 style="margin:20px 0 6px;font-size:15px;">2. All 10 <code>gcd</code> Signal Letter Codes</h3>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="All 10 gcd signal letter codes reference table">
         <table class="ref-table">
           <thead>
-            <tr><th>Code</th><th>Default State</th><th>Update State</th><th>Effective Status</th><th>Compliance Interpretation</th></tr>
+            <tr><th scope="col">Code</th><th scope="col">Default State</th><th scope="col">Update State</th><th scope="col">Effective Status</th><th scope="col">Compliance Interpretation</th></tr>
           </thead>
           <tbody>
             <tr><td><code>l</code></td><td>Unset</td><td>Unset</td><td><span class="pill pill-amber">NOT SET</span></td><td>Consent Mode v2 signal missing or fired after tag init (timing bug)</td></tr>
@@ -766,10 +801,10 @@
       </div>
 
       <h3 style="margin:20px 0 6px;font-size:15px;">3. Legacy <code>gcs</code> Parameter Reference</h3>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Legacy gcs parameter reference table">
         <table class="ref-table">
           <thead>
-            <tr><th><code>gcs</code> Code</th><th><code>ad_storage</code></th><th><code>analytics_storage</code></th><th>Notes</th></tr>
+            <tr><th scope="col"><code>gcs</code> Code</th><th scope="col"><code>ad_storage</code></th><th scope="col"><code>analytics_storage</code></th><th scope="col">Notes</th></tr>
           </thead>
           <tbody>
             <tr><td><code>G100</code></td><td><span class="pill pill-blue">DENIED</span></td><td><span class="pill pill-blue">DENIED</span></td><td>Both denied (cookieless pings only)</td></tr>
@@ -791,7 +826,7 @@
       </p>
 
       <!-- Visual Preview of Pro's 3-State Evidence Diff Matrix -->
-      <div class="matrix-box">
+      <div class="matrix-box" tabindex="0" role="region" aria-label="3-State Consent Evidence Diff Matrix preview">
         <div class="matrix-head">
           <strong>ConsentProof Pro Preview: 3-State Consent Evidence Diff Matrix</strong>
           <span class="pill pill-green">Exportable to White-Label PDF &amp; Evidence CSV</span>
@@ -799,11 +834,11 @@
         <table class="matrix-table">
           <thead>
             <tr>
-              <th>Signal / Tracker / Cookie</th>
-              <th>State 1: Pre-Consent<br><code>gcd=13p3p3p3p5l1</code></th>
-              <th>State 2: After Reject All<br><code>gcd=13q3q3q3q5l1</code></th>
-              <th>State 3: After Accept All<br><code>gcd=13r3r3r3r5l1</code></th>
-              <th>Verdict</th>
+              <th scope="col">Signal / Tracker / Cookie</th>
+              <th scope="col">State 1: Pre-Consent<br><code>gcd=13p3p3p3p5l1</code></th>
+              <th scope="col">State 2: After Reject All<br><code>gcd=13q3q3q3q5l1</code></th>
+              <th scope="col">State 3: After Accept All<br><code>gcd=13r3r3r3r5l1</code></th>
+              <th scope="col">Verdict</th>
             </tr>
           </thead>
           <tbody>

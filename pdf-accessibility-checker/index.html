@@ -90,7 +90,7 @@
     :root {
       --ink: #0F172A;
       --ink-2: #334155;
-      --muted: #64748B;
+      --muted: #475569;
       --border: #E2E8F0;
       --surface: #FFFFFF;
       --bg: #F8FAFC;
@@ -100,7 +100,7 @@
       --teal: #0F766E;
       --red: #B91C1C;
       --red-soft: #FEE2E2;
-      --amber: #B45309;
+      --amber: #92400E;
       --amber-soft: #FEF3C7;
       --green: #15803D;
       --green-soft: #DCFCE7;
@@ -113,6 +113,37 @@
       color: var(--ink);
       background: var(--bg);
       line-height: 1.55;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      background: var(--cobalt);
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      z-index: 1000;
+    }
+    .skip-link:focus {
+      position: fixed;
+      left: 12px;
+      top: 12px;
+      width: auto;
+      height: auto;
+      outline: 3px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid var(--cobalt);
+      outline-offset: 2px;
+    }
+    .topbar a:focus-visible {
+      outline-color: #93C5FD;
     }
     .topbar {
       background: var(--ink);
@@ -647,6 +678,10 @@
     @media (max-width: 820px) {
       .hero, .two-col, .three-col, .summary-strip, .check-grid, .dual-cta-strip, .calc-grid { grid-template-columns: 1fr; }
     }
+    @media (max-width: 640px) {
+      .btn, .btn-sm { min-height: 44px; padding: 10px 14px; }
+      .nav-links a { min-height: 40px; display: inline-flex; align-items: center; }
+    }
     @media print {
       .topbar, .hero, .no-print, footer { display: none !important; }
       body { background: #FFFFFF; }
@@ -655,10 +690,11 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header id="top" class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#top">AccessPDF &amp; WCAG Auditor <span>100% Browser-Local</span></a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Primary">
         <a href="#tools">Chrome &amp; WordPress</a>
         <a href="#pricing">PDF Remediation</a>
         <a href="#compare">Compare</a>
@@ -669,7 +705,7 @@
     </div>
   </header>
 
-  <main id="top" class="wrap">
+  <main id="main" class="wrap">
     <section id="activate" class="activate-banner hidden no-print" aria-live="polite">
       <div>
         <h2>Purchase Confirmed — Unlock AccessPDF Pro Now</h2>
@@ -711,7 +747,7 @@
       </div>
     </section>
 
-    <section id="resultsSection" class="results-section hidden">
+    <section id="resultsSection" class="results-section hidden" aria-live="polite">
       <div id="wlReportHeader" class="wl-report-header hidden">
         <div>
           <div id="wlAgencyDisplay" class="wl-agency-title">Agency PDF Accessibility Report</div>
@@ -946,15 +982,15 @@
     <section id="compare" class="no-print">
       <h2 class="section-title">How AccessPDF Compares to PAC 2024, Acrobat Pro &amp; veraPDF</h2>
       <p class="section-sub">Use AccessPDF to triage entire websites and PDF batches in seconds, then pair with veraPDF for final ISO 14289-1 sign-off.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison table: AccessPDF vs PAC 2024, Acrobat Pro and veraPDF">
         <table class="cmp-table">
           <thead>
             <tr>
-              <th>Tool / Service</th>
-              <th>Platform &amp; Privacy</th>
-              <th>Website &amp; Bulk PDF Discovery</th>
-              <th>Dead Form &amp; OCR Triage</th>
-              <th>Pricing / Remediation</th>
+              <th scope="col">Tool / Service</th>
+              <th scope="col">Platform &amp; Privacy</th>
+              <th scope="col">Website &amp; Bulk PDF Discovery</th>
+              <th scope="col">Dead Form &amp; OCR Triage</th>
+              <th scope="col">Pricing / Remediation</th>
             </tr>
           </thead>
           <tbody>
@@ -1043,7 +1079,7 @@
 
     <section id="privacy" class="privacy-box">
       <h2>Privacy Policy &amp; Technical Disclaimer (Web Tool &amp; Chrome Extension)</h2>
-      <p style="font-size:12px;color:#64748B;margin-top:0;">Applies to the browser-local Web PDF Checker and the <strong>AccessPDF &amp; WCAG Client Auditor</strong> Chrome Extension. Last updated: December 26, 2026.</p>
+      <p style="font-size:12px;color:var(--muted);margin-top:0;">Applies to the browser-local Web PDF Checker and the <strong>AccessPDF &amp; WCAG Client Auditor</strong> Chrome Extension. Last updated: December 26, 2026.</p>
       <ol style="margin:0 0 12px;padding-left:20px;">
         <li style="margin-bottom:6px;"><strong>Local-Only Document &amp; Page Auditing:</strong> Both this web checker and the <strong>AccessPDF &amp; WCAG Client Auditor</strong> Chrome Extension perform all WCAG HTML accessibility checks (via locally bundled <code>axe-core</code>) and all PDF binary structure pre-checks directly inside your browser. Neither webpage DOM content nor PDF files are uploaded to, stored on, or shared with our servers.</li>
         <li style="margin-bottom:6px;"><strong>Optional Per-Origin Host Permission (Chrome Extension):</strong> When a scanned page links to cross-origin PDFs blocked by CORS, the Chrome extension may ask your explicit permission (via Chrome's <code>optional_host_permissions</code>) for only those specific PDF host origins so it can read the PDF bytes locally for inspection. Zero host permissions are requested at install.</li>
@@ -2238,7 +2274,7 @@
           ) : '';
 
           var issuesHtml = (r.issues && r.issues.length)
-            ? '<div style="overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;"><table class="issue-table"><thead><tr><th>Severity</th><th>Standard</th><th>Finding</th><th>How to Fix</th></tr></thead><tbody>'
+            ? '<div tabindex="0" role="region" aria-label="PDF accessibility findings table" style="overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;"><table class="issue-table"><thead><tr><th scope="col">Severity</th><th scope="col">Standard</th><th scope="col">Finding</th><th scope="col">How to Fix</th></tr></thead><tbody>'
               + r.issues.map(function (iss) {
                 var sc = iss.severity === 'critical' ? 'pill-fail' : 'pill-warn';
                 return '<tr><td><span class="pill ' + sc + '">' + esc(iss.severity.toUpperCase()) + '</span></td><td><strong>' + esc(iss.wcagRef) + '</strong></td><td>' + esc(iss.title) + '</td><td>' + esc(iss.remediation) + '</td></tr>';

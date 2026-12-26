@@ -1,5 +1,5 @@
 :root{
-  --board:#C9A272; --hole:#6E4F2E; --ink:#241A11; --paint:#8A2B1D;
+  --board:#C9A272; --hole:#6E4F2E; --ink:#241A11; --paint:#661E13;
   --paper:#F4EBDD; --paper-ink:#211A14; --rule:#D8C7AC; --accent:#A23B2A;
   --tag:#EAD7A6; --tag-ink:#241A11; --tag-edge:#C9B07A;
   --clipboard:#7A4B25; --metal:#B9BDC2; --metal-dark:#6F757C;
@@ -19,6 +19,11 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--paper-ink);
   font:17px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;
+  background:var(--ink);color:var(--paper);font-weight:700;text-decoration:none;padding:12px 18px;border-radius:6px;z-index:999}
+.skip-link:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;outline:3px solid var(--board);outline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--ink);outline-offset:2px}
 img{display:block;max-width:100%;height:auto}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 .narrow{max-width:760px}
@@ -219,11 +224,13 @@ a.paint:hover{text-decoration:underline}
 .board.short .topnav{margin:0}
 
 @media (max-width:640px){
-  .topnav{justify-content:flex-start;gap:6px;margin:-6px 0 16px}
-  .topnav a{font-size:14px;padding:4px 8px;border-width:2px}
+  .topnav{justify-content:flex-start;gap:8px;margin:-6px 0 16px}
+  .topnav a{font-size:14px;padding:8px 12px;border-width:2px;min-height:44px;display:inline-flex;align-items:center}
   .find-label{font-size:24px}
-  .find input{font-size:17px}
-  .chip{font-size:14px}
+  .find input{font-size:17px;min-height:48px}
+  .find-clear{min-height:44px}
+  .chip{font-size:14px;min-height:44px;display:inline-flex;align-items:center;padding:10px 14px 10px 24px}
+  .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
   .ask-card{padding:18px 14px 16px}
 }
 @media print{

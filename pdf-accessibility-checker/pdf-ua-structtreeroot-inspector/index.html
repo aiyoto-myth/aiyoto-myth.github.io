@@ -90,7 +90,7 @@
     :root {
       --ink: #0F172A;
       --ink-2: #334155;
-      --muted: #64748B;
+      --muted: #475569;
       --border: #E2E8F0;
       --surface: #FFFFFF;
       --bg: #F8FAFC;
@@ -101,7 +101,7 @@
       --teal-dark: #115E59;
       --red: #B91C1C;
       --red-soft: #FEE2E2;
-      --amber: #B45309;
+      --amber: #92400E;
       --amber-soft: #FEF3C7;
       --green: #15803D;
       --green-soft: #DCFCE7;
@@ -114,6 +114,37 @@
       color: var(--ink);
       background: var(--bg);
       line-height: 1.55;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      background: var(--cobalt);
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      z-index: 1000;
+    }
+    .skip-link:focus {
+      position: fixed;
+      left: 12px;
+      top: 12px;
+      width: auto;
+      height: auto;
+      outline: 3px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid var(--cobalt);
+      outline-offset: 2px;
+    }
+    .topbar a:focus-visible {
+      outline-color: #93C5FD;
     }
     code {
       font-family: var(--mono);
@@ -564,6 +595,10 @@
     @media (max-width: 840px) {
       .hero, .two-col, .three-col, .summary-strip, .dual-cta-strip { grid-template-columns: 1fr; }
     }
+    @media (max-width: 640px) {
+      .btn, .btn-sm { min-height: 44px; padding: 10px 14px; }
+      .nav-links a { min-height: 40px; display: inline-flex; align-items: center; }
+    }
     @media print {
       .topbar, .breadcrumb, .hero, .no-print, footer { display: none !important; }
       body { background: #FFFFFF; }
@@ -572,10 +607,11 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header id="top" class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#top">/StructTreeRoot Binary Inspector <span>Zero-Upload JS</span></a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Primary">
         <a href="#inspector">Inspector</a>
         <a href="#flag-reference">Catalog Flags</a>
         <a href="#tools">Pro, CLI &amp; WP</a>
@@ -587,7 +623,7 @@
     </div>
   </header>
 
-  <main id="top" class="wrap">
+  <main id="main" class="wrap">
     <div class="breadcrumb no-print">
       <a href="https://samsbench.com/">Sam's Bench</a> &rsaquo;
       <a href="/pdf-accessibility-checker/">AccessPDF Accessibility Checker</a> &rsaquo;
@@ -670,13 +706,13 @@
     <section id="flag-reference" class="no-print">
       <h2 class="section-title">What This Browser-Local PDF/UA Binary Inspector Checks</h2>
       <p class="section-sub">Every check below runs purely in client-side JavaScript over the raw PDF structure and inflated non-image streams — zero Acrobat license, zero cloud upload.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="PDF/UA binary catalog flags reference table">
         <table class="ref-table">
           <thead>
             <tr>
-              <th>Raw PDF Flag / Signal</th>
-              <th>What It Means in Plain English</th>
-              <th>Why Naive Tools Miss It</th>
+              <th scope="col">Raw PDF Flag / Signal</th>
+              <th scope="col">What It Means in Plain English</th>
+              <th scope="col">Why Naive Tools Miss It</th>
             </tr>
           </thead>
           <tbody>
@@ -2000,7 +2036,7 @@
 
           var issuesHtml = (r.issues && r.issues.length)
             ? '<div class="subhead">Actionable Accessibility Findings (' + r.issues.length + ')</div>'
-              + '<div class="table-wrap"><table class="issue-table"><thead><tr><th>Severity</th><th>Standard</th><th>Finding</th><th>Remediation</th></tr></thead><tbody>'
+              + '<div class="table-wrap" tabindex="0" role="region" aria-label="Actionable accessibility findings table"><table class="issue-table"><thead><tr><th scope="col">Severity</th><th scope="col">Standard</th><th scope="col">Finding</th><th scope="col">Remediation</th></tr></thead><tbody>'
               + r.issues.map(function (iss) {
                 var sc = iss.severity === 'critical' ? 'pill-fail' : 'pill-warn';
                 return '<tr><td><span class="pill ' + sc + '">' + esc(iss.severity.toUpperCase()) + '</span></td><td><strong>' + esc(iss.wcagRef) + '</strong></td><td>' + esc(iss.title) + '</td><td>' + esc(iss.remediation) + '</td></tr>';
@@ -2019,11 +2055,11 @@
             + '</div>'
             + '</div>'
             + '<div class="subhead">Raw PDF Catalog &amp; Accessibility Flag Table</div>'
-            + '<div class="table-wrap"><table class="flag-table"><thead><tr><th>Catalog / Binary Flag</th><th>Status</th><th>Raw Extracted Value</th><th>Plain-English Meaning</th></tr></thead><tbody>'
+            + '<div class="table-wrap" tabindex="0" role="region" aria-label="Raw PDF catalog and accessibility flag table"><table class="flag-table"><thead><tr><th scope="col">Catalog / Binary Flag</th><th scope="col">Status</th><th scope="col">Raw Extracted Value</th><th scope="col">Plain-English Meaning</th></tr></thead><tbody>'
             + flagRowsHtml
             + '</tbody></table></div>'
             + issuesHtml
-            + '<details class="json-preview no-print"><summary>View Raw Inspection JSON (' + esc(r.filename) + ')</summary><pre>' + esc(singleJsonStr) + '</pre></details>'
+            + '<details class="json-preview no-print"><summary>View Raw Inspection JSON (' + esc(r.filename) + ')</summary><pre tabindex="0">' + esc(singleJsonStr) + '</pre></details>'
             + '</article>';
         }).join('');
       }

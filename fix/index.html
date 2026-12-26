@@ -35,6 +35,10 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--paper-ink);
   font:17px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;
+  background:var(--ink);color:var(--paper);font-weight:700;text-decoration:none;padding:12px 18px;border-radius:6px;z-index:999}
+.skip-link:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;outline:3px solid var(--board);outline-offset:2px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
 .narrow{max-width:860px}
 code{background:rgba(36,26,17,.08);padding:1px 5px;border-radius:4px;font-size:.88em;overflow-wrap:anywhere}
@@ -118,7 +122,7 @@ code{background:rgba(36,26,17,.08);padding:1px 5px;border-radius:4px;font-size:.
 .handover-strip a{color:var(--accent);font-weight:700}
 
 .contact-box{background:#FCF6E8;border:2px solid var(--tag-edge);border-radius:10px;padding:20px 22px;margin-top:24px}
-.contact-box a{color:var(--accent);font-weight:700}
+.contact-box a:not(.btn){color:var(--accent);font-weight:700}
 .stack-filter{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .stack-chip{font:700 14px/1.1 "Instrument Sans",sans-serif;color:var(--ink);background:var(--tag);border:2px solid var(--ink);
   border-radius:999px;padding:7px 14px;cursor:pointer}
@@ -131,6 +135,9 @@ code{background:rgba(36,26,17,.08);padding:1px 5px;border-radius:4px;font-size:.
 @media (max-width:640px){
   .wrap{padding:0 14px}
   .board{padding:20px 0 42px}
+  .topnav a{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px}
+  .stack-chip{min-height:44px;display:inline-flex;align-items:center;padding:10px 16px}
+  .btn{min-height:44px}
   .tag .btn, .tier .tier-actions .btn, .btn-row .btn{width:100%}
   .tier .tier-actions{flex-direction:column}
   .rules li{padding:14px 0 14px 46px}
@@ -146,6 +153,7 @@ code{background:rgba(36,26,17,.08);padding:1px 5px;border-radius:4px;font-size:.
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <div class="bought-banner" id="bought-banner" role="status" aria-live="polite">
   <div class="wrap">
@@ -305,7 +313,7 @@ code{background:rgba(36,26,17,.08);padding:1px 5px;border-radius:4px;font-size:.
   </div>
 </header>
 
-<main class="paper">
+<main class="paper" id="main">
   <div class="wrap narrow">
     <h2 class="h">How a fixed-price fix works</h2>
     <ol class="rules">

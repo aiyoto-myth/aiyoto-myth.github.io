@@ -92,7 +92,7 @@
     :root {
       --ink: #0F172A;
       --ink-2: #334155;
-      --muted: #64748B;
+      --muted: #475569;
       --border: #E2E8F0;
       --surface: #FFFFFF;
       --bg: #F8FAFC;
@@ -103,7 +103,7 @@
       --teal-soft: #F0FDFA;
       --red: #B91C1C;
       --red-soft: #FEE2E2;
-      --amber: #B45309;
+      --amber: #92400E;
       --amber-soft: #FEF3C7;
       --green: #15803D;
       --green-soft: #DCFCE7;
@@ -119,9 +119,36 @@
       background: var(--bg);
       line-height: 1.55;
     }
-    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      background: var(--cobalt);
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      z-index: 1000;
+    }
+    .skip-link:focus {
+      position: fixed;
+      left: 12px;
+      top: 12px;
+      width: auto;
+      height: auto;
+      outline: 3px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
       outline: 3px solid #2563EB;
       outline-offset: 2px;
+    }
+    .topbar a:focus-visible {
+      outline-color: #93C5FD;
     }
     .topbar {
       background: var(--ink);
@@ -752,6 +779,11 @@
       .entity-grid, .four-col, .kpi-strip, .dual-mini-grid { grid-template-columns: 1fr; }
       h1 { font-size: 26px; }
     }
+    @media (max-width: 640px) {
+      .btn, .btn-sm { min-height: 44px; padding: 10px 14px; }
+      .filter-pill { min-height: 44px; padding: 8px 14px; }
+      .nav-links a { min-height: 40px; display: inline-flex; align-items: center; }
+    }
     @media print {
       .topbar, .no-print, footer { display: none !important; }
       body { background: #FFFFFF; }
@@ -761,7 +793,8 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header id="top" class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="/pdf-accessibility-checker/">AccessPDF &amp; WCAG Auditor <span>ADA Title II Triage</span></a>
       <nav class="nav-links" aria-label="Primary navigation">
@@ -775,7 +808,7 @@
     </div>
   </header>
 
-  <main id="top" class="wrap">
+  <main id="main" class="wrap">
     <nav class="breadcrumb no-print" aria-label="Breadcrumb">
       <a href="https://samsbench.com/">Sam's Bench</a> &rsaquo;
       <a href="/pdf-accessibility-checker/">PDF Accessibility Checker</a> &rsaquo;
@@ -934,17 +967,17 @@
         </div>
       </div>
 
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="ADA Title II PDF triage inventory table">
         <table class="triage-table" aria-label="ADA Title II PDF triage inventory">
           <thead>
             <tr>
-              <th style="width:27%;">Document &amp; Triage Rationale</th>
-              <th style="width:15%;">Department</th>
-              <th style="width:12%;">Priority</th>
-              <th style="width:17%;">Triage Action</th>
-              <th style="width:8%;">Pages</th>
-              <th style="width:15%;">Pre-Check / Signals</th>
-              <th style="width:6%;" class="no-print">Edit</th>
+              <th scope="col" style="width:27%;">Document &amp; Triage Rationale</th>
+              <th scope="col" style="width:15%;">Department</th>
+              <th scope="col" style="width:12%;">Priority</th>
+              <th scope="col" style="width:17%;">Triage Action</th>
+              <th scope="col" style="width:8%;">Pages</th>
+              <th scope="col" style="width:15%;">Pre-Check / Signals</th>
+              <th scope="col" style="width:6%;" class="no-print">Edit</th>
             </tr>
           </thead>
           <tbody id="triageBody">
