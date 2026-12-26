@@ -68,7 +68,13 @@
       words: 'snake ball python corn snake reptile frozen feeder mice rats rodents pinky fuzzy hopper freezer order supplier breeder' },
     { slug: 'cape-check', name: 'CAPE Check', p: 'cc', data: ['cc.v1'], trades: ['makers', 'services'],
       who: 'Importers and customs brokers', price: 'Free up to 5 entries · Pro $99 once',
-      words: 'import importer customs broker tariff refund ieepa cape ace es-003 cbp entry liquidation 80 day deadline csv upload duty' }
+      words: 'import importer customs broker tariff refund ieepa cape ace es-003 cbp entry liquidation 80 day deadline csv upload duty' },
+    { slug: 'pdf-accessibility-checker', name: 'AccessPDF & WCAG Client Auditor', p: 'apdf', data: ['apdf.v1'], trades: ['services'],
+      who: 'Agencies, web teams and public-sector compliance', price: 'Free web checker & Chrome Extension · Pro $29/month',
+      words: 'pdf accessibility checker wcag pdf ua ada title ii structtreeroot tags screen reader compliance chrome extension wordpress audit' },
+    { slug: 'consent-pixel-auditor', name: 'ConsentProof', p: 'cprf', data: ['cprf.v1'], trades: ['services'],
+      who: 'Analytics agencies, marketers and privacy teams', price: 'Free web decoder & Chrome Extension · Pro $29/month',
+      words: 'google consent mode v2 gcs gcd datalayer ga4 cookie pixel audit gdpr cipa privacy cmp tag manager chrome extension' }
   ];
   var TRADES = {
     weddings: 'Weddings & events', food: 'Food', music: 'Music & dance', clubs: 'Clubs & shows',
