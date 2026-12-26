@@ -373,11 +373,11 @@
       <div class="eyebrow">100% Browser-Local &bull; Zero Uploads &bull; Zero External JS</div>
       <h1>Google Consent Mode v2, Pixel &amp; Cookie Pre-Checker</h1>
       <p class="lead">
-        Paste any Google <code>gcs</code> / <code>gcd</code> parameter, full <code>/g/collect</code> beacon URL, <code>window.dataLayer</code> JSON, or cookie list below to decode Consent Mode v2 signals, spot timing bugs, check unhashed PII leaks, and classify essential vs. marketing cookies right inside your browser.
+        Paste any Google <code>gcs</code> / <code>gcd</code> parameter (including modern 12-char GA4 strings like <code>13p3p3p3p5l1</code> or <code>13r3rPr2r5l1</code>), full <code>/g/collect</code> beacon URL, <code>window.dataLayer</code> JSON, or cookie list below to decode Consent Mode v2 signals, spot timing bugs, check unhashed PII leaks, and classify essential vs. marketing cookies right inside your browser.
       </p>
       <div class="trust-row">
-        <span class="trust-pill">Decodes gcs &amp; gcd v2</span>
-        <span class="trust-pill">Catches GTM timing bugs</span>
+        <span class="trust-pill">Decodes gcs &amp; modern gcd v2</span>
+        <span class="trust-pill">Catches gtag/GTM timing bugs</span>
         <span class="trust-pill">Essential Cookie Whitelist</span>
         <span class="trust-pill">Local PII Redaction</span>
       </div>
@@ -387,18 +387,18 @@
     <section id="decoder" class="card">
       <h2>Instant Browser-Local Consent Mode v2 &amp; Cookie Decoder</h2>
       <p class="sub-copy">
-        Paste one or more inputs: a raw <code>gcd</code> (e.g. <code>13r3q3r3r5</code>), a <code>gcs</code> (e.g. <code>G100</code>), a GA4 <code>/g/collect?...</code> URL, a JSON <code>dataLayer</code> dump, or comma/newline-separated cookie names. Nothing leaves your browser.
+        Paste one or more inputs: a raw <code>gcd</code> (e.g. <code>13r3r3r3r5l1</code> or <code>13r3rPr2r5l1</code>), a <code>gcs</code> (e.g. <code>G100</code>, <code>G1--</code>, <code>G10-</code>), a GA4 <code>/g/collect?...</code> URL, a JSON <code>dataLayer</code> dump, or comma/newline-separated cookie names. Nothing leaves your browser.
       </p>
 
       <div class="sample-row">
         <span class="sample-label">Try a sample:</span>
         <button type="button" class="btn btn-secondary btn-sm" id="sampleUrlBtn">Broken /g/collect + PII Leak</button>
         <button type="button" class="btn btn-secondary btn-sm" id="sampleDlBtn">dataLayer Timing Bug</button>
-        <button type="button" class="btn btn-secondary btn-sm" id="sampleCleanBtn">Clean v2 (13r3r3r3r5)</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="sampleCleanBtn">Clean v2 (13r3r3r3r5l1)</button>
         <button type="button" class="btn btn-secondary btn-sm" id="sampleCookiesBtn">Cookie Whitelist Test</button>
       </div>
 
-      <textarea id="decoderInput" class="mono-area" placeholder="Paste gcd (e.g. 11p1p1p1p5), gcs (e.g. G100), full /g/collect URL, dataLayer JSON array, or cookie names..."></textarea>
+      <textarea id="decoderInput" class="mono-area" placeholder="Paste gcd (e.g. 13p3p3p3p5l1), gcs (e.g. G100 or G1--), full /g/collect URL, dataLayer JSON array, or cookie names..."></textarea>
 
       <div class="btn-row">
         <button type="button" class="btn btn-primary" id="runDecodeBtn">Decode &amp; Check Locally</button>
@@ -423,7 +423,7 @@
     <section id="extension" class="card">
       <h2 id="pricing">ConsentProof Chrome Extension — Free vs. Pro ($29/mo)</h2>
       <p class="sub-copy">
-        Want 1-click live auditing on any client website directly in Chrome's native Side Panel (with <code>chrome.cookies</code> HttpOnly/Secure/SameSite inspection, multi-pixel detection, 3-State Diff evidence, and white-label client PDFs)?
+        Want 1-click live auditing on any client website directly in Chrome's native Side Panel (with optional single-site <code>chrome.cookies</code> HttpOnly/Secure/SameSite inspection, multi-pixel detection, 3-State Diff Evidence Matrix, and white-label client PDFs)?
       </p>
 
       <div class="compare-grid">
@@ -434,10 +434,10 @@
             <div class="tier-sub">Full 1-click single-page Consent Mode v2, pixel &amp; cookie audit inside Chrome's Side Panel.</div>
             <ul class="tier-list">
               <li>Unlimited single-page audits with 0–100 Tracking &amp; Consent Health Score</li>
-              <li>Live <code>gcs</code> / <code>gcd</code> decoder, <code>dataLayer</code> timing check &amp; <code>google_tag_data.ics</code> readout</li>
-              <li>Multi-pixel inventory (GA4, GTM, Meta CAPI <code>eventID</code> &amp; duplicate PageView, TikTok, UET, LinkedIn, Pinterest, Snap, X)</li>
-              <li>Strict essential cookie whitelist + expiry (&gt;395d) &amp; <code>SameSite=None</code> hygiene checks</li>
-              <li>US CIPA session replay / chat detection, HIPAA/CIPA sensitive-page pre-check flag &amp; local PII redaction</li>
+              <li>Live <code>gcs</code> / modern <code>gcd</code> decoder, <code>dataLayer</code> timing check &amp; <code>google_tag_data.ics</code> readout</li>
+              <li>Multi-pixel inventory (GA4, GTM, Google Ads <code>AW-</code>, Meta CAPI <code>eventID</code> &amp; duplicate PageView, TikTok, UET, LinkedIn, Pinterest, Snap, X)</li>
+              <li>Strict essential cookie whitelist + expiry (&gt;395d) &amp; <code>SameSite=None</code> hygiene checks (with honest JS-only fallback when site access is not granted)</li>
+              <li>US CIPA session replay / chat detection, healthcare HIPAA/CIPA sensitive-page pre-check flag &amp; end-to-end local PII redaction</li>
               <li>Live State 1 (Pre-Consent) preview in the 3-State Diff tab</li>
               <li>Summary HTML/Print-PDF (with ConsentProof attribution), Summary CSV &amp; Copy JSON</li>
             </ul>
@@ -454,10 +454,10 @@
             <div class="tier-sub">Built for analytics agencies, PPC managers &amp; privacy consultants delivering client audit evidence.</div>
             <ul class="tier-list">
               <li><strong>Everything in Free</strong>, plus:</li>
-              <li><strong>Full 3-State Consent Evidence Diff:</strong> Capture State 1 (Pre-Consent) &rarr; State 2 (After Reject All) &rarr; State 3 (After Accept All) to prove pre-consent leaks and tags ignoring Reject All</li>
-              <li><strong>Multi-Page Funnel &amp; Attribution Recorder (up to 10 pages):</strong> Track <code>utm_*</code>, <code>gclid</code>, <code>fbclid</code>, <code>ttclid</code>, <code>msclkid</code> retention &amp; GA4 e-commerce events (<code>view_item</code>, <code>add_to_cart</code>, <code>begin_checkout</code>, <code>purchase</code>)</li>
+              <li><strong>Full 3-State Consent Evidence Diff + Per-Tracker/Cookie Matrix:</strong> Capture State 1 (Pre-Consent) &rarr; State 2 (After Reject All) &rarr; State 3 (After Accept All) to prove pre-consent leaks, tags ignoring Reject All, and compliant cookieless pings</li>
+              <li><strong>Multi-Page Funnel &amp; Attribution Recorder (up to 10 pages):</strong> Track <code>utm_*</code>, <code>gclid</code> (<code>_gcl_aw</code>), <code>fbclid</code> (<code>_fbc</code>), <code>ttclid</code>, <code>msclkid</code> retention &amp; GA4 e-commerce events (<code>view_item</code>, <code>add_to_cart</code>, <code>begin_checkout</code>, <code>purchase</code>)</li>
               <li><strong>White-Label Client PDF / HTML Reports:</strong> Custom Agency Name, Auditor Name, Client Name &amp; Brand Accent Color (removes ConsentProof branding)</li>
-              <li><strong>Full Evidence CSV Export:</strong> Complete cookie flags, 3-State transitions &amp; funnel step breakdown</li>
+              <li><strong>Full Evidence CSV Export:</strong> Complete cookie flags, 3-State signal transitions, Per-Tracker/Cookie Evidence Matrix &amp; funnel step breakdown</li>
             </ul>
           </div>
           <div>
@@ -470,22 +470,30 @@
     <!-- PRIVACY POLICY -->
     <section id="privacy" class="privacy-section">
       <h2>Privacy Policy — ConsentProof: Consent Mode v2 &amp; Pixel Audit</h2>
-      <div class="privacy-meta">Last updated: December 26, 2026 &bull; Applies to the ConsentProof Chrome Extension (v1.0.0+) and https://samsbench.com/consent-pixel-auditor/</div>
+      <div class="privacy-meta">Last updated: December 26, 2026 &bull; Applies to the ConsentProof Chrome Extension (v1.0.1+) and https://samsbench.com/consent-pixel-auditor/</div>
       <ol class="privacy-list">
         <li>
           <strong>100% Local-Only Auditing &amp; Zero Telemetry:</strong> Both the ConsentProof Chrome Extension and this companion web decoder perform all Google Consent Mode v2 decoding, <code>dataLayer</code> timing analysis, pixel detection, and cookie hygiene inspection exclusively inside your local browser. Webpage DOM content, resource URLs, cookie values, and browsing history are never uploaded to, stored on, or shared with our servers.
         </li>
         <li>
-          <strong>Minimal Chrome Permissions (<code>activeTab</code>, <code>cookies</code> &amp; Optional <code>optional_host_permissions</code>):</strong> The extension does not request broad mandatory <code>&lt;all_urls&gt;</code> permissions at install. It uses <code>activeTab</code> and <code>scripting</code> to read page signals only when you click "Audit Active Page" or capture a step, and uses Chrome's <code>cookies</code> API to inspect cookie metadata (<code>httpOnly</code>, <code>secure</code>, <code>sameSite</code>, <code>expirationDate</code>) for the audited URL (cookie values are never stored or exported). Optional multi-origin host permissions (<code>optional_host_permissions</code>) are strictly opt-in and only requested if you explicitly click "Grant Optional Multi-Origin Access" for multi-domain funnel captures.
+          <strong>Explicit Chrome Permissions (1-to-1 Disclosure):</strong> ConsentProof declares zero broad mandatory <code>&lt;all_urls&gt;</code> permissions at install. The 6 manifest permissions are used strictly as follows:
+          <ul>
+            <li><code>activeTab</code>: Grants temporary, user-initiated access to the active tab ONLY when you click the toolbar icon and run an audit or capture a step.</li>
+            <li><code>sidePanel</code>: Renders the ConsentProof interface in Chrome's native Side Panel with zero DOM overlays injected into webpages.</li>
+            <li><code>storage</code>: Saves optional local white-label preferences (Agency Name, Auditor Name, Brand Accent Color) and Pro verification state in <code>chrome.storage.local</code>, and passes redacted report payloads temporarily via <code>chrome.storage.session</code> (immediately deleted after rendering <code>report.html</code>).</li>
+            <li><code>scripting</code>: Injects the locally bundled, read-only <code>page_collector.js</code> into the active tab's <code>MAIN</code> world on user click to inspect <code>dataLayer</code>, <code>google_tag_data.ics</code>, Performance resource URLs, and CMP/IAB globals. Zero remote code is ever loaded.</li>
+            <li><code>cookies</code>: Reads cookie metadata (<code>httpOnly</code>, <code>secure</code>, <code>sameSite</code>, <code>expirationDate</code>, <code>domain</code>) via <code>chrome.cookies.getAll({ url })</code> when you grant optional single-origin access for that site (cookie values are never stored or exported). Without host access, ConsentProof falls back honestly to a limited JS-only cookie name view.</li>
+            <li><code>optional_host_permissions</code> (<code>https://*/*</code>, <code>http://*/*</code>): Strictly opt-in and never requested at install. Because MV3 <code>activeTab</code> does not grant <code>chrome.cookies.getAll</code> access and expires on reload/navigation, clicking "Grant Site Access" requests permission ONLY for that single origin (e.g. <code>https://example.com/*</code>). You can view and revoke individual granted sites (or all at once) anytime in the Pro &amp; Reports tab.</li>
+          </ul>
         </li>
         <li>
-          <strong>Local Storage (<code>chrome.storage.local</code>):</strong> Optional white-label preferences (Agency Name, Auditor Name, Brand Accent Color), temporary report payloads used to render the MV3 CSP-safe printable report page (<code>report.html</code>), and your Pro verification state are saved strictly locally in <code>chrome.storage.local</code> on your device.
+          <strong>Same-Origin GPC Check (<code>GET /.well-known/gpc.json</code>):</strong> When you trigger an audit on an <code>http(s)</code> page, the local collector sends one credential-free same-origin request (<code>GET /.well-known/gpc.json</code> with <code>credentials: 'omit'</code>) directly to the audited site's own origin to verify whether the site declares Global Privacy Control support. No cookies or personal data are sent.
         </li>
         <li>
-          <strong>Optional Pro Subscription Verification:</strong> No account or login is required for Free features. Only when you voluntarily enter a Whop purchase email or license code inside the "Pro &amp; Reports" tab and click <strong>Activate Pro</strong> does the extension send a single HTTPS POST request to <code>https://app-bizz-api.whop.site/api/verify</code> containing only <code>{ "app": "consentproof-pro", "email": "..." }</code> (or the SHA-256 hash of a license code) to confirm active subscription status.
+          <strong>Optional Pro Subscription Verification &amp; 7-Day Silent Re-Verification:</strong> No account or login is required for Free features. Only when you voluntarily enter a Whop purchase email or license code in the "Pro &amp; Reports" tab and click <strong>Activate Pro</strong> does the extension send an HTTPS POST request to <code>https://app-bizz-api.whop.site/api/verify</code> containing only <code>{ "app": "consentproof-pro", "email": "..." }</code> (or the SHA-256 hash of a license code). For email-activated Pro licenses, the extension performs a lightweight silent re-verification POST (<code>{ "app": "consentproof-pro", "email": "..." }</code>) once every 7 days when the Side Panel opens to confirm active subscription status; network or transient HTTP errors never revoke cached access.
         </li>
         <li>
-          <strong>Strict Local PII Redaction &amp; No Data Selling:</strong> When scanning tracking beacon URLs for accidental unhashed email addresses, phone numbers, or explicit PII parameters, ConsentProof immediately redacts matched values locally (e.g. <code>[REDACTED_EMAIL]</code>, <code>[REDACTED_PHONE]</code>, <code>[REDACTED_PII]</code>) before displaying, storing, or exporting any report. We do not sell user data, run third-party advertising trackers, or build user profiles.
+          <strong>End-to-End Local PII Redaction &amp; No Data Selling:</strong> Before storing, displaying, copying JSON, or exporting HTML/PDF/CSV reports, ConsentProof automatically redacts unhashed email addresses, US phone numbers, and explicit PII parameters across page URLs, pathnames, and tracking beacon query strings (replacing matched values with <code>[REDACTED_EMAIL]</code>, <code>[REDACTED_PHONE]</code>, or <code>[REDACTED_PII]</code> while preserving SHA-256 hashes). We do not sell user data, run third-party advertising trackers, or build user profiles.
         </li>
         <li>
           <strong>Contact &amp; Support:</strong> For privacy questions, data deletion requests regarding a Whop billing email, or technical support, email <a href="mailto:sam@samsbench.com">sam@samsbench.com</a>.
@@ -526,20 +534,20 @@
       { re: /^(_shopify_essential|cart|cart_sig|secure_customer_sig|localization|keep_alive)$/i, vendor: 'Shopify' },
       { re: /^(woocommerce_cart_hash|woocommerce_items_in_cart|wp_woocommerce_session_.*)$/i, vendor: 'WooCommerce' },
       { re: /^(wordpress_logged_in_.*|wp-settings-.*)$/i, vendor: 'WordPress' },
-      { re: /^(OptanonConsent|OptanonAlertBoxClosed|CookieConsent|cookieyes-consent|cmplz_.*|didomi_token|euconsent-v2|usprivacy)$/i, vendor: 'CMP State' },
-      { re: /^(JSESSIONID|PHPSESSID|ASP\.NET_SessionId|csrftoken|XSRF-TOKEN|__Host-.*|__Secure-.*)$/i, vendor: 'Core Session / CSRF' }
+      { re: /^(OptanonConsent|OptanonAlertBoxClosed|CookieConsent|cookieyes-consent|cmplz_.*|didomi_token|euconsent-v2|usprivacy|notice_preferences)$/i, vendor: 'CMP State' },
+      { re: /^(JSESSIONID|PHPSESSID|ASP\.NET_SessionId|csrftoken|XSRF-TOKEN|__Host-.*|__Secure-(auth|authjs|next-auth|session|csrf|xsrf|sid).*)$/i, vendor: 'Core Session / CSRF' }
     ];
 
     var TRACKING_COOKIES = [
       { re: /^(_ga|_ga_.*|_gid|_gat.*)$/i, cat: 'analytics', vendor: 'Google Analytics 4' },
       { re: /^(_pk_.*)$/i, cat: 'analytics', vendor: 'Matomo' },
-      { re: /^(mp_.*|amp_.*|ajs_.*)$/i, cat: 'analytics', vendor: 'Product Analytics' },
-      { re: /^(_fbp|_fbc|fr)$/i, cat: 'marketing', vendor: 'Meta Pixel' },
-      { re: /^(_gcl_au|_gcl_aw|IDE)$/i, cat: 'marketing', vendor: 'Google Ads / DoubleClick' },
+      { re: /^(mp_[a-f0-9]+_mixpanel|amp_.*|ajs_.*)$/i, cat: 'analytics', vendor: 'Product Analytics' },
+      { re: /^(_fbp|_fbc)$/i, cat: 'marketing', vendor: 'Meta Pixel' },
+      { re: /^(_gcl_au|_gcl_aw|IDE|__Secure-3PSID|__Secure-3PAPISID|__Secure-1PSID)$/i, cat: 'marketing', vendor: 'Google Ads / DoubleClick' },
       { re: /^(_ttp|ttclid)$/i, cat: 'marketing', vendor: 'TikTok Pixel' },
       { re: /^(_uetsid|_uetvid)$/i, cat: 'marketing', vendor: 'Microsoft UET' },
       { re: /^(li_fat_id|bcookie)$/i, cat: 'marketing', vendor: 'LinkedIn Insight' },
-      { re: /^(_hj.*|_clck|_clsk|fs_uid)$/i, cat: 'cipa_replay', vendor: 'Session Replay (US CIPA)' },
+      { re: /^(_hj.*|_clck|_clsk|fs_uid|mf_[a-f0-9-]+)$/i, cat: 'cipa_replay', vendor: 'Session Replay (US CIPA)' },
       { re: /^(intercom-.*|driftt_.*|hubspotutk)$/i, cat: 'cipa_chat', vendor: 'Third-Party Chat (US CIPA)' }
     ];
 
@@ -559,23 +567,43 @@
       return '<span class="pill ' + cls + '">' + esc(s.toUpperCase()) + '</span>';
     }
 
+    // A4: Handles G1--, G10-, G11-, G100, G101, G110, G111 cleanly
     function decodeGcs(raw) {
-      var m = /\b(G1([01-])([01-]))\b/i.exec(raw);
+      var m = /(?:^|[^A-Za-z0-9_])(G1([01-])([01-]))(?=$|[^A-Za-z0-9_-])/i.exec(raw);
       if (!m) return null;
       function mapD(c) { return c === '1' ? 'granted' : (c === '0' ? 'denied' : 'not_set'); }
       return { raw: m[1].toUpperCase(), ad_storage: mapD(m[2]), analytics_storage: mapD(m[3]) };
     }
 
+    // A4: Handles modern 12-char GA4 gcd formats (13l3l3l3l1l1, 13p3p3p3p5l1, 13r3r3r3r5l1, 13r3rPr2r5l1, 11p1p1p1p5)
     function decodeGcd(raw) {
-      var m = /\b(\d{2})([a-z])(\d)([a-z])(\d)([a-z])(\d)([a-z])(\d+)\b/i.exec(raw);
+      var m = /(?:^|[^A-Za-z0-9_])(\d{2})([a-z])([0-9A-Z])([a-z])([0-9A-Z])([a-z])([0-9A-Z])([a-z])(\d+[a-z0-9]*)(?=$|[^A-Za-z0-9_])/i.exec(raw);
       if (!m) return null;
+      var full = m[1] + m[2] + m[3] + m[4] + m[5] + m[6] + m[7] + m[8] + m[9];
       var letters = [m[2].toLowerCase(), m[4].toLowerCase(), m[6].toLowerCase(), m[8].toLowerCase()];
       var sigs = {};
       for (var i = 0; i < 4; i++) {
         var ch = letters[i];
         sigs[CORE_V2[i]] = Object.assign({ code: ch }, GCD_MAP[ch] || { status: 'unknown', def: 'unknown', upd: 'unknown', label: 'Unknown' });
       }
-      return { raw: m[0], signals: sigs };
+      return { raw: full, signals: sigs };
+    }
+
+    // B7: Per-token safe multi-pass decodeURIComponent so one malformed % sequence never blocks %40 email detection
+    function safeDecodePerToken(str) {
+      return String(str || '').replace(/[^&\s]+/g, function (tok) {
+        var cur = tok;
+        for (var p = 0; p < 3; p++) {
+          try {
+            var next = decodeURIComponent(cur);
+            if (next === cur) break;
+            cur = next;
+          } catch (_e) {
+            break;
+          }
+        }
+        return cur;
+      });
     }
 
     function classifyCookie(name) {
@@ -621,21 +649,36 @@
         signals.analytics_storage = { status: gcs.analytics_storage, def: 'unknown', upd: 'unknown', code: '', src: 'gcs' };
       }
 
-      // Check if JSON dataLayer array
+      // Check if JSON dataLayer array (B7: show clean parse hint on malformed JSON instead of falling through to cookies)
       var dlParsed = null;
-      if (raw[0] === '[') {
-        try { dlParsed = JSON.parse(raw); } catch (_e) {}
+      var malformedJson = false;
+      if (raw[0] === '[' || raw[0] === '{') {
+        try {
+          dlParsed = JSON.parse(raw);
+        } catch (_e) {
+          malformedJson = true;
+          flags.push({
+            level: 'warning',
+            title: 'Invalid JSON input — could not parse dataLayer dump',
+            body: 'Input starts with "' + raw[0] + '" but failed JSON.parse(). Remove trailing commas, quote property names, or paste the output of JSON.stringify(window.dataLayer).'
+          });
+        }
       }
+
       if (Array.isArray(dlParsed)) {
-        var firstDef = -1, firstGtm = -1;
+        var firstDef = -1, firstGtm = -1, firstConfig = -1, firstDom = -1;
         dlParsed.forEach(function (entry, idx) {
           if (!entry || typeof entry !== 'object') return;
           if (entry.event === 'gtm.js' || typeof entry['gtm.start'] !== 'undefined') {
             if (firstGtm === -1) firstGtm = idx;
           }
+          if (entry.event === 'gtm.dom' || entry.event === 'gtm.load') {
+            if (firstDom === -1) firstDom = idx;
+          }
           var cmd = Array.isArray(entry) ? entry[0] : entry['0'];
           var act = Array.isArray(entry) ? entry[1] : entry['1'];
           var obj = Array.isArray(entry) ? entry[2] : entry['2'];
+          if (cmd === 'config' && firstConfig === -1) firstConfig = idx;
           if (cmd === 'consent' && (act === 'default' || act === 'update') && obj && typeof obj === 'object') {
             if (act === 'default' && firstDef === -1) firstDef = idx;
             CORE_V2.forEach(function (k) {
@@ -648,10 +691,11 @@
             });
           }
         });
-        if (firstDef !== -1 && firstGtm !== -1 && firstDef > firstGtm) {
-          flags.push({ level: 'critical', title: 'Timing Bug: consent default fired AFTER gtm.start', body: 'Entry #' + firstDef + ' (consent default) appears after entry #' + firstGtm + ' (gtm.start). Move gtag("consent","default",...) above the GTM container snippet.' });
-        } else if (firstGtm !== -1 && firstDef === -1) {
-          flags.push({ level: 'critical', title: 'Missing consent default before GTM initialization', body: 'gtm.start was detected with no consent default entry in the pasted dataLayer.' });
+        if (firstDef !== -1 && ((firstConfig !== -1 && firstDef > firstConfig) || (firstDom !== -1 && firstDef > firstDom))) {
+          var afterWhat = (firstConfig !== -1 && firstDef > firstConfig) ? ('gtag("config") (entry #' + firstConfig + ')') : ('gtm.dom/load (entry #' + firstDom + ')');
+          flags.push({ level: 'critical', title: 'Timing Bug: consent default fired AFTER ' + afterWhat, body: 'Entry #' + firstDef + ' (consent default) appears after ' + afterWhat + '. Move gtag("consent","default",...) inline above gtag("config") or use the GTM Consent Initialization trigger.' });
+        } else if ((firstGtm !== -1 || firstConfig !== -1) && firstDef === -1) {
+          flags.push({ level: 'critical', title: 'Missing consent default before Google tag initialization', body: 'GTM/gtag initialization was detected with no consent default entry in the pasted dataLayer.' });
         }
       }
 
@@ -664,9 +708,8 @@
         flags.push({ level: 'warning', title: 'ad_storage granted by default (before user choice)', body: 'For EEA/UK visitors, Consent Mode v2 expects default=denied until explicit user opt-in.' });
       }
 
-      // Check unhashed email / US phone PII in pasted text (strictly redacted)
-      var decoded = raw;
-      try { decoded = decodeURIComponent(raw); } catch (_e) {}
+      // B7: Per-token safe decodeURIComponent for %40 email / US phone PII detection (strictly redacted)
+      var decoded = safeDecodePerToken(raw);
       var hasEmail = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i.test(decoded);
       var hasPhone = /(?:\+?1[\s.-]?)?\(\d{3}\)[\s.-]?\d{3}[\s.-]?\d{4}|\b\d{3}-\d{3}-\d{4}\b/.test(decoded);
       if (hasEmail || hasPhone) {
@@ -676,9 +719,9 @@
         flags.push({ level: 'critical', title: 'Unhashed PII detected in pasted URL/payload (Redacted)', body: 'Redacted preview: ' + redacted.slice(0, 220) });
       }
 
-      // Cookie list detection (when user pastes comma/newline cookie names without JSON/URL)
+      // Cookie list detection (only when NOT JSON, NOT malformed JSON, NOT URL, and no gcd/gcs)
       var cookieRows = [];
-      if (!dlParsed && raw.indexOf('http') !== 0 && !gcd && !gcs) {
+      if (!dlParsed && !malformedJson && raw.indexOf('http') !== 0 && !gcd && !gcs) {
         var tokens = raw.split(/[\s,;]+/).map(function (t) { return t.split('=')[0].trim(); }).filter(Boolean);
         tokens.forEach(function (tok) {
           if (/^[A-Za-z0-9_.\-]{2,80}$/.test(tok)) cookieRows.push(classifyCookie(tok));
@@ -691,11 +734,11 @@
 
       document.getElementById('decoderSummaryLine').innerHTML =
         '<strong>Detected:</strong> <code>gcs=' + esc(gcs ? gcs.raw : 'none') + '</code> &nbsp; <code>gcd=' + esc(gcd ? gcd.raw : 'none') + '</code>' +
-        (dlParsed ? ' &nbsp; <code>dataLayer (' + dlParsed.length + ' entries)</code>' : '') +
+        (Array.isArray(dlParsed) ? ' &nbsp; <code>dataLayer (' + dlParsed.length + ' entries)</code>' : '') +
         (cookieRows.length ? ' &nbsp; <code>' + cookieRows.length + ' cookies classified</code>' : '');
 
       var gridEl = document.getElementById('decoderSignalsGrid');
-      if (hasAny || gcd || gcs || dlParsed) {
+      if (hasAny || gcd || gcs || Array.isArray(dlParsed)) {
         gridEl.classList.remove('hidden');
         gridEl.innerHTML = CORE_V2.map(function (k) {
           var s = signals[k];
@@ -729,22 +772,22 @@
     });
 
     document.getElementById('sampleUrlBtn').addEventListener('click', function () {
-      document.getElementById('decoderInput').value = 'https://www.google-analytics.com/g/collect?v=2&tid=G-DEMO1234&gcs=G100&gcd=13p3p3l3l5&dl=https%3A%2F%2Fclinic.example.com%2Fbook%3Femail%3Dpatient%40example.com%26phone%3D415-555-0199';
+      document.getElementById('decoderInput').value = 'https://www.google-analytics.com/g/collect?v=2&tid=G-DEMO1234&gcs=G100&gcd=13p3p3l3l5l1&dl=https%3A%2F%2Fclinic.example.com%2Fbook%3Femail%3Dpatient%40example.com%26phone%3D415-555-0199';
       runDecode();
     });
     document.getElementById('sampleDlBtn').addEventListener('click', function () {
       document.getElementById('decoderInput').value = JSON.stringify([
-        { 'gtm.start': 1735171200000, event: 'gtm.js' },
+        ['config', 'G-DEMO1234'],
         ['consent', 'default', { ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }]
       ], null, 2);
       runDecode();
     });
     document.getElementById('sampleCleanBtn').addEventListener('click', function () {
-      document.getElementById('decoderInput').value = 'gcs=G111&gcd=13r3r3r3r5';
+      document.getElementById('decoderInput').value = 'gcs=G111&gcd=13r3r3r3r5l1';
       runDecode();
     });
     document.getElementById('sampleCookiesBtn').addEventListener('click', function () {
-      document.getElementById('decoderInput').value = '__cf_bm, __stripe_mid, OptanonConsent, _ga, _fbp, _ttp, _clck, intercom-id-9a1';
+      document.getElementById('decoderInput').value = '__cf_bm, __stripe_mid, OptanonConsent, notice_preferences, _ga, _fbp, _ttp, _clck, __Secure-3PSID, intercom-id-9a1';
       runDecode();
     });
   })();
