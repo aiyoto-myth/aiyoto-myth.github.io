@@ -775,12 +775,12 @@
           <span style="font-size:12px;color:#1E40AF;">Works today in-browser for $29/mo, $249/yr &amp; $45/mo Suite buyers</span>
         </div>
         <div id="wlLockedControls" class="wl-bar-row">
-          <input id="wlEmailInput" class="input-sm" type="text" inputmode="email" autocomplete="email" placeholder="Enter Whop checkout email..." style="min-width:200px;flex:1;">
+          <input id="wlEmailInput" class="input-sm" type="text" inputmode="email" autocomplete="email" aria-label="Whop checkout email address" placeholder="Enter Whop checkout email..." style="min-width:200px;flex:1;">
           <button id="wlVerifyBtn" class="btn btn-primary btn-sm" type="button">Unlock White-Label</button>
           <a class="btn btn-secondary btn-sm track-checkout" data-plan="accesspdf-pro-monthly" href="https://whop.com/checkout/plan_8biXE5HdN2B7V" target="_blank" rel="noopener noreferrer">Get Pro ($29/mo)</a>
         </div>
         <div id="wlUnlockedControls" class="wl-bar-row hidden">
-          <input id="wlAgencyInput" class="input-sm" type="text" placeholder="Your Agency / Consultancy Name" style="min-width:220px;flex:1;">
+          <input id="wlAgencyInput" class="input-sm" type="text" aria-label="Your agency or consultancy name" placeholder="Your Agency / Consultancy Name" style="min-width:220px;flex:1;">
           <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#1E3A8A;">
             Accent
             <input id="wlAccentInput" type="color" value="#1D4ED8" style="width:34px;height:30px;border:1px solid #CBD5E1;border-radius:5px;padding:2px;background:#fff;cursor:pointer;">
@@ -921,13 +921,13 @@
 
         <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12.5px;color:var(--muted);">
           <span>Have scanned PDFs, encrypted files, or a larger batch?</span>
-          <button id="toggleInquiryBtn" class="btn btn-secondary btn-sm" type="button">Open Custom Quote / Audit Summary Drawer</button>
+          <button id="toggleInquiryBtn" class="btn btn-secondary btn-sm" type="button" aria-expanded="false" aria-controls="inquiryDrawer">Open Custom Quote / Audit Summary Drawer</button>
         </div>
 
         <div id="inquiryDrawer" class="inquiry-drawer hidden">
           <h3>Custom Scope Inquiry (No Silent Mailto)</h3>
           <p style="margin:0 0 8px;font-size:13px;color:var(--ink-2);">Copy the pre-filled audit summary below into any email client, open it directly in Gmail Web, or use your default mail app. Please only attach public or blank templates (no PHI).</p>
-          <textarea id="inquiryText" readonly></textarea>
+          <textarea id="inquiryText" aria-label="Pre-filled PDF/UA custom quote inquiry summary" readonly></textarea>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <button id="copyInquiryBtn" class="btn btn-primary btn-sm" type="button">Copy Audit Summary</button>
             <a id="gmailInquiryLink" class="btn btn-teal btn-sm" href="#" target="_blank" rel="noopener noreferrer">Open in Gmail Web</a>
@@ -1930,15 +1930,20 @@
       var days = Math.max(0, Math.ceil((new Date('2027-04-26T00:00:00Z').getTime() - Date.now()) / 86400000));
       $('adaDays').textContent = String(days);
 
-      /* ?bought=1 activation banner */
+      /* ?bought=1 activation banner & #whitelabelBar deep link */
       var sp = new URLSearchParams(window.location.search);
       if (sp.get('bought') === '1' || window.location.hash === '#activate') {
         $('activate').classList.remove('hidden');
         $('resultsSection').classList.remove('hidden');
         trackEvent('accesspdf/activate-banner', 'AccessPDF bought activation banner');
+      } else if (window.location.hash === '#whitelabelBar') {
+        $('resultsSection').classList.remove('hidden');
       }
       $('jumpWlBtn').addEventListener('click', function () {
         $('resultsSection').classList.remove('hidden');
+        if ($('wlEmailInput') && !$('wlLockedControls').classList.contains('hidden')) {
+          setTimeout(function () { $('wlEmailInput').focus(); }, 60);
+        }
       });
       $('copyActivateStepsBtn').addEventListener('click', function () {
         var steps = 'AccessPDF Pro Activation Steps:\n1. Open the AccessPDF Web Checker (https://samsbench.com/pdf-accessibility-checker/) or Chrome Side Panel.\n2. Enter the Whop checkout email you paid with in the White-Label / Pro Unlock bar and click Unlock.\n3. Set your Agency Name and Brand Accent Color for unbranded client PDF/HTML reports.\nNeed help? Email sam@samsbench.com.';
@@ -2014,6 +2019,20 @@
         }
       });
 
+      $('wlEmailInput').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          $('wlVerifyBtn').click();
+        }
+      });
+
+      $('wlAgencyInput').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          $('wlApplyBrandBtn').click();
+        }
+      });
+
       $('wlApplyBrandBtn').addEventListener('click', function () {
         var agency = ($('wlAgencyInput').value || '').trim() || 'Client PDF Accessibility Audit';
         var accent = $('wlAccentInput').value || '#1D4ED8';
@@ -2071,6 +2090,8 @@
       function openInquiryDrawer() {
         updateInquiryDrawer();
         $('inquiryDrawer').classList.remove('hidden');
+        $('toggleInquiryBtn').setAttribute('aria-expanded', 'true');
+        $('toggleInquiryBtn').textContent = 'Hide Custom Quote / Audit Summary Drawer';
         $('inquiryDrawer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         trackEvent('accesspdf/inquiry-open', 'AccessPDF inquiry drawer opened');
       }
@@ -2178,6 +2199,8 @@
           openInquiryDrawer();
         } else {
           $('inquiryDrawer').classList.add('hidden');
+          $('toggleInquiryBtn').setAttribute('aria-expanded', 'false');
+          $('toggleInquiryBtn').textContent = 'Open Custom Quote / Audit Summary Drawer';
         }
       });
 
@@ -2328,6 +2351,14 @@
       $('openInquiryFromStripBtn').addEventListener('click', openInquiryDrawer);
       $('clearResultsBtn').addEventListener('click', function () {
         inspected = [];
+        $('resultsList').innerHTML = '';
+        $('sumTotal').textContent = '0';
+        $('sumPass').textContent = '0';
+        $('sumFail').textContent = '0';
+        $('sumBlocked').textContent = '0';
+        $('autoFixCta').classList.add('hidden');
+        $('failingCtaStrip').classList.add('hidden');
+        $('copySummaryMsg').textContent = '';
         $('resultsSection').classList.add('hidden');
       });
 

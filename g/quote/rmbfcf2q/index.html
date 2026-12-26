@@ -60,9 +60,9 @@ footer a{color:var(--mute)}
 .scr{border-radius:26px;overflow:hidden;background:#fff;min-height:360px;display:flex;flex-direction:column}
 .ph-top{padding:12px 14px 10px;text-align:center;font-size:13px;border-bottom:1px solid #e6e6e6;background:#f7f7f7}
 .ph-top b{display:block;font-size:14px}
-.ph-top small{color:#8a8a8a}
+.ph-top small{color:#595959}
 .ph-body{flex:1;padding:14px 12px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
-.when{font-size:11px;color:#8a8a8a;text-align:center}
+.when{font-size:11px;color:#595959;text-align:center}
 .bub{align-self:flex-start;max-width:92%;background:#e9e9eb;color:#111;border-radius:18px 18px 18px 4px;padding:9px 12px;font-size:13.5px;line-height:1.38;white-space:pre-wrap;word-break:break-word}
 .wa .ph-top{background:#075e54;color:#fff;border:0;text-align:left}
 .wa .ph-top small{color:#cfe9e4}
@@ -91,11 +91,17 @@ footer a{color:var(--mute)}
 footer{overflow-wrap:anywhere}
 @media (max-width:560px){.cta-row{flex-direction:column;align-items:stretch}#buy,#reply,.cta-row #buy,.cta-row #reply{display:block!important;width:100%!important;text-align:center!important;min-height:48px;box-sizing:border-box}.jumpbar{padding:9px 11px;font-size:13.5px}}
 @media (max-width:760px){.hero{padding:12px 0 6px;gap:12px}.hero h1{font-size:23px}.phone{width:240px}.scr{min-height:280px}}
+
+/* g-a11y-v1 */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label.q{display:block}
 </style>
 <!-- g-conv-v2 -->
+<!-- g-a11y-v1 -->
 </head>
 <body>
 <div class="wrap">
+<main>
 <div class="hero">
 <div>
 <p class="made">Made for Gord Hunt Window Cleaning by Sam &middot; a working preview</p>
@@ -117,12 +123,12 @@ footer{overflow-wrap:anywhere}
 <div class="q">What do you need?</div>
 <div class="chips" id="svc"></div>
 <div id="opts">
-<div id="o-home" class="hide"><div class="row"><div><div class="q">Home size</div><select id="size"></select></div><div><div class="q" id="storyq"></div><select id="stories"></select></div></div></div>
-<div id="o-win" class="hide"><div class="q">Windows</div><select id="win"></select></div>
-<div id="o-drive" class="hide"><div class="q" id="driveq"></div><select id="drive"></select></div>
-<div id="o-deck" class="hide"><div class="q" id="deckq"></div><select id="deck"></select></div>
-<div id="o-solar" class="hide"><div class="q">Solar panels</div><select id="solar"><option value="0">Up to 12 panels</option><option value="1">13–24 panels</option><option value="2">25 or more</option></select></div>
-<div id="o-area"><div class="q">Where is the job?</div><select id="town"></select></div>
+<div id="o-home" class="hide"><div class="row"><div><label class="q" for="size">Home size</label><select id="size"></select></div><div><label class="q" id="storyq" for="stories">Stories</label><select id="stories"></select></div></div></div>
+<div id="o-win" class="hide"><label class="q" for="win">Windows</label><select id="win"></select></div>
+<div id="o-drive" class="hide"><label class="q" id="driveq" for="drive">Driveway size</label><select id="drive"></select></div>
+<div id="o-deck" class="hide"><label class="q" id="deckq" for="deck">Deck size</label><select id="deck"></select></div>
+<div id="o-solar" class="hide"><label class="q" for="solar">Solar panels</label><select id="solar"><option value="0">Up to 12 panels</option><option value="1">13–24 panels</option><option value="2">25 or more</option></select></div>
+<div id="o-area"><label class="q" for="town">Where is the job?</label><select id="town"></select></div>
 </div>
 <div class="result" id="res"><div class="empty" id="empty">Pick a service to see a price range.</div><div id="out" class="hide"><div class="lab">Estimated price</div><div class="big" id="big"></div><ul id="lines"></ul><p class="note">A range, not a final price. Final price after a quick look at the property.</p></div></div>
 <a class="send" id="sms" href="#" aria-disabled="true">Text Gord Hunt Window Cleaning this quote</a>
@@ -153,6 +159,7 @@ footer{overflow-wrap:anywhere}
 <p class="fine">Questions? Reply to my email. Quote apps usually bill every month; this is paid once.</p>
 </div>
 
+</main>
 <footer>Made by Sam · <a href="https://samsbench.com/">samsbench.com</a> &middot; <a href="mailto:sam@samsbench.com">sam@samsbench.com</a><br>Not affiliated with Gord Hunt Window Cleaning: this is a preview made for them.</footer>
 </div>
 

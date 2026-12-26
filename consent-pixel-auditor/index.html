@@ -710,6 +710,7 @@
       <div class="btn-row">
         <button type="button" class="btn btn-primary" id="runDecodeBtn">Decode &amp; Check Locally</button>
         <button type="button" class="btn btn-secondary" id="clearDecodeBtn">Clear</button>
+        <span id="decodeInputHint" style="font-size:12.5px;font-weight:600;color:var(--red);" role="status" aria-live="polite"></span>
       </div>
 
       <div id="decoderOutput" class="results-box hidden" aria-live="polite">
@@ -1371,11 +1372,15 @@
     function runDecode() {
       var raw = document.getElementById('decoderInput').value.trim();
       var out = document.getElementById('decoderOutput');
+      var hintEl = document.getElementById('decodeInputHint');
       if (!raw) {
         out.classList.add('hidden');
         lastResult = null;
+        if (hintEl) hintEl.textContent = 'Paste a /g/collect URL, gcd/gcs code, dataLayer JSON, or cookies — or click a preset above.';
+        document.getElementById('decoderInput').focus();
         return;
       }
+      if (hintEl) hintEl.textContent = '';
 
       var res = analyzeInput(raw);
       lastResult = res;
@@ -1537,6 +1542,8 @@
     document.getElementById('clearDecodeBtn').addEventListener('click', function () {
       document.getElementById('decoderInput').value = '';
       document.getElementById('decoderOutput').classList.add('hidden');
+      var hintEl = document.getElementById('decodeInputHint');
+      if (hintEl) hintEl.textContent = '';
       lastResult = null;
     });
 

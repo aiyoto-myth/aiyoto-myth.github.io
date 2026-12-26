@@ -10,12 +10,12 @@
     --bg: #f6f7f9;
     --card: #ffffff;
     --ink: #1e293b;
-    --muted: #64748b;
+    --muted: #334155;
     --line: #e2e8f0;
     --slate: #0f172a;
     --forest: #166534;
     --forest-bg: #dcfce7;
-    --amber: #b45309;
+    --amber: #92400e;
     --amber-bg: #fef3c7;
     --red: #b91c1c;
     --red-bg: #fee2e2;
@@ -23,6 +23,10 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; background: #0f172a; color: #f8fafc; font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: 6px; z-index: 999; }
+  .skip-link:focus { position: fixed; left: 12px; top: 12px; width: auto; height: auto; outline: 3px solid #86efac; outline-offset: 2px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .sb-top a:focus-visible, .cta-bar a:focus-visible { outline-color: #EAD7A6; }
   .sb-top { background: #241A11; color: #F4EBDD; border-bottom: 2px solid #7A4B25; font: 600 13.5px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; }
   .sb-top-in { max-width: 1160px; margin: 0 auto; padding: 9px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   .sb-top a { color: #EAD7A6; text-decoration: none; }
@@ -115,14 +119,14 @@
     margin: 0; background: #f8fafc; border: 1px solid var(--line); border-radius: 8px;
     padding: 12px; font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-x: auto; max-height: 280px;
   }
-  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; overflow-wrap: anywhere; }
+  code { background: #f1f5f9; color: var(--ink); padding: 1px 5px; border-radius: 4px; font-size: 12.5px; overflow-wrap: anywhere; }
   header code { background: rgba(255,255,255,.15); color: #f8fafc; }
   details.proof-box {
     background: var(--card); border: 1px solid var(--line); border-radius: 12px;
     padding: 14px 18px; margin-bottom: 16px;
   }
   details.proof-box summary { cursor: pointer; font-weight: 700; font-size: 15px; color: var(--ink); }
-  .proof-list { margin: 10px 0 0; padding-left: 20px; font-size: 13.5px; color: var(--muted); }
+  .proof-list { margin: 10px 0 0; padding-left: 20px; font-size: 13.5px; color: var(--ink); }
   .proof-list li { margin-bottom: 5px; }
   .cta-bar {
     background: #0f172a; color: #f8fafc; border-radius: 12px; padding: 18px 22px;
@@ -140,6 +144,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <nav class="sb-top" aria-label="Sam's Bench navigation">
   <div class="sb-top-in">
     <a href="https://samsbench.com/fix/" data-gc="fix/demo-back" data-label="wp-contractor-audit">&larr; All working demos</a>
@@ -147,27 +152,27 @@
   </div>
 </nav>
 
-<div class="wrap">
+<main class="wrap" id="main">
   <header>
     <div class="eyebrow">WordPress Technical Audit &amp; Staging Prototype · Sample Showcase: Ridgeview Fence &amp; Deck</div>
     <h1>Ridgeview Fence &amp; Deck — Technical Audit Fixes &amp; Modernized Master Layout</h1>
     <p>Anonymized public showcase based on a real WordPress contractor cleanup (<strong>ridgeviewfence.example</strong> · custom theme <code>Ridgeview-Theme</code> + WP Rocket + Contact Form 7 <code>#1574</code>). Inspect the 7 concrete technical findings below, toggle Before/After Phase 1 impact, and test the multi-city master layout and accessible quote pre-qualifier.</p>
   </header>
 
-  <div class="tabs">
-    <button class="tab-btn active" data-tab="audit">1. Technical Audit Findings (7 Issues)</button>
-    <button class="tab-btn" data-tab="layout">2. Master Layout &amp; Quote Form Demo</button>
-    <button class="tab-btn" data-tab="seo">3. Code Preview &amp; SEO Protection Plan</button>
+  <div class="tabs" role="tablist" aria-label="Demo sections">
+    <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-audit" data-tab="audit">1. Technical Audit Findings (7 Issues)</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-layout" data-tab="layout">2. Master Layout &amp; Quote Form Demo</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-seo" data-tab="seo">3. Code Preview &amp; SEO Protection Plan</button>
   </div>
 
   <!-- TAB 1: AUDIT FINDINGS -->
-  <section class="panel active" id="tab-audit">
+  <section class="panel active" id="tab-audit" role="tabpanel">
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
         <h2 style="margin:0;">Site Health Scorecard — Compare Baseline Site vs. After Phase 1 Cleanup</h2>
         <div class="btn-row" style="margin:0;">
-          <button class="btn-slate" id="btn-mode-before">Baseline Current State</button>
-          <button class="btn-forest" id="btn-mode-after">After Phase 1 Fixes ($249)</button>
+          <button type="button" class="btn-slate" id="btn-mode-before" aria-pressed="true">Baseline Current State</button>
+          <button type="button" class="btn-forest" id="btn-mode-after" aria-pressed="false">After Phase 1 Fixes ($249)</button>
         </div>
       </div>
 
@@ -194,7 +199,7 @@
         </div>
       </div>
 
-      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;" tabindex="0">
         <table>
           <thead>
             <tr><th>#</th><th>Severity</th><th>Observed on ridgeviewfence.example</th><th>Exact Phase 1 Fix (Zero SEO Downtime)</th><th>Status</th></tr>
@@ -206,14 +211,14 @@
   </section>
 
   <!-- TAB 2: MASTER LAYOUT & QUOTE FORM DEMO -->
-  <section class="panel" id="tab-layout">
+  <section class="panel" id="tab-layout" role="tabpanel">
     <div class="grid2">
       <div class="card">
         <h2>Interactive Master Layout Preview (Local SEO Safe)</h2>
         <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted);">Switch Cedar Valley service areas to see how one reusable WordPress master template serves Oakbrook, Pinecrest, Riverbend, Maple Grove, Westfield, and Northgate without repetitive inline CSS/JS.</p>
         <div class="preview-frame">
           <div class="preview-nav">
-            <div><strong>RIDGEVIEW FENCE &amp; DECK</strong> <span style="font-size:12px;color:#94a3b8;">· Serving Cedar Valley Since 1998</span></div>
+            <div><strong>RIDGEVIEW FENCE &amp; DECK</strong> <span style="font-size:12px;color:#cbd5e1;">· Serving Cedar Valley Since 1998</span></div>
             <div style="font-size:12.5px;color:#86efac;">Single H1 · Clean 301 Canonical · Lazy Images</div>
           </div>
           <div class="preview-hero">
@@ -285,17 +290,17 @@
         </form>
 
         <h3 style="margin:14px 0 8px;font-size:12.5px;text-transform:uppercase;color:var(--muted);">Simulated Form Handler &amp; Lead Routing Log</h3>
-        <div class="log" id="form-log"></div>
+        <div class="log" id="form-log" tabindex="0" aria-live="polite"></div>
       </div>
     </div>
   </section>
 
   <!-- TAB 3: CODE PREVIEW & SEO PROTECTION -->
-  <section class="panel" id="tab-seo">
+  <section class="panel" id="tab-seo" role="tabpanel">
     <div class="grid2">
       <div class="card">
         <h2>SEO Ranking Protection Protocol (Zero Traffic Drop)</h2>
-        <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+        <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;" tabindex="0">
           <table>
             <tr><td><strong>1. Staging-First Rollout</strong></td><td>Clone live site to staging subdomain; run full audit &amp; visual diff before touching production.</td></tr>
             <tr><td><strong>2. Exact URL &amp; Slug Lock</strong></td><td>Keep all existing service-area URLs intact; 301 redirect <code>//fence-install/</code> → <code>/fence-install/</code>.</td></tr>
@@ -309,7 +314,7 @@
 
       <div class="card">
         <h2>Preview of Ready-to-Deploy WordPress Fixes (Read-Only Excerpt)</h2>
-        <pre id="code-preview"></pre>
+        <pre id="code-preview" tabindex="0"></pre>
         <p style="margin:10px 0 0;font-size:13px;color:var(--muted);">Full delivery package includes the tested WordPress MU-plugin (<code>rv_audit_fixes.php</code>), WP Rocket-safe Apache security/cache rules (<code>.htaccess</code>), accessible CF7 <code>#1574</code> template, and staging deployment checklist.</p>
       </div>
     </div>
@@ -335,7 +340,7 @@
       <a class="btn btn-email" href="mailto:sam@samsbench.com?subject=Contractor%20WordPress%20Audit%20%26%20Cleanup%20(%24249)" data-gc="fix/email-click" data-label="wp-contractor-audit-email">Email spec / tweak first</a>
     </div>
   </div>
-</div>
+</main>
 
 <script>
 const AUDIT_ITEMS = [
@@ -426,15 +431,26 @@ function renderAudit() {
   }).join("");
 }
 
-document.getElementById("btn-mode-before").addEventListener("click", () => { auditMode = "before"; renderAudit(); });
-document.getElementById("btn-mode-after").addEventListener("click", () => { auditMode = "after"; renderAudit(); });
+document.getElementById("btn-mode-before").addEventListener("click", () => {
+  auditMode = "before";
+  document.getElementById("btn-mode-before").setAttribute("aria-pressed", "true");
+  document.getElementById("btn-mode-after").setAttribute("aria-pressed", "false");
+  renderAudit();
+});
+document.getElementById("btn-mode-after").addEventListener("click", () => {
+  auditMode = "after";
+  document.getElementById("btn-mode-before").setAttribute("aria-pressed", "false");
+  document.getElementById("btn-mode-after").setAttribute("aria-pressed", "true");
+  renderAudit();
+});
 
 // Tabs
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
     document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
     btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
     document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
   });
 });

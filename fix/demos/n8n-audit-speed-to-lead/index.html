@@ -13,12 +13,12 @@
     --paper: #f8fafc;
     --card: #ffffff;
     --ink: #0f172a;
-    --muted: #475569;
+    --muted: #334155;
     --line: #e2e8f0;
-    --red: #dc2626;
-    --amber: #d97706;
-    --green: #16a34a;
-    --blue: #2563eb;
+    --red: #b91c1c;
+    --amber: #92400e;
+    --green: #15803d;
+    --blue: #1d4ed8;
   }
   * { box-sizing: border-box; }
   body {
@@ -27,6 +27,10 @@
     background: var(--paper);
     color: var(--ink);
   }
+  .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; background: #0f172a; color: #f8fafc; font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: 6px; z-index: 999; }
+  .skip-link:focus { position: fixed; left: 12px; top: 12px; width: auto; height: auto; outline: 3px solid #38bdf8; outline-offset: 2px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .sb-top a:focus-visible, .cta-bar a:focus-visible { outline-color: #EAD7A6; }
   .sb-top { background: #241A11; color: #F4EBDD; border-bottom: 2px solid #7A4B25; font: 600 13.5px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; }
   .sb-top-in { max-width: 1140px; margin: 0 auto; padding: 9px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   .sb-top a { color: #EAD7A6; text-decoration: none; }
@@ -89,7 +93,7 @@
   }
   .btn-primary { background: var(--blue); color: #fff; }
   .btn-ok { background: var(--green); color: #fff; }
-  .btn-ok:hover { background: #15803d; }
+  .btn-ok:hover { background: #166534; }
   .btn-dark { background: var(--bg); color: #fff; }
   .btn-ghost { background: #fff; color: var(--ink); border-color: #cbd5e1; }
   .btn-email { background: transparent; color: #f8fafc; border: 1.5px solid #94a3b8; }
@@ -103,7 +107,7 @@
   .t-ok { color: #86efac; }
   .t-err { color: #fca5a5; }
   .t-info { color: #93c5fd; }
-  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; overflow-wrap: anywhere; }
+  code { background: #f1f5f9; color: var(--ink); padding: 1px 5px; border-radius: 4px; font-size: 12.5px; overflow-wrap: anywhere; }
   header code { background: rgba(255,255,255,.15); color: #f8fafc; }
   pre.proof-code {
     margin: 10px 0 0; background: #0b1120; color: #e2e8f0; border-radius: 8px; padding: 12px;
@@ -114,7 +118,7 @@
     padding: 14px 18px; margin-bottom: 16px;
   }
   details.proof-box summary { cursor: pointer; font-weight: 700; font-size: 15px; color: var(--ink); }
-  .proof-list { margin: 10px 0 0; padding-left: 20px; font-size: 13.5px; color: var(--muted); }
+  .proof-list { margin: 10px 0 0; padding-left: 20px; font-size: 13.5px; color: var(--ink); }
   .proof-list li { margin-bottom: 5px; }
   .cta-bar {
     background: var(--bg); color: #f8fafc; border-radius: 12px; padding: 18px 22px;
@@ -133,6 +137,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link no-print" href="#main">Skip to main content</a>
 <nav class="sb-top no-print" aria-label="Sam's Bench navigation">
   <div class="sb-top-in">
     <a href="https://samsbench.com/fix/" data-gc="fix/demo-back" data-label="n8n-audit-speed-to-lead">&larr; All working demos</a>
@@ -140,7 +145,7 @@
   </div>
 </nav>
 
-<div class="wrap">
+<main class="wrap" id="main">
   <header>
     <div class="eyebrow">Phase 1 Architecture &amp; Deliverable Prototype · Ubuntu 24.04 VPS (5.0 GB Docker Cap)</div>
     <h1>Law Firm Speed, WCAG &amp; Vendor Audit Microservice + Sub-60s n8n Speed-to-Lead</h1>
@@ -153,15 +158,15 @@
     </div>
   </header>
 
-  <div class="tabs no-print">
-    <button class="tab active" data-panel="scorecard">1. Private Scorecard (/r/hartman-injury-law)</button>
-    <button class="tab" data-panel="ssrf">2. SSRF &amp; Redis Rate-Limit Tester</button>
-    <button class="tab" data-panel="router">3. Module 5: Speed-to-Lead Simulator</button>
-    <button class="tab" data-panel="artifacts">4. Phase 1 Stack Files &amp; Guardrails</button>
+  <div class="tabs no-print" role="tablist" aria-label="Demo panels">
+    <button type="button" class="tab active" role="tab" aria-selected="true" aria-controls="panel-scorecard" data-panel="scorecard">1. Private Scorecard (/r/hartman-injury-law)</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="panel-ssrf" data-panel="ssrf">2. SSRF &amp; Redis Rate-Limit Tester</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="panel-router" data-panel="router">3. Module 5: Speed-to-Lead Simulator</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="panel-artifacts" data-panel="artifacts">4. Phase 1 Stack Files &amp; Guardrails</button>
   </div>
 
   <!-- PANEL 1: SCORECARD -->
-  <section id="panel-scorecard">
+  <section id="panel-scorecard" role="tabpanel">
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
         <div>
@@ -169,7 +174,7 @@
           <div style="font-size:13px;color:var(--muted);">Report Slug: <code>/r/hartman-injury-law</code> · Mobile Moto G Power (Slow 4G, 4× CPU) · Scan Duration: <code>16.8s</code></div>
         </div>
         <div class="no-print">
-          <button class="btn btn-dark" onclick="window.print()">Print / Export PDF</button>
+          <button type="button" class="btn btn-dark" onclick="window.print()">Print / Export PDF</button>
         </div>
       </div>
 
@@ -199,7 +204,7 @@
       <div class="grid2">
         <div>
           <h3 style="margin:0 0 8px;font-size:14px;">Core Web Vitals (Mobile)</h3>
-          <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+          <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;" tabindex="0">
             <table>
               <thead><tr><th>Metric</th><th>Firm</th><th>Target</th><th>Status</th></tr></thead>
               <tbody>
@@ -212,7 +217,7 @@
         </div>
         <div>
           <h3 style="margin:0 0 8px;font-size:14px;">Detected Vendors, Overlays &amp; Pre-Consent Trackers</h3>
-          <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+          <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;" tabindex="0">
             <table>
               <thead><tr><th>Category</th><th>Detected Signature</th><th>Risk</th></tr></thead>
               <tbody>
@@ -226,7 +231,7 @@
       </div>
 
       <h3 style="margin:16px 0 8px;font-size:14px;"><code>@axe-core/playwright</code> WCAG 2.0/2.1/2.2 AA Violations (Top Failing Selectors)</h3>
-      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;" tabindex="0">
         <table>
           <thead><tr><th>Rule ID</th><th>Impact</th><th>Count</th><th>Failing Selector Sample</th></tr></thead>
           <tbody>
@@ -241,7 +246,7 @@
   </section>
 
   <!-- PANEL 2: SSRF & RATE LIMIT -->
-  <section id="panel-ssrf" hidden>
+  <section id="panel-ssrf" role="tabpanel" hidden>
     <div class="card">
       <h2>Live Module 1 Ingress Guard: <code>POST /api/v1/audit</code></h2>
       <p style="margin:0 0 10px;color:var(--muted);font-size:14px;">Test the exact SSRF validation rules (scheme check + DNS-resolved private/loopback/link-local IP blocking → HTTP <code>400</code>) and Redis sliding IP rate limiter (3 scans/IP/hour → HTTP <code>429</code>).</p>
@@ -250,18 +255,18 @@
           <label for="ssrf-url">Target URL</label>
           <input id="ssrf-url" value="http://127.0.0.1:5678/">
           <div class="btn-row">
-            <button class="btn btn-primary" id="btn-ssrf-test">Send POST /api/v1/audit</button>
-            <button class="btn btn-ghost" data-preset="http://127.0.0.1:5678/">127.0.0.1</button>
-            <button class="btn btn-ghost" data-preset="http://169.254.169.254/latest/meta-data/">AWS/Cloud Meta</button>
-            <button class="btn btn-ghost" data-preset="http://[::1]:8081/">IPv6 ::1</button>
-            <button class="btn btn-ghost" data-preset="https://hartmaninjurylaw.example.com">Valid Law Firm</button>
+            <button type="button" class="btn btn-primary" id="btn-ssrf-test">Send POST /api/v1/audit</button>
+            <button type="button" class="btn btn-ghost" data-preset="http://127.0.0.1:5678/">127.0.0.1</button>
+            <button type="button" class="btn btn-ghost" data-preset="http://169.254.169.254/latest/meta-data/">AWS/Cloud Meta</button>
+            <button type="button" class="btn btn-ghost" data-preset="http://[::1]:8081/">IPv6 ::1</button>
+            <button type="button" class="btn btn-ghost" data-preset="https://hartmaninjurylaw.example.com">Valid Law Firm</button>
           </div>
           <div class="btn-row">
-            <button class="btn btn-ghost" id="btn-reset-rl">Reset IP Rate Limit Counter (<span id="rl-cnt">0</span>/3 used)</button>
+            <button type="button" class="btn btn-ghost" id="btn-reset-rl">Reset IP Rate Limit Counter (<span id="rl-cnt">0</span>/3 used)</button>
           </div>
         </div>
         <div>
-          <div class="term" id="ssrf-log">
+          <div class="term" id="ssrf-log" tabindex="0" aria-live="polite">
             <div class="t-info">[READY] Click any preset or enter a URL to test SSRF + Redis rate-limit logic.</div>
           </div>
         </div>
@@ -270,7 +275,7 @@
   </section>
 
   <!-- PANEL 3: MODULE 5 ROUTER -->
-  <section id="panel-router" hidden>
+  <section id="panel-router" role="tabpanel" hidden>
     <div class="card">
       <h2>Module 5: Sub-60s Inbound Speed-to-Lead n8n Router</h2>
       <div class="grid2">
@@ -289,9 +294,9 @@
             <code>sms_consent === true</code> (Twilio SMS strictly gated on explicit consent)
           </label>
           <div class="btn-row">
-            <button class="btn btn-primary" id="btn-fire-m5">Trigger Inbound Lead Webhook</button>
+            <button type="button" class="btn btn-primary" id="btn-fire-m5">Trigger Inbound Lead Webhook</button>
           </div>
-          <div class="term" id="m5-log" style="margin-top:12px;">
+          <div class="term" id="m5-log" tabindex="0" aria-live="polite" style="margin-top:12px;">
             <div class="t-info">[IDLE] Waiting for HMAC-authenticated POST /webhook/inbound-lead...</div>
           </div>
         </div>
@@ -306,11 +311,11 @@
   </section>
 
   <!-- PANEL 4: ARTIFACTS -->
-  <section id="panel-artifacts" hidden>
+  <section id="panel-artifacts" role="tabpanel" hidden>
     <div class="card">
       <h2>Phase 1 Ready-to-Deploy Artifacts (All Validated Locally)</h2>
       <p style="margin:0 0 12px;color:var(--muted);">Built strictly to Ubuntu 24.04 VPS isolation &amp; memory constraints (<code>cq_net</code>, 5.0 GB total container cap, <code>127.0.0.1</code> port binds, non-root Playwright worker, 7-day Postgres cache TTL):</p>
-      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;" tabindex="0">
         <table>
           <thead><tr><th>Container</th><th>Memory Cap</th><th>Host Bind</th><th>Guardrail</th></tr></thead>
           <tbody>
@@ -333,7 +338,7 @@
       <li><strong>Staging verification:</strong> Local Docker compose smoke test + SSRF unit-test suite (11/11 blocked) + Module 5 consent-gate trace.</li>
       <li><strong>7-day bug-fix warranty:</strong> Free adjustments against the agreed Phase 1 spec for 7 days post-deployment.</li>
     </ul>
-    <pre class="proof-code"># Redacted excerpt — ssrf_guard.py (11/11 private/reserved vectors blocked)
+    <pre class="proof-code" tabindex="0"># Redacted excerpt — ssrf_guard.py (11/11 private/reserved vectors blocked)
 def validate_public_url(raw_url: str) -&gt; str:
     parsed = urlparse(raw_url.strip())
     if parsed.scheme not in ("http", "https"):
@@ -355,14 +360,15 @@ def validate_public_url(raw_url: str) -&gt; str:
       <a class="btn btn-email" href="mailto:sam@samsbench.com?subject=Audit%20Microservice%20%26%20n8n%20Speed-to-Lead%20(%24299)" data-gc="fix/email-click" data-label="n8n-audit-speed-to-lead-email">Email spec / tweak first</a>
     </div>
   </div>
-</div>
+</main>
 
 <script>
 // Tabs
 document.querySelectorAll(".tab").forEach(btn => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
     btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
     const target = btn.dataset.panel;
     ["scorecard", "ssrf", "router", "artifacts"].forEach(p => {
       document.getElementById("panel-" + p).hidden = (p !== target);

@@ -11,12 +11,13 @@
     --bg: #f4f7f5;
     --card: #ffffff;
     --ink: #0f172a;
-    --muted: #64748b;
+    --muted: #334155;
     --line: #e2e8f0;
     --qb: #15803d;
     --qb-dark: #064e3b;
     --qb-bg: #dcfce7;
-    --gold: #d97706;
+    --gold: #92400e;
+    --gold-btn: #b45309;
     --gold-bg: #fef3c7;
     --red: #b91c1c;
     --red-bg: #fee2e2;
@@ -25,6 +26,10 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; background: #064e3b; color: #f8fafc; font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: 6px; z-index: 999; }
+  .skip-link:focus { position: fixed; left: 12px; top: 12px; width: auto; height: auto; outline: 3px solid #86efac; outline-offset: 2px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .sb-top a:focus-visible, .cta-bar a:focus-visible { outline-color: #fde68a; }
   .sb-top { background: #241A11; color: #F4EBDD; border-bottom: 2px solid #7A4B25; font: 600 13.5px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; }
   .sb-top-in { max-width: 1180px; margin: 0 auto; padding: 9px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   .sb-top a { color: #EAD7A6; text-decoration: none; }
@@ -68,7 +73,8 @@
   .btn-qb { background: var(--qb); color: #fff; }
   .btn-qb:hover { background: #166534; }
   .btn-dark { background: #0f172a; color: #fff; }
-  .btn-amber { background: var(--gold); color: #fff; }
+  .btn-amber { background: var(--gold-btn); color: #fff; }
+  .btn-amber:hover { background: #92400e; }
   .btn-ghost { background: #fff; color: var(--ink); border-color: #cbd5e1; }
   .btn-email { background: transparent; color: #f8fafc; border: 1.5px solid #a7f3d0; }
   .btn-email:hover { background: rgba(255,255,255,.1); }
@@ -93,9 +99,9 @@
   .star-btn {
     width: 44px; height: 44px; border-radius: 10px; border: 1px solid #cbd5e1;
     background: #fff; font-size: 20px; cursor: pointer; display: inline-flex;
-    align-items: center; justify-content: center; color: #94a3b8;
+    align-items: center; justify-content: center; color: #475569;
   }
-  .star-btn.lit { background: #fef3c7; border-color: #f59e0b; color: #d97706; }
+  .star-btn.lit { background: #fef3c7; border-color: #b45309; color: #92400e; }
   .pulse-card {
     border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; background: #f8fafc; overflow-wrap: anywhere;
   }
@@ -104,7 +110,7 @@
     padding: 14px 18px; margin-bottom: 16px;
   }
   details.proof-box summary { cursor: pointer; font-weight: 700; font-size: 15px; color: var(--ink); }
-  .proof-list { margin: 10px 0 0; padding-left: 20px; font-size: 13.5px; color: var(--muted); }
+  .proof-list { margin: 10px 0 0; padding-left: 20px; font-size: 13.5px; color: var(--ink); }
   .proof-list li { margin-bottom: 5px; }
   pre.proof-code {
     margin: 10px 0 0; background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 12px;
@@ -118,7 +124,7 @@
   .cta-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .cta-sub { font-size: 12.5px; color: #d1fae5; margin-top: 6px; }
   .cta-sub a { color: #fde68a; font-weight: 600; }
-  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; overflow-wrap: anywhere; }
+  code { background: #f1f5f9; color: var(--ink); padding: 1px 5px; border-radius: 4px; font-size: 12.5px; overflow-wrap: anywhere; }
   header code { background: rgba(255,255,255,.15); color: #f8fafc; }
   @media (max-width: 640px) {
     .cta-bar { flex-direction: column; align-items: stretch; }
@@ -128,6 +134,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <nav class="sb-top" aria-label="Sam's Bench navigation">
   <div class="sb-top-in">
     <a href="https://samsbench.com/fix/" data-gc="fix/demo-back" data-label="make-qb-google-review">&larr; All working demos</a>
@@ -135,7 +142,7 @@
   </div>
 </nav>
 
-<div class="wrap">
+<main class="wrap" id="main">
   <header>
     <div class="eyebrow">Working Make.com Prototype · Native QuickBooks Online → Google Review Automation</div>
     <h1>Automated Google Review Invite After QuickBooks Invoice Payment</h1>
@@ -190,16 +197,16 @@
       <h2>2. Simulate QuickBooks Invoice Payments &amp; Edge Cases</h2>
       <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted);">Fire each real-world QuickBooks scenario below, then click <strong>Run Hourly Dispatcher</strong> to watch Scenario 2 deliver queued invites and stamp the Cooldown Data Store.</p>
       <div class="btn-row">
-        <button class="btn-qb" id="btn-full">1. Full Paid Invoice ($850, Bal $0)</button>
-        <button class="btn-amber" id="btn-partial">2. Partial Deposit ($400/$1,200, Bal $800)</button>
-        <button class="btn-dark" id="btn-repeat">3. Repeat Client (Inside Cooldown)</button>
-        <button class="btn-ghost" id="btn-void">4. Voided / $0 Credit Memo</button>
-        <button class="btn-qb" id="btn-dispatch">▶ Run Scenario 2: Hourly Dispatcher</button>
-        <button class="btn-ghost" id="btn-reset">Reset Sandbox</button>
+        <button type="button" class="btn-qb" id="btn-full">1. Full Paid Invoice ($850, Bal $0)</button>
+        <button type="button" class="btn-amber" id="btn-partial">2. Partial Deposit ($400/$1,200, Bal $800)</button>
+        <button type="button" class="btn-dark" id="btn-repeat">3. Repeat Client (Inside Cooldown)</button>
+        <button type="button" class="btn-ghost" id="btn-void">4. Voided / $0 Credit Memo</button>
+        <button type="button" class="btn-qb" id="btn-dispatch">▶ Run Scenario 2: Hourly Dispatcher</button>
+        <button type="button" class="btn-ghost" id="btn-reset">Reset Sandbox</button>
       </div>
 
       <h3 style="margin:14px 0 6px;font-size:12px;text-transform:uppercase;color:var(--muted);">Make Data Store: Pending &amp; Sent Queue</h3>
-      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;" tabindex="0">
         <table>
           <thead><tr><th>Invoice</th><th>Customer</th><th>Balance</th><th>Send Window</th><th>Status</th></tr></thead>
           <tbody id="queue-body"></tbody>
@@ -207,7 +214,7 @@
       </div>
 
       <h3 style="margin:14px 0 6px;font-size:12px;text-transform:uppercase;color:var(--muted);">Execution &amp; Filter Log</h3>
-      <div class="log" id="qbo-log"></div>
+      <div class="log" id="qbo-log" tabindex="0" aria-live="polite"></div>
     </div>
 
     <!-- 3. CUSTOMER EXPERIENCE & COMPLIANT LOW-SCORE ESCALATION -->
@@ -217,12 +224,12 @@
 
       <div class="pulse-card">
         <div style="font-weight:700;font-size:15px;" id="pulse-title">How did Oakridge Home Services do on Invoice #1048?</div>
-        <div class="star-row" id="star-row">
-          <button type="button" class="star-btn" data-star="1">★</button>
-          <button type="button" class="star-btn" data-star="2">★</button>
-          <button type="button" class="star-btn" data-star="3">★</button>
-          <button type="button" class="star-btn" data-star="4">★</button>
-          <button type="button" class="star-btn lit" data-star="5">★</button>
+        <div class="star-row" id="star-row" role="group" aria-label="Select star rating">
+          <button type="button" class="star-btn" data-star="1" aria-label="Rate 1 star" aria-pressed="false">★</button>
+          <button type="button" class="star-btn" data-star="2" aria-label="Rate 2 stars" aria-pressed="false">★</button>
+          <button type="button" class="star-btn" data-star="3" aria-label="Rate 3 stars" aria-pressed="false">★</button>
+          <button type="button" class="star-btn" data-star="4" aria-label="Rate 4 stars" aria-pressed="false">★</button>
+          <button type="button" class="star-btn lit" data-star="5" aria-label="Rate 5 stars" aria-pressed="true">★</button>
         </div>
 
         <div id="high-rating-box">
@@ -233,7 +240,7 @@
 
         <div id="low-rating-box" style="display:none;">
           <div style="font-weight:700;color:var(--red);margin-bottom:6px;">We want to make this right today.</div>
-          <p style="margin:0 0 8px;font-size:13px;">Tell our manager directly what fell short — this triggers an instant priority email/Slack alert to the owner:</p>
+          <label for="priv-note" style="display:block;margin:0 0 8px;font-size:13px;">Tell our manager directly what fell short — this triggers an instant priority email/Slack alert to the owner:</label>
           <textarea id="priv-note" rows="2" placeholder="e.g. Tech arrived 45 mins late and left debris near the side gate."></textarea>
           <div class="btn-row">
             <button type="button" class="btn-amber" id="btn-send-priv">Send Private Manager Alert</button>
@@ -255,7 +262,7 @@
       <li><strong>Staging verification:</strong> Tested full paid invoice, partial deposit block (<code>Balance &gt; 0</code>), repeat client cooldown block, and $0 credit-memo block.</li>
       <li><strong>7-day bug-fix warranty:</strong> Free adjustments against the agreed spec for 7 days after wiring into your QBO account.</li>
     </ul>
-    <pre class="proof-code">// Redacted filter &amp; queue excerpt — Make.com QBO -&gt; Google Review
+    <pre class="proof-code" tabindex="0">// Redacted filter &amp; queue excerpt — Make.com QBO -&gt; Google Review
 {
   "scenario_1_filter": "Invoice.Balance === 0 &amp;&amp; Invoice.TotalAmt &gt; 0",
   "cooldown_lookup": "DataStore(key=CustomerRef.value, ttl_days=180)",
@@ -274,7 +281,7 @@
       <a class="btn btn-email" href="mailto:sam@samsbench.com?subject=QuickBooks%20to%20Google%20Review%20Make.com%20Build%20(%24229)" data-gc="fix/email-click" data-label="make-qb-google-review-email">Email spec / tweak first</a>
     </div>
   </div>
-</div>
+</main>
 
 <script>
 let queue = [];
@@ -397,7 +404,9 @@ let currentStars = 5;
 function setStars(n) {
   currentStars = n;
   document.querySelectorAll(".star-btn").forEach(b => {
-    b.classList.toggle("lit", Number(b.dataset.star) <= n);
+    const val = Number(b.dataset.star);
+    b.classList.toggle("lit", val <= n);
+    b.setAttribute("aria-pressed", val === n ? "true" : "false");
   });
   const highBox = document.getElementById("high-rating-box");
   const lowBox = document.getElementById("low-rating-box");

@@ -801,6 +801,7 @@
       <div class="btn-row">
         <button type="button" class="btn btn-primary" id="runCheckBtn">Check Timing &amp; Decode Locally</button>
         <button type="button" class="btn btn-secondary" id="clearCheckBtn">Clear</button>
+        <span id="checkInputHint" style="font-size:12.5px;font-weight:600;color:var(--red);" role="status" aria-live="polite"></span>
       </div>
 
       <div id="checkerOutput" class="results-box hidden" aria-live="polite">
@@ -1616,11 +1617,15 @@
     function runCheck() {
       var raw = document.getElementById('checkerInput').value.trim();
       var out = document.getElementById('checkerOutput');
+      var hintEl = document.getElementById('checkInputHint');
       if (!raw) {
         out.classList.add('hidden');
         lastResult = null;
+        if (hintEl) hintEl.textContent = 'Paste window.dataLayer JSON, a /g/collect URL, or a gcd/gcs value — or click a preset above.';
+        document.getElementById('checkerInput').focus();
         return;
       }
+      if (hintEl) hintEl.textContent = '';
 
       var res = analyzeInput(raw);
       lastResult = res;
@@ -1809,6 +1814,8 @@
       setActivePresetBtn('');
       document.getElementById('checkerInput').value = '';
       document.getElementById('checkerOutput').classList.add('hidden');
+      var hintEl = document.getElementById('checkInputHint');
+      if (hintEl) hintEl.textContent = '';
       lastResult = null;
     });
 

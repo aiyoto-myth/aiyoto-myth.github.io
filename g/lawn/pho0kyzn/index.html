@@ -19,12 +19,12 @@ h1{font-size:22px;line-height:1.22;margin:0 0 12px;overflow-wrap:anywhere}
 .ph-top{padding:12px 14px 9px;text-align:center;border-bottom:1px solid #e6e6e6;background:#f7f7f7}
 .av{width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 3px;font-size:14px}
 .ph-top b{display:block;font-size:13.5px;line-height:1.2;overflow-wrap:anywhere}
-.ph-top small{color:#8a8a8a;font-size:11px}
+.ph-top small{color:#595959;font-size:11px}
 .ph-body{flex:1;padding:12px 11px;display:flex;flex-direction:column;justify-content:flex-start;gap:7px}
-.when{font-size:11px;color:#8a8a8a;text-align:center}
+.when{font-size:11px;color:#595959;text-align:center}
 .bub{align-self:flex-start;max-width:94%;background:#e9e9eb;color:#111;border-radius:18px 18px 18px 5px;padding:9px 12px;font-size:13.5px;line-height:1.38;white-space:pre-wrap;word-break:break-word}
 .note{margin-top:auto;background:rgba(245,245,245,.96);border:1px solid #e3e3e3;border-radius:14px;padding:8px 10px;font-size:12.5px;line-height:1.35}
-.note .app{font-size:10.5px;color:#8a8a8a;text-transform:uppercase;letter-spacing:.05em;display:flex;justify-content:space-between}
+.note .app{font-size:10.5px;color:#595959;text-transform:uppercase;letter-spacing:.05em;display:flex;justify-content:space-between}
 .note b{display:block;font-size:12.5px;overflow-wrap:anywhere}
 .note .pv{color:#555;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cap{font-size:12px;color:var(--mute);text-align:center;margin:8px 0 0}
@@ -65,9 +65,14 @@ footer{margin-top:34px;font-size:12px;color:var(--mute);text-align:center}
 footer{overflow-wrap:anywhere}
 @media (max-width:560px){.cta-row{flex-direction:column;align-items:stretch}#buy,#reply,.cta-row #buy,.cta-row #reply{display:block!important;width:100%!important;text-align:center!important;min-height:48px;box-sizing:border-box}.jumpbar{padding:9px 11px;font-size:13.5px}}
 .hero .ph{order:0}
+
+/* g-a11y-v1 */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </style><!-- g-conv-v2 -->
+<!-- g-a11y-v1 -->
 </head>
 <body><div class="wrap">
+<main>
 <p class="made">Made for New Lawn by Sam &middot; ready to send</p>
 <h1>Your spring renewal text and email, written and ready to send</h1>
 <nav class="jumpbar" aria-label="Quick actions"><span class="jmeta">Free sample below &middot; Full package $49 one time</span><span class="jlinks"><a href="#offer">See package &amp; checkout &darr;</a><a href="mailto:sam@samsbench.com?subject=Spring%20renewal%20pack%20%E2%80%94%20New%20Lawn%20%28pho0kyzn%29&amp;body=Hi%20Sam%2C%0A%0AI%27m%20looking%20at%20the%20sample%20page%20for%20New%20Lawn%20%28lawn/pho0kyzn%29.%0A%0AQuestion%20or%20edit%20request%3A%0A" data-reply-link="1">Email Sam</a></span></nav>
@@ -109,7 +114,7 @@ New Lawn
 
 <h2>The text</h2>
 <div class="card">
-<textarea id="text">Hi [First name], it&#x27;s Thiago from New Lawn. We&#x27;re setting this season&#x27;s schedule for the New Lawn Program (6 visits, 8 treatments). Pay for the year in full and save 5%. Reply YES to keep your spot. Reply STOP to opt out.</textarea>
+<label class="k" for="text">Text message</label><textarea id="text">Hi [First name], it&#x27;s Thiago from New Lawn. We&#x27;re setting this season&#x27;s schedule for the New Lawn Program (6 visits, 8 treatments). Pay for the year in full and save 5%. Reply YES to keep your spot. Reply STOP to opt out.</textarea>
 <div class="row"><button class="cp" type="button" data-copy="text">Copy text</button><span class="ok" hidden>Copied</span><span class="fine" id="len"></span></div>
 </div>
 
@@ -130,6 +135,7 @@ New Lawn
   <p class="fine" style="margin:8px 0 6px;font-size:13px;line-height:1.45">Want your towns or offer dates adjusted first? Just reply to my email before ordering.</p>
 <p class="fine">Questions? Just reply to my email. The spring email and text above are yours to use either way.</p>
 </div>
+</main>
 <footer>Made by Sam &middot; samsbench.com &middot; <a href="mailto:sam@samsbench.com">sam@samsbench.com</a></footer>
 </div>
 <script>

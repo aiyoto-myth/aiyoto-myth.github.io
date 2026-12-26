@@ -11,10 +11,10 @@
     --bg: #f5f5f4;
     --card: #ffffff;
     --ink: #1c1917;
-    --muted: #57534e;
+    --muted: #3f3b37;
     --line: #e7e5e4;
     --dark: #111827;
-    --gold: #b45309;
+    --gold: #92400e;
     --gold-bg: #fef3c7;
     --ok: #15803d;
     --ok-bg: #dcfce7;
@@ -25,6 +25,10 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; background: #111827; color: #fafaf9; font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: 6px; z-index: 999; }
+  .skip-link:focus { position: fixed; left: 12px; top: 12px; width: auto; height: auto; outline: 3px solid #fcd34d; outline-offset: 2px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .sb-top a:focus-visible, .cta-bar a:focus-visible { outline-color: #EAD7A6; }
   .sb-top { background: #241A11; color: #F4EBDD; border-bottom: 2px solid #7A4B25; font: 600 13.5px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; }
   .sb-top-in { max-width: 1180px; margin: 0 auto; padding: 9px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   .sb-top a { color: #EAD7A6; text-decoration: none; }
@@ -95,7 +99,7 @@
     padding: 14px 18px; margin-bottom: 16px;
   }
   details.proof-box summary { cursor: pointer; font-weight: 700; font-size: 15px; color: var(--ink); }
-  .proof-list { margin: 10px 0 0; padding-left: 20px; font-size: 13.5px; color: var(--muted); }
+  .proof-list { margin: 10px 0 0; padding-left: 20px; font-size: 13.5px; color: var(--ink); }
   .proof-list li { margin-bottom: 5px; }
   .cta-bar {
     background: #111827; color: #fafaf9; border-radius: 12px; padding: 18px 22px;
@@ -105,7 +109,7 @@
   .cta-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .cta-sub { font-size: 12.5px; color: #d6d3d1; margin-top: 6px; }
   .cta-sub a { color: #fcd34d; font-weight: 600; }
-  code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; overflow-wrap: anywhere; }
+  code { background: #f3f4f6; color: var(--ink); padding: 1px 5px; border-radius: 4px; font-size: 12.5px; overflow-wrap: anywhere; }
   @media (max-width: 640px) {
     .filters > div, .filters select, .filters button { width: 100%; min-width: 0; }
     .cta-bar { flex-direction: column; align-items: stretch; }
@@ -115,6 +119,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <nav class="sb-top" aria-label="Sam's Bench navigation">
   <div class="sb-top-in">
     <a href="https://samsbench.com/fix/" data-gc="fix/demo-back" data-label="wp-gravity-crm">&larr; All working demos</a>
@@ -122,7 +127,7 @@
   </div>
 </nav>
 
-<div class="wrap">
+<main class="wrap" id="main">
   <header>
     <div class="eyebrow">WordPress &amp; Gravity Forms Backend Cleanup Prototype · Prepared for ANB Australasia</div>
     <h1>ANB Athlete Data Map, Gravity Forms (#6/#7) → CRM Sync &amp; Renewal Engine</h1>
@@ -134,9 +139,9 @@
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
       <h2 style="margin:0;">1. Live WordPress Plugin Dependency Map (Protect Registrations First)</h2>
       <div class="btn-row" style="margin:0;">
-        <button class="btn-dark" data-pfilter="all">All 8 Detected Plugins</button>
-        <button class="btn-ghost" data-pfilter="critical">Critical (Forms/Stripe)</button>
-        <button class="btn-ghost" data-pfilter="cleanup">Cleanup Candidates</button>
+        <button type="button" class="btn-dark" data-pfilter="all" aria-pressed="true">All 8 Detected Plugins</button>
+        <button type="button" class="btn-ghost" data-pfilter="critical" aria-pressed="false">Critical (Forms/Stripe)</button>
+        <button type="button" class="btn-ghost" data-pfilter="cleanup" aria-pressed="false">Cleanup Candidates</button>
       </div>
     </div>
     <div class="grid3">
@@ -144,7 +149,7 @@
       <div class="kpi"><div class="lbl">Frontend Asset Footprint</div><div class="val" style="color:var(--gold);">46 CSS / 32 JS</div><div style="font-size:12px;color:var(--muted);">3 overlapping Elementor addon packs + CF7</div></div>
       <div class="kpi"><div class="lbl">Server Header Leak</div><div class="val" style="color:var(--red);">PHP/8.2.36</div><div style="font-size:12px;color:var(--muted);"><code>X-Powered-By</code> exposed · Easy 1-line fix</div></div>
     </div>
-    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;" tabindex="0">
       <table>
         <thead><tr><th>Plugin</th><th>Relied On By</th><th>Assessment</th><th>Safe Action</th></tr></thead>
         <tbody id="plugin-rows"></tbody>
@@ -196,10 +201,10 @@
           <option value="Lapsed">Lapsed</option>
         </select>
       </div>
-      <button class="btn-gold" id="btn-export-csv">Preview Clean CSV Export</button>
+      <button type="button" class="btn-gold" id="btn-export-csv">Preview Clean CSV Export</button>
     </div>
 
-    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;" tabindex="0">
       <table>
         <thead><tr><th>Entry</th><th>Athlete</th><th>State</th><th>Event</th><th>Division(s)</th><th>Membership</th><th>CRM Tags</th></tr></thead>
         <tbody id="athlete-rows"></tbody>
@@ -208,7 +213,7 @@
 
     <div id="csv-wrap" style="margin-top:12px;display:none;">
       <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Excel-Ready UTF-8 CSV Preview (Filtered &amp; Deduplicated)</div>
-      <pre id="csv-preview"></pre>
+      <pre id="csv-preview" tabindex="0"></pre>
     </div>
   </div>
 
@@ -218,22 +223,22 @@
       <h2>3. Simulate Gravity Forms → CRM Sync &amp; Renewal Reminders</h2>
       <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted);">Test real registration/renewal submissions and run the daily membership renewal job twice to verify zero duplicate reminders.</p>
       <div class="btn-row">
-        <button class="btn-gold" id="btn-sim-f6">Submit Form #6 (NSW Competitor)</button>
-        <button class="btn-dark" id="btn-sim-f7">Submit Form #7 (Stripe Renewal)</button>
-        <button class="btn-ghost" id="btn-run-cron">Run Daily Renewal Cron (30d/7d)</button>
-        <button class="btn-ghost" id="btn-rerun-cron">Re-Run Cron (Verify 0 Dupes)</button>
-        <button class="btn-ghost" id="btn-reset">Reset Sandbox</button>
+        <button type="button" class="btn-gold" id="btn-sim-f6">Submit Form #6 (NSW Competitor)</button>
+        <button type="button" class="btn-dark" id="btn-sim-f7">Submit Form #7 (Stripe Renewal)</button>
+        <button type="button" class="btn-ghost" id="btn-run-cron">Run Daily Renewal Cron (30d/7d)</button>
+        <button type="button" class="btn-ghost" id="btn-rerun-cron">Re-Run Cron (Verify 0 Dupes)</button>
+        <button type="button" class="btn-ghost" id="btn-reset">Reset Sandbox</button>
       </div>
       <h3 style="margin:14px 0 8px;font-size:12px;text-transform:uppercase;color:var(--muted);">CRM Sync &amp; Reminder Execution Log</h3>
-      <div class="log" id="crm-log"></div>
+      <div class="log" id="crm-log" tabindex="0" aria-live="polite"></div>
     </div>
 
     <div class="card">
       <h2>4. Branded ANB Confirmation &amp; Renewal Email Preview</h2>
       <div class="btn-row" style="margin:0 0 10px;">
-        <button class="btn-dark" id="btn-tpl-comp">Comp Confirmation (#6)</button>
-        <button class="btn-ghost" id="btn-tpl-ren">7-Day Renewal Reminder</button>
-        <button class="btn-ghost" id="btn-tpl-thx">Membership Thank-You (#7)</button>
+        <button type="button" class="btn-dark" id="btn-tpl-comp" aria-pressed="true">Comp Confirmation (#6)</button>
+        <button type="button" class="btn-ghost" id="btn-tpl-ren" aria-pressed="false">7-Day Renewal Reminder</button>
+        <button type="button" class="btn-ghost" id="btn-tpl-thx" aria-pressed="false">Membership Thank-You (#7)</button>
       </div>
       <div class="email-preview">
         <div class="email-head" id="em-subj">Subject: ANB Australasia — 2027 NSW State Titles Registration Confirmed</div>
@@ -263,7 +268,7 @@
       <a class="btn btn-email" href="mailto:sam@samsbench.com?subject=ANB%20Australasia%20Gravity%20Forms%20%26%20CRM%20Cleanup%20Package" data-gc="fix/email-click" data-label="wp-gravity-crm-email">Email spec / tweak first</a>
     </div>
   </div>
-</div>
+</main>
 
 <script>
 const PLUGINS = [
@@ -345,8 +350,9 @@ function addLog(msg, cls = "l-info") {
 document.querySelectorAll("[data-pfilter]").forEach(btn => {
   btn.addEventListener("click", () => {
     pluginFilter = btn.dataset.pfilter;
-    document.querySelectorAll("[data-pfilter]").forEach(b => b.className = "btn-ghost");
+    document.querySelectorAll("[data-pfilter]").forEach(b => { b.className = "btn-ghost"; b.setAttribute("aria-pressed", "false"); });
     btn.className = "btn-dark";
+    btn.setAttribute("aria-pressed", "true");
     renderPlugins();
   });
 });
@@ -440,6 +446,14 @@ const EMAIL_TEMPLATES = {
 function showTpl(key) {
   document.getElementById("em-subj").textContent = EMAIL_TEMPLATES[key].subj;
   document.getElementById("em-body").innerHTML = EMAIL_TEMPLATES[key].body;
+  const map = { comp: "btn-tpl-comp", ren: "btn-tpl-ren", thx: "btn-tpl-thx" };
+  Object.entries(map).forEach(([k, id]) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.className = k === key ? "btn-dark" : "btn-ghost";
+      el.setAttribute("aria-pressed", k === key ? "true" : "false");
+    }
+  });
 }
 
 document.getElementById("btn-tpl-comp").addEventListener("click", () => showTpl("comp"));

@@ -27,7 +27,7 @@ h1{font-size:clamp(22px,4.4vw,32px);line-height:1.2;margin:0 0 18px;letter-spaci
 .src{font-size:12.5px;margin-top:10px;word-break:break-word}.src a{color:inherit}
 .new .t{font-weight:700;font-size:17px;margin:0 0 8px;line-height:1.3}
 .note{font-size:14px;color:var(--soft);margin:14px 2px 0}
-mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
+mark{background:var(--mark);color:var(--ink);border-radius:3px;padding:0 2px}
 section{margin-top:34px}
 h2{font-size:20px;margin:0 0 4px}.sub{color:var(--soft);font-size:14px;margin:0 0 12px}
 .doc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;white-space:pre-wrap;word-wrap:break-word;
@@ -59,11 +59,17 @@ footer{margin-top:30px;font-size:12.5px;color:var(--soft);text-align:center}foot
 footer{overflow-wrap:anywhere}
 @media (max-width:560px){.cta-row{flex-direction:column;align-items:stretch}#buy,#reply,.cta-row #buy,.cta-row #reply{display:block!important;width:100%!important;text-align:center!important;min-height:48px;box-sizing:border-box}.jumpbar{padding:9px 11px;font-size:13.5px}}
 .offer .fine+.fine{margin-top:8px}
+
+/* g-a11y-v1 */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+mark{color:var(--ink)}
 </style>
 <!-- g-conv-v2 -->
+<!-- g-a11y-v1 -->
 </head>
 <body>
 <div class="wrap">
+<main>
 <p class="for">Made for Allegheny North Veterinary Hospital</p>
 <h1>Your vet tech ad, with the benefits and the weekday clinic hours moved to the top</h1>
 <nav class="jumpbar" aria-label="Quick actions"><span class="jmeta">Free sample below &middot; Full package $99 one time</span><span class="jlinks"><a href="#offer">See package &amp; checkout &darr;</a><a href="mailto:sam@samsbench.com?subject=Job%20ad%20rewrite%20%E2%80%94%20Allegheny%20North%20Vet%20%28pivyv3vd%29&amp;body=Hi%20Sam%2C%0A%0AI%27m%20looking%20at%20the%20sample%20page%20for%20Allegheny%20North%20Vet%20%28hiring/pivyv3vd%29.%0A%0AQuestion%20or%20edit%20request%3A%0A" data-reply-link="1">Email Sam</a></span></nav>
@@ -146,6 +152,7 @@ Apply: Click To Apply Now on our employment page.
 <p class="fine" style="margin-top:6px">The ad above is yours to use either way.</p>
 </div>
 
+</main>
 <footer>Made by Sam · <a href="https://samsbench.com/" rel="noopener">samsbench.com</a> &middot; <a href="mailto:sam@samsbench.com">sam@samsbench.com</a></footer>
 </div>
 <script>

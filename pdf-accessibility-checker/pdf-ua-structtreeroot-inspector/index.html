@@ -2163,6 +2163,13 @@
       $('printBtn').addEventListener('click', function () { window.print(); });
       $('clearResultsBtn').addEventListener('click', function () {
         inspected = [];
+        if ($('resultsList')) $('resultsList').innerHTML = '';
+        if ($('sumTotal')) $('sumTotal').textContent = '0';
+        if ($('sumPass')) $('sumPass').textContent = '0';
+        if ($('sumFail')) $('sumFail').textContent = '0';
+        if ($('sumEncrypted')) $('sumEncrypted').textContent = '0';
+        if ($('failingCtaStrip')) $('failingCtaStrip').classList.add('hidden');
+        if ($('copyFeedback')) $('copyFeedback').textContent = '';
         $('resultsSection').classList.add('hidden');
       });
 

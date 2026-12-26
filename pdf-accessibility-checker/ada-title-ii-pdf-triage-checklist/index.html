@@ -2633,6 +2633,10 @@
   });
 
   $('copyMemoBtn').addEventListener('click', function () {
+    if (!state.items.length) {
+      $('exportStatus').textContent = 'Load or paste PDFs first before copying the budget memo.';
+      return;
+    }
     var b = estimateBudget(state.items, state.ratePerPage);
     var dl = computeDeadlineStatus(state.entityType, new Date());
     var c = b.counts;

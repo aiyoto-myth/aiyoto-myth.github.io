@@ -1644,6 +1644,12 @@
 
       $('clearResultsBtn').addEventListener('click', function () {
         inspected = [];
+        if ($('resultsList')) $('resultsList').innerHTML = '';
+        if ($('sumTotal')) $('sumTotal').textContent = '0';
+        if ($('sumPass')) $('sumPass').textContent = '0';
+        if ($('sumFail')) $('sumFail').textContent = '0';
+        if ($('sumBlocked')) $('sumBlocked').textContent = '0';
+        if ($('copySummaryMsg')) $('copySummaryMsg').textContent = '';
         $('resultsSection').classList.add('hidden');
       });
 

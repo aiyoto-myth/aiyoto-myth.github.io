@@ -13,13 +13,13 @@
     --paper: #f4f6f9;
     --card: #ffffff;
     --ink: #0f172a;
-    --muted: #475569;
+    --muted: #334155;
     --line: #e2e8f0;
     --blue: #1d4ed8;
     --blue-bg: #dbeafe;
     --green: #15803d;
     --green-bg: #dcfce7;
-    --amber: #b45309;
+    --amber: #92400e;
     --amber-bg: #fef3c7;
     --red: #b91c1c;
     --red-bg: #fee2e2;
@@ -32,6 +32,10 @@
     background: var(--paper);
     color: var(--ink);
   }
+  .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; background: #0f172a; color: #f8fafc; font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: 6px; z-index: 999; }
+  .skip-link:focus { position: fixed; left: 12px; top: 12px; width: auto; height: auto; outline: 3px solid #5eead4; outline-offset: 2px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .sb-top a:focus-visible, .cta-bar a:focus-visible { outline-color: #EAD7A6; }
   .sb-top { background: #241A11; color: #F4EBDD; border-bottom: 2px solid #7A4B25; font: 600 13.5px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; }
   .sb-top-in { max-width: 1160px; margin: 0 auto; padding: 9px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   .sb-top a { color: #EAD7A6; text-decoration: none; }
@@ -98,8 +102,8 @@
   .btn-ok { background: var(--green); color: #fff; }
   .btn-ok:hover { background: #166534; }
   .btn-dark { background: var(--bg); color: #fff; }
-  .btn-amber { background: #d97706; color: #fff; }
-  .btn-amber:hover { background: #b45309; }
+  .btn-amber { background: #b45309; color: #fff; }
+  .btn-amber:hover { background: #92400e; }
   .btn-red { background: var(--red); color: #fff; }
   .btn-ghost { background: #fff; color: var(--ink); border-color: #cbd5e1; }
   .btn-email { background: transparent; color: #f8fafc; border: 1.5px solid #94a3b8; }
@@ -127,7 +131,9 @@
   .b-out { align-self: flex-start; background: #e2e8f0; color: var(--ink); border-bottom-left-radius: 3px; }
   .b-in { align-self: flex-end; background: var(--blue); color: #fff; border-bottom-right-radius: 3px; }
   .b-sys { align-self: center; background: #fef3c7; color: #92400e; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 4px 12px; text-align: center; }
-  .b-meta { font-size: 11px; opacity: .75; margin-top: 3px; }
+  .b-meta { font-size: 11px; margin-top: 3px; }
+  .b-out .b-meta { color: #334155; }
+  .b-in .b-meta { color: #e0e7ff; }
 
   table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
   th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -172,7 +178,7 @@
     padding: 14px 18px; margin-bottom: 16px;
   }
   details.proof-box summary { cursor: pointer; font-weight: 700; font-size: 15px; color: var(--ink); }
-  .proof-list { margin: 10px 0 0; padding-left: 20px; font-size: 13.5px; color: var(--muted); }
+  .proof-list { margin: 10px 0 0; padding-left: 20px; font-size: 13.5px; color: var(--ink); }
   .proof-list li { margin-bottom: 5px; }
 
   .cta-bar {
@@ -198,6 +204,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <nav class="sb-top" aria-label="Sam's Bench navigation">
   <div class="sb-top-in">
     <a href="https://samsbench.com/fix/" data-gc="fix/demo-back" data-label="n8n-home-services-ops">&larr; All working demos</a>
@@ -205,7 +212,7 @@
   </div>
 </nav>
 
-<div class="wrap">
+<main class="wrap" id="main">
   <header>
     <div class="eyebrow">Working n8n Automation Prototype · Home Services Operations (Non-Voice Scope)</div>
     <h1>Home Services n8n Lead-Response &amp; Retention Automation Demo</h1>
@@ -232,16 +239,16 @@
     </div>
   </div>
 
-  <div class="tabs" role="tablist">
-    <button class="tab active" data-tab="missed">1. Missed Call → SMS Loop (&lt;60s)</button>
-    <button class="tab" data-tab="weblead">2. Web Lead 60s Consent Guard</button>
-    <button class="tab" data-tab="summary">3. Call Summary Fan-Out</button>
-    <button class="tab" data-tab="quotes">4. Quote Drip Auto-Halt &amp; Maintenance</button>
-    <button class="tab" data-tab="scoring">5. Weekly Call Scoring &amp; n8n Flow</button>
+  <div class="tabs" role="tablist" aria-label="Workflow sandbox tabs">
+    <button type="button" class="tab active" role="tab" aria-selected="true" aria-controls="tab-missed" data-tab="missed">1. Missed Call → SMS Loop (&lt;60s)</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tab-weblead" data-tab="weblead">2. Web Lead 60s Consent Guard</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tab-summary" data-tab="summary">3. Call Summary Fan-Out</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tab-quotes" data-tab="quotes">4. Quote Drip Auto-Halt &amp; Maintenance</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tab-scoring" data-tab="scoring">5. Weekly Call Scoring &amp; n8n Flow</button>
   </div>
 
   <!-- TAB 1: MISSED CALL -> SMS LOOP -->
-  <section id="tab-missed">
+  <section id="tab-missed" role="tabpanel">
     <div class="card">
       <h2>1. Missed Call → Twilio A2P 10DLC Text-Back (&lt;60s) &amp; Two-Way SMS Loop</h2>
       <p class="sub">Fires when an inbound call goes unanswered. Deduplicates by <code>CallSid</code>, checks the opt-out sheet, sends an instant text-back (&lt;5s typical), and handles two-way replies with a strict <strong>never-invent-prices</strong> prompt guardrail and instant <code>STOP</code> opt-out handling.</p>
@@ -252,27 +259,27 @@
           <label class="fld" for="mc-phone">Caller Mobile (E.164)</label>
           <input id="mc-phone" type="text" value="+14045550192">
           <div class="btn-row">
-            <button class="btn btn-teal" id="btn-fire-missed">Simulate Missed Call (&lt;60s Text-Back)</button>
-            <button class="btn btn-ghost" id="btn-reset-sms">Reset Thread</button>
+            <button type="button" class="btn btn-teal" id="btn-fire-missed">Simulate Missed Call (&lt;60s Text-Back)</button>
+            <button type="button" class="btn btn-ghost" id="btn-reset-sms">Reset Thread</button>
           </div>
 
           <h3>Simulate Customer SMS Reply (Inbound Twilio Webhook)</h3>
           <div class="btn-row" style="margin-top:6px;">
-            <button class="btn btn-ghost btn-sm" data-reply="Our AC stopped cooling at 412 Oak St — it's 84 degrees inside, need someone today.">Urgent AC Issue</button>
-            <button class="btn btn-ghost btn-sm" data-reply="How much do you charge to replace a water heater?">Ask For Price (Guardrail Test)</button>
-            <button class="btn btn-red btn-sm" data-reply="STOP">Reply "STOP" (Opt-Out Test)</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-reply="Our AC stopped cooling at 412 Oak St — it's 84 degrees inside, need someone today.">Urgent AC Issue</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-reply="How much do you charge to replace a water heater?">Ask For Price (Guardrail Test)</button>
+            <button type="button" class="btn btn-red btn-sm" data-reply="STOP">Reply "STOP" (Opt-Out Test)</button>
           </div>
           <div style="display:flex;gap:8px;margin-top:8px;">
-            <input id="mc-custom" type="text" placeholder="Type any custom customer SMS reply...">
-            <button class="btn btn-primary" id="btn-send-custom">Send</button>
+            <input id="mc-custom" type="text" aria-label="Custom customer SMS reply" placeholder="Type any custom customer SMS reply...">
+            <button type="button" class="btn btn-primary" id="btn-send-custom">Send</button>
           </div>
 
           <h3>n8n Execution Trace</h3>
-          <div class="term" id="mc-log"></div>
+          <div class="term" id="mc-log" tabindex="0" aria-live="polite"></div>
         </div>
         <div>
           <h3 style="margin-top:0;">Live SMS Thread (<span id="mc-status-badge" class="badge bg-blue">Idle</span>)</h3>
-          <div class="sms-box" id="sms-thread">
+          <div class="sms-box" id="sms-thread" tabindex="0" aria-live="polite">
             <div class="b-sys">Click "Simulate Missed Call" to watch the &lt;60s Twilio text-back fire.</div>
           </div>
         </div>
@@ -281,7 +288,7 @@
   </section>
 
   <!-- TAB 2: WEB LEAD CONSENT GUARD -->
-  <section id="tab-weblead" hidden>
+  <section id="tab-weblead" role="tabpanel" hidden>
     <div class="card">
       <h2>2. Web Lead 60-Second Callback Router (Strict <code>consent === true</code> Guard)</h2>
       <p class="sub">Receives new leads posted by your website/backend webhook. Enforces strict boolean <code>consent === true</code> plus E.164 phone validation and idempotent <code>lead_id</code> checking before dispatching the 60s callback webhook (ready for Retell/Vapi outbound API or owner speed-call).</p>
@@ -303,19 +310,19 @@
             <code>consent === true</code> (Customer explicitly ticked callback consent box)
           </label>
           <div class="btn-row">
-            <button class="btn btn-primary" id="btn-wl-send">Trigger Web Lead Webhook</button>
-            <button class="btn btn-amber" id="btn-wl-noconsent">Test consent === false (Block)</button>
-            <button class="btn btn-ghost" id="btn-wl-dup">Test Duplicate Lead ID</button>
+            <button type="button" class="btn btn-primary" id="btn-wl-send">Trigger Web Lead Webhook</button>
+            <button type="button" class="btn btn-amber" id="btn-wl-noconsent">Test consent === false (Block)</button>
+            <button type="button" class="btn btn-ghost" id="btn-wl-dup">Test Duplicate Lead ID</button>
           </div>
           <h3>Router Execution Log</h3>
-          <div class="term" id="wl-log"></div>
+          <div class="term" id="wl-log" tabindex="0" aria-live="polite"></div>
         </div>
         <div>
           <h3 style="margin-top:0;">Routing Decision &amp; Outbound Dispatch Payload</h3>
           <div id="wl-decision" style="margin-bottom:10px;">
             <span class="badge bg-blue">Waiting for webhook trigger...</span>
           </div>
-          <pre class="json" id="wl-json">{
+          <pre class="json" id="wl-json" tabindex="0">{
   "status": "idle",
   "note": "Fire a web lead on the left to inspect the consent-gated callback payload."
 }</pre>
@@ -325,14 +332,14 @@
   </section>
 
   <!-- TAB 3: CALL SUMMARY FAN-OUT -->
-  <section id="tab-summary" hidden>
+  <section id="tab-summary" role="tabpanel" hidden>
     <div class="card">
       <h2>3. Structured Call Summary Fan-Out (Owner SMS + Email + Sheet + Agency Webhook)</h2>
       <p class="sub">After any inbound or callback conversation completes, n8n formats one structured payload and fans out in parallel to the business owner (SMS + Email), the client Google Sheet log, and your agency master webhook (generic adapter ready to extend to Jobber GraphQL / Housecall Pro REST).</p>
       <div class="btn-row" style="margin-top:0;margin-bottom:14px;">
-        <button class="btn btn-teal" data-cs="booked">Scenario A: Booked Urgent Plumbing Job</button>
-        <button class="btn btn-amber" data-cs="unbooked">Scenario B: Unbooked (Price Objection)</button>
-        <button class="btn btn-ghost" data-cs="nonjob">Scenario C: Non-Job / Sales Pitch (Filtered)</button>
+        <button type="button" class="btn btn-teal" data-cs="booked">Scenario A: Booked Urgent Plumbing Job</button>
+        <button type="button" class="btn btn-amber" data-cs="unbooked">Scenario B: Unbooked (Price Objection)</button>
+        <button type="button" class="btn btn-ghost" data-cs="nonjob">Scenario C: Non-Job / Sales Pitch (Filtered)</button>
       </div>
       <div class="grid2">
         <div>
@@ -343,7 +350,7 @@
           <div id="cs-email" style="border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;font-size:13.5px;overflow-wrap:anywhere;"></div>
 
           <h3>Google Sheets Appended Row (<code>Call_Logs</code>)</h3>
-          <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+          <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;" tabindex="0">
             <table>
               <thead><tr><th>Call ID</th><th>Location</th><th>Real Job</th><th>Booked</th><th>Reason</th></tr></thead>
               <tbody id="cs-sheet"></tbody>
@@ -352,7 +359,7 @@
         </div>
         <div>
           <h3 style="margin-top:0;">Agency Master Webhook JSON Payload</h3>
-          <pre class="json" id="cs-json"></pre>
+          <pre class="json" id="cs-json" tabindex="0"></pre>
           <p style="font-size:12.5px;color:var(--muted);margin-top:8px;">
             <strong>CRM transparency:</strong> Out of the box, this node logs to Google Sheets and posts clean JSON to your agency webhook. Jobber GraphQL or Housecall Pro REST mapping is wired cleanly once invited into a sandbox/client account.
           </p>
@@ -362,38 +369,38 @@
   </section>
 
   <!-- TAB 4: QUOTE DRIP AUTO-HALT & MAINTENANCE -->
-  <section id="tab-quotes" hidden>
+  <section id="tab-quotes" role="tabpanel" hidden>
     <div class="card">
       <h2>4. Unaccepted Quote Follow-Up Drip (Instant Auto-Halt on Reply or Booking)</h2>
       <p class="sub">Runs daily at 09:30 local time (Day 2, Day 5, Day 10 touchpoints). The moment a customer replies by SMS or books the job, <code>POST /webhook/hs-quote-halt</code> flips <code>halted = true</code> immediately so zero awkward follow-ups ever go out.</p>
       <div class="btn-row" style="margin-top:0;margin-bottom:12px;">
-        <button class="btn btn-primary" id="btn-run-drip">▶ Run Daily Quote Drip Cron</button>
-        <button class="btn btn-ghost" id="btn-reset-quotes">Reset Sample Quotes</button>
+        <button type="button" class="btn btn-primary" id="btn-run-drip">▶ Run Daily Quote Drip Cron</button>
+        <button type="button" class="btn btn-ghost" id="btn-reset-quotes">Reset Sample Quotes</button>
       </div>
-      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;" tabindex="0">
         <table>
           <thead><tr><th>Quote</th><th>Customer &amp; Job</th><th>Amount</th><th>Drip Step</th><th>Status</th><th>Simulate Event</th></tr></thead>
           <tbody id="quotes-body"></tbody>
         </table>
       </div>
       <h3>Drip &amp; Auto-Halt Execution Log</h3>
-      <div class="term" id="quotes-log"></div>
+      <div class="term" id="quotes-log" tabindex="0" aria-live="polite"></div>
     </div>
 
     <div class="card">
       <h2>Maintenance (6m / 12m) &amp; Past-Customer Reactivation Guardrails</h2>
       <p class="sub">Included in Package B: weekly scheduled sweep checks completed jobs at 180 and 365 days, enforcing a 90-day touch cooldown and permanent SMS opt-out list before sending Email + SMS reminders.</p>
       <div class="btn-row" style="margin-top:0;margin-bottom:10px;">
-        <button class="btn btn-teal" id="btn-run-maint">▶ Preview 6m/12m Maintenance Sweep</button>
+        <button type="button" class="btn btn-teal" id="btn-run-maint">▶ Preview 6m/12m Maintenance Sweep</button>
       </div>
-      <div class="term" id="maint-log">
+      <div class="term" id="maint-log" tabindex="0" aria-live="polite">
         <div class="t-info">[READY] Click "Preview 6m/12m Maintenance Sweep" to simulate eligibility &amp; cooldown filters.</div>
       </div>
     </div>
   </section>
 
   <!-- TAB 5: WEEKLY CALL SCORING & ARCHITECTURE -->
-  <section id="tab-scoring" hidden>
+  <section id="tab-scoring" role="tabpanel" hidden>
     <div class="card">
       <h2>5. Weekly Owner Call-Scoring Rollup (Booked vs. Missed + Reason Breakdown)</h2>
       <p class="sub">Every Monday at 08:00 local time, n8n aggregates the last 7 days of <code>Call_Logs</code> (automatically separating real job inquiries from spam/vendor calls) and emails the owner a clean booking scorecard while pushing JSON metrics to your agency webhook.</p>
@@ -479,7 +486,7 @@
       <a class="btn btn-email" href="mailto:sam@samsbench.com?subject=Home%20Services%20n8n%20Stack%20(Package%20A%20%2F%20A%2BB)" data-gc="fix/email-click" data-label="n8n-home-services-ops-email">Email spec / tweak first</a>
     </div>
   </div>
-</div>
+</main>
 
 <script>
 const LOCATIONS = {
@@ -499,8 +506,9 @@ function addLog(elId, msg, cls) {
 // Tabs
 document.querySelectorAll(".tab").forEach(btn => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
     btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
     const target = btn.dataset.tab;
     ["missed", "weblead", "summary", "quotes", "scoring"].forEach(t => {
       document.getElementById("tab-" + t).hidden = (t !== target);

@@ -76,8 +76,13 @@ footer{margin-top:36px;font-size:13px;color:var(--muted);text-align:center}
 .reassure a,footer a{color:var(--acc)}
 footer{overflow-wrap:anywhere}
 @media (max-width:560px){.cta-row{flex-direction:column;align-items:stretch}#buy,#reply,.cta-row #buy,.cta-row #reply{display:block!important;width:100%!important;text-align:center!important;min-height:48px;box-sizing:border-box}.jumpbar{padding:9px 11px;font-size:13.5px}}
+
+/* g-a11y-v1 */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 <!-- g-conv-v2 -->
+<!-- g-a11y-v1 -->
 </head>
 <body>
 <div class="wrap">
@@ -88,6 +93,7 @@ footer{overflow-wrap:anywhere}
   <p class="lede">What changes on January 1 for California clients, each figure linked to where it&rsquo;s published, and a January client letter in your firm&rsquo;s voice with the same numbers.</p>
 </header>
 <nav class="jumpbar" aria-label="Quick actions"><span class="jmeta">Free sample below &middot; Full package $97 one time</span><span class="jlinks"><a href="#offer">See package &amp; checkout &darr;</a><a href="mailto:sam@samsbench.com?subject=Estate%20client%20letters%20%E2%80%94%20Andell%20Law%20Group%20%28g13xnimn%29&amp;body=Hi%20Sam%2C%0A%0AI%27m%20looking%20at%20the%20sample%20page%20for%20Andell%20Law%20Group%20%28estate/g13xnimn%29.%0A%0AQuestion%20or%20edit%20request%3A%0A" data-reply-link="1">Email Sam</a></span></nav>
+<main>
 <section class="redline" aria-label="California and federal, 2027">
   
 <div class="bars" aria-label="Federal exclusion, 2011 versus 2027">
@@ -96,7 +102,7 @@ footer{overflow-wrap:anywhere}
   <p class="gap">Plans signed around the 2011 figure (or older A-B formula clauses) were written for a number less than a third of today&rsquo;s. <a class="srcchip" href="https://www.irs.gov/businesses/small-businesses-self-employed/frequently-asked-questions-on-estate-taxes" target="_blank" rel="noopener">IRS estate tax FAQ</a></p>
   <p class="gap">California has required no state estate tax return for deaths on or after January 1, 2005. <a class="srcchip" href="https://www.sco.ca.gov/ardtax_estate_tax.html" target="_blank" rel="noopener">California State Controller</a></p>
 </div>
-  <table><thead><tr><th></th><th>2026</th><th>2027</th><th>Source</th></tr></thead><tbody><tr><th scope="row">Federal basic exclusion (estate, gift, GST)</th><td class="old" data-l="2026: "><s>$15,000,000</s></td><td class="new" data-l="2027: ">$15,480,000</td><td class="s"><a class="srcchip" href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" target="_blank" rel="noopener">IRS Rev. Proc. 2026-35</a></td></tr><tr><th scope="row">Annual gift exclusion, per recipient</th><td class="old" data-l="2026: "><s>$19,000</s></td><td class="new" data-l="2027: ">$20,000</td><td class="s"><a class="srcchip" href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" target="_blank" rel="noopener">IRS Rev. Proc. 2026-35</a></td></tr><tr><th scope="row">Annual exclusion, spouse who is not a U.S. citizen</th><td class="old" data-l="2026: "><s>$194,000</s></td><td class="new" data-l="2027: ">$201,000</td><td class="s"><a class="srcchip" href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" target="_blank" rel="noopener">IRS Rev. Proc. 2026-35</a></td></tr></tbody></table>
+  <table><thead><tr><th scope="col"><span class="sr-only">Item</span></th><th>2026</th><th>2027</th><th>Source</th></tr></thead><tbody><tr><th scope="row">Federal basic exclusion (estate, gift, GST)</th><td class="old" data-l="2026: "><s>$15,000,000</s></td><td class="new" data-l="2027: ">$15,480,000</td><td class="s"><a class="srcchip" href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" target="_blank" rel="noopener">IRS Rev. Proc. 2026-35</a></td></tr><tr><th scope="row">Annual gift exclusion, per recipient</th><td class="old" data-l="2026: "><s>$19,000</s></td><td class="new" data-l="2027: ">$20,000</td><td class="s"><a class="srcchip" href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" target="_blank" rel="noopener">IRS Rev. Proc. 2026-35</a></td></tr><tr><th scope="row">Annual exclusion, spouse who is not a U.S. citizen</th><td class="old" data-l="2026: "><s>$194,000</s></td><td class="new" data-l="2027: ">$201,000</td><td class="s"><a class="srcchip" href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" target="_blank" rel="noopener">IRS Rev. Proc. 2026-35</a></td></tr></tbody></table>
 </section>
 
 <section class="card" aria-label="January client letter draft">
@@ -125,6 +131,7 @@ footer{overflow-wrap:anywhere}
   <p class="fine" style="margin:8px 0 6px;font-size:13px;line-height:1.45">Want a quick edit for your practice first? Just reply to my email before ordering.</p>
   <p class="fine">Questions? Just reply to my email. The January drafts above are yours to use either way.</p>
 </div>
+</main>
 <footer>Made by Sam &middot; samsbench.com &middot; <a href="mailto:sam@samsbench.com">sam@samsbench.com</a></footer>
 </div>
 <script>

@@ -11,13 +11,13 @@
     --bg: #f6f3ec;
     --card: #ffffff;
     --ink: #1c1917;
-    --muted: #57534e;
+    --muted: #3f3b37;
     --line: #e5dfd3;
     --accent: #9a3412;
     --accent-soft: #fff7ed;
     --ok: #15803d;
     --ok-soft: #f0fdf4;
-    --warn: #b45309;
+    --warn: #92400e;
     --warn-soft: #fffbeb;
     --blue: #1d4ed8;
     --blue-soft: #eff6ff;
@@ -29,6 +29,10 @@
     background: var(--bg);
     color: var(--ink);
   }
+  .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; background: #1c1917; color: #fafaf9; font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: 6px; z-index: 999; }
+  .skip-link:focus { position: fixed; left: 12px; top: 12px; width: auto; height: auto; outline: 3px solid #fdba74; outline-offset: 2px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .sb-top a:focus-visible, .cta-bar a:focus-visible { outline-color: #EAD7A6; }
   .sb-top { background: #241A11; color: #F4EBDD; border-bottom: 2px solid #7A4B25; font: 600 13.5px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; }
   .sb-top-in { max-width: 1120px; margin: 0 auto; padding: 9px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   .sb-top a { color: #EAD7A6; text-decoration: none; }
@@ -155,7 +159,7 @@
   .email-meta { font-size: 12.5px; color: var(--muted); border-bottom: 1px dashed var(--line); padding-bottom: 8px; margin-bottom: 10px; }
   .steps { margin: 0; padding-left: 20px; }
   .steps li { margin-bottom: 8px; }
-  code { background: #f3efe6; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; overflow-wrap: anywhere; }
+  code { background: #f3efe6; color: var(--ink); padding: 1px 5px; border-radius: 4px; font-size: 12.5px; overflow-wrap: anywhere; }
   header code { background: rgba(255,255,255,.15); color: #fafaf9; }
   pre.proof-code {
     margin: 10px 0 0; background: #18181b; color: #e4e4e7; border-radius: 8px; padding: 12px;
@@ -168,7 +172,7 @@
   details.proof-box summary {
     cursor: pointer; font-weight: 700; font-size: 15px; color: var(--ink);
   }
-  .proof-list { margin: 10px 0 0; padding-left: 20px; font-size: 13.5px; color: var(--muted); }
+  .proof-list { margin: 10px 0 0; padding-left: 20px; font-size: 13.5px; color: var(--ink); }
   .proof-list li { margin-bottom: 5px; }
   .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
   .cta-bar {
@@ -191,6 +195,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <nav class="sb-top" aria-label="Sam's Bench navigation">
   <div class="sb-top-in">
     <a href="https://samsbench.com/fix/" data-gc="fix/demo-back" data-label="make-class-enrolment">&larr; All working demos</a>
@@ -198,7 +203,7 @@
   </div>
 </nav>
 
-<div class="wrap">
+<main class="wrap" id="main">
   <header>
     <div class="eyebrow">Working Prototype · Make.com 2-Scenario Architecture</div>
     <h1>Class Enrolment Automation (Stripe → Gmail → Sheets → Google Classroom)</h1>
@@ -240,9 +245,9 @@
           <option value="invoice.paid">invoice.paid (Instalment Payment #2 / #3)</option>
         </select>
         <div class="btn-row">
-          <button class="btn-primary" id="btn-pay">Fire Stripe Payment</button>
-          <button class="btn-ghost" id="btn-test-instalment">Test Instalment #2 Dedupe</button>
-          <button class="btn-ghost" id="btn-test-all6">Test All 6 Classes</button>
+          <button type="button" class="btn-primary" id="btn-pay">Fire Stripe Payment</button>
+          <button type="button" class="btn-ghost" id="btn-test-instalment">Test Instalment #2 Dedupe</button>
+          <button type="button" class="btn-ghost" id="btn-test-all6">Test All 6 Classes</button>
         </div>
       </div>
 
@@ -250,22 +255,22 @@
         <h2>2. Simulate Daily Scheduler (Scenario 2)</h2>
         <p style="margin:0 0 10px;color:var(--muted);font-size:13.5px;">Scenario 2 runs once daily at 08:00, checks every active row against its class start date, sends the right reminder, provisions Classroom + Drive at T-7 days, and updates the tracking columns idempotently.</p>
         <div class="btn-row">
-          <button class="btn-blue" id="btn-t7">Run Daily Job @ T-7 Days (Reminder 1 + Classroom + Drive)</button>
-          <button class="btn-ok" id="btn-t24">Run Daily Job @ T-24 Hours (Reminder 2)</button>
-          <button class="btn-ghost" id="btn-reset">Reset Demo Data</button>
+          <button type="button" class="btn-blue" id="btn-t7">Run Daily Job @ T-7 Days (Reminder 1 + Classroom + Drive)</button>
+          <button type="button" class="btn-ok" id="btn-t24">Run Daily Job @ T-24 Hours (Reminder 2)</button>
+          <button type="button" class="btn-ghost" id="btn-reset">Reset Demo Data</button>
         </div>
       </div>
 
       <div class="card">
         <h2>3. Live Make.com Execution Trace</h2>
-        <div class="log" id="log"></div>
+        <div class="log" id="log" tabindex="0" aria-live="polite"></div>
       </div>
     </div>
 
     <div>
       <div class="card">
         <h2>Live Google Sheet: <code>Enrolments</code> Tab</h2>
-        <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+        <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;" tabindex="0">
           <table>
             <thead>
               <tr>
@@ -283,19 +288,19 @@
       </div>
 
       <div class="card">
-        <div class="tabs">
-          <button class="tab active" data-tab="emails">Email Previews</button>
-          <button class="tab" data-tab="classes">6-Class Mapping Table</button>
-          <button class="tab" data-tab="gmail">Fix Personal @gmail.com</button>
-          <button class="tab" data-tab="blueprints">Make JSON Blueprints</button>
+        <div class="tabs" role="tablist" aria-label="Prototype details">
+          <button type="button" class="tab active" role="tab" aria-selected="true" aria-controls="tab-emails" data-tab="emails">Email Previews</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tab-classes" data-tab="classes">6-Class Mapping Table</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tab-gmail" data-tab="gmail">Fix Personal @gmail.com</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tab-blueprints" data-tab="blueprints">Make JSON Blueprints</button>
         </div>
 
-        <div id="tab-emails">
+        <div id="tab-emails" role="tabpanel">
           <div id="email-preview" class="email-box"></div>
         </div>
 
-        <div id="tab-classes" hidden>
-          <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+        <div id="tab-classes" role="tabpanel" hidden>
+          <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;" tabindex="0">
             <table>
               <thead>
                 <tr><th>Class Code</th><th>Schedule</th><th>Start Date</th><th>Instalments</th><th>Classroom ID</th></tr>
@@ -305,7 +310,7 @@
           </div>
         </div>
 
-        <div id="tab-gmail" hidden>
+        <div id="tab-gmail" role="tabpanel" hidden>
           <p style="margin-top:0;font-size:14px;">Make.com blocks default one-click OAuth for personal <code>@gmail.com</code> accounts (Google restricted scope rule). Here is the exact 6-step fix included in handover:</p>
           <ol class="steps">
             <li>Open <strong>Google Cloud Console</strong> → create project <code>Make-Class-Admin</code>.</li>
@@ -317,7 +322,7 @@
           </ol>
         </div>
 
-        <div id="tab-blueprints" hidden>
+        <div id="tab-blueprints" role="tabpanel" hidden>
           <p style="margin-top:0;font-size:14px;">Both validated Make.com scenario blueprints are delivered upon purchase and ready for direct import (<em>Make → Scenarios → Create new → More → Import Blueprint</em>):</p>
           <ul class="proof-list" style="margin-top:6px;">
             <li><code>scenario_1_stripe_enrolment_dedupe.json</code> — Instant Stripe webhook, Data Store dedupe key (<code>lower(email)::payment_link_id</code>), Google Sheet append, Welcome email via Gmail.</li>
@@ -337,7 +342,7 @@
       <li><strong>Staging verification:</strong> Tested across all 6 payment links with 0 duplicate triggers on instalment #2 replays and idempotent T-7d / T-24h reruns.</li>
       <li><strong>7-day bug-fix warranty:</strong> Free adjustments against the agreed spec for 7 days after wiring into your live accounts.</li>
     </ul>
-    <pre class="proof-code">// Redacted manifest excerpt — Make.com Scenario 1 &amp; 2
+    <pre class="proof-code" tabindex="0">// Redacted manifest excerpt — Make.com Scenario 1 &amp; 2
 {
   "package": "make-class-enrolment",
   "scenarios": [
@@ -358,7 +363,7 @@
       <a class="btn btn-email" href="mailto:sam@samsbench.com?subject=Class%20Enrolment%20Make.com%20Build%20(%24249)" data-gc="fix/email-click" data-label="make-class-enrolment-email">Email spec / tweak first</a>
     </div>
   </div>
-</div>
+</main>
 
 <script>
 const CLASSES = [
@@ -561,8 +566,9 @@ document.getElementById("btn-reset").addEventListener("click", initState);
 
 document.querySelectorAll(".tab").forEach(btn => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
     btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
     const target = btn.dataset.tab;
     ["emails", "classes", "gmail", "blueprints"].forEach(id => {
       document.getElementById("tab-" + id).hidden = (id !== target);

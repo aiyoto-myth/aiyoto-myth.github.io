@@ -33,6 +33,13 @@
 .btn-alt{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border-radius:10px;background:transparent;color:var(--ink) !important;border:2px solid var(--ink);text-decoration:none;font-weight:700;font-size:16px}
 .btn-alt:hover{background:var(--ink);color:var(--paper) !important}
 .small-links{margin-top:32px;font-size:15.5px;color:#574B3E}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .pill{background:#173524;color:#A7F3D0;border-color:#2D6A4A}
+  :root:not([data-theme="light"]) .box{background:#231D16;color:#EFE6D8;border-color:#6B583E}
+  :root:not([data-theme="light"]) .small-links{color:#C8B9A6}
+  :root:not([data-theme="light"]) .btn-main{background:#A23B2A;border-color:#A23B2A;color:#FCFAF5 !important}
+  :root:not([data-theme="light"]) .btn-main:hover{background:#8A2B1D;border-color:#8A2B1D}
+}
 @media (max-width:560px){
   .actions{flex-direction:column;align-items:stretch}
   .btn-main,.btn-alt{display:flex;width:100%;text-align:center}
@@ -52,6 +59,7 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <header class="board short">
   <div class="wrap narrow bar">
@@ -60,7 +68,7 @@
   </div>
 </header>
 
-<main class="paper">
+<main class="paper" id="main">
   <article class="wrap narrow prose">
     <span class="pill">Payment received via Whop</span>
     <h1 id="heading">Thanks for your order</h1>
@@ -78,7 +86,7 @@
 
     <div class="actions">
       <a class="btn-main" id="email-btn" href="mailto:sam@samsbench.com?subject=Order%20details%20%E2%80%94%20samsbench">Email Sam with your notes &rarr;</a>
-      <a class="btn-alt" href="/">Back to samsbench.com</a>
+      <a class="btn-alt" id="back-btn" href="/">Back to samsbench.com</a>
     </div>
 
     <p class="small-links">
@@ -199,13 +207,54 @@
     pdf: {
       heading: "Thanks — your PDF Accessibility Checker order is confirmed",
       summary: "Your payment went through via Whop and your receipt is on the way.",
-      sla: "Unlock Pro inside the PDF Accessibility Checker using your checkout email, or wait for Sam's follow-up email within 24 hours if you ordered a manual remediation report.",
+      sla: "Unlock White-Label Pro inside the PDF Accessibility Checker right now using your checkout email, or watch for Sam's follow-up email within 24 hours if you ordered a manual remediation pack.",
       steps: [
-        "Enter your checkout email inside the tool to unlock immediately.",
-        "Need help with a specific ADA / WCAG 2.1 AA report or remediation checklist? Email sam@samsbench.com.",
+        "Open AccessPDF Web Checker below and enter your Whop checkout email to unlock white-label reports immediately.",
+        "Need help with a specific ADA / WCAG 2.1 AA report or remediation batch? Email sam@samsbench.com.",
         "Covered by a 30-day full refund, no questions asked."
       ],
-      subject: "PDF Accessibility Checker order — support"
+      subject: "PDF Accessibility Checker order — support",
+      backHref: "/pdf-accessibility-checker/?bought=1#whitelabelBar",
+      backLabel: "Unlock White-Label Pro now →"
+    },
+    consent: {
+      heading: "Thanks — your ConsentProof Pro order is confirmed",
+      summary: "Your payment went through via Whop and your receipt is on the way.",
+      sla: "Your checkout email unlocks ConsentProof Pro inside the Chrome Side Panel extension, and you can use the browser-local gcd/gcs decoder right away.",
+      steps: [
+        "Open ConsentProof below for full activation instructions and the browser-local Consent Mode v2 decoder.",
+        "Need help diagnosing a specific CMP, dataLayer race condition, or cookie audit? Email sam@samsbench.com.",
+        "Covered by a 30-day full refund, no questions asked."
+      ],
+      subject: "ConsentProof Pro order — activation & support",
+      backHref: "/consent-pixel-auditor/?bought=1",
+      backLabel: "Open ConsentProof activation →"
+    },
+    agency: {
+      heading: "Thanks — your Agency Compliance Suite is active",
+      summary: "Your payment for the Agency Compliance Suite (AccessPDF Pro + ConsentProof Pro) went through via Whop.",
+      sla: "Your single Whop checkout email unlocks BOTH AccessPDF Pro white-label reports today and ConsentProof Pro in Chrome Side Panel.",
+      steps: [
+        "Open AccessPDF Web Checker below and enter your checkout email to unlock white-label PDF reports immediately.",
+        "Use the same checkout email in both Chrome Extensions once installed.",
+        "Covered by a 30-day full refund, no questions asked."
+      ],
+      subject: "Agency Compliance Suite order — support",
+      backHref: "/pdf-accessibility-checker/?bought=1#whitelabelBar",
+      backLabel: "Unlock Agency Suite in AccessPDF →"
+    },
+    formd: {
+      heading: "Thanks — your Form D startup pack is on the way",
+      summary: "Your one-time $149 payment for the current unannounced SEC Form D startup pack went through via Whop.",
+      sla: "Sam will email the full 21-column UTF-8 CSV to the address you paid with, usually the same day (and always within 24 hours).",
+      steps: [
+        "Watch for an email from sam@samsbench.com with the full CSV attached.",
+        "Want the CSV sent to a different team address? Click Email Sam below.",
+        "Covered by a 30-day full refund, no questions asked."
+      ],
+      subject: "Form D startup pack order — delivery email",
+      backHref: "/formd-pack/",
+      backLabel: "Back to Form D pack"
     },
     fix: {
       heading: "Thanks — your fixed-price workflow build is confirmed",
@@ -221,7 +270,10 @@
   };
 
   var params = new URLSearchParams(location.search);
-  var key = (params.get("line") || "").toLowerCase().trim();
+  var key = (params.get("line") || params.get("tool") || "").toLowerCase().trim();
+  if (key === "accesspdf") key = "pdf";
+  if (key === "consentproof") key = "consent";
+  if (key === "formd-pack") key = "formd";
   var cfg = LINES[key];
   if (cfg) {
     document.getElementById("heading").textContent = cfg.heading;
@@ -236,6 +288,13 @@
     });
     document.getElementById("email-btn").href =
       "mailto:sam@samsbench.com?subject=" + encodeURIComponent(cfg.subject);
+    if (cfg.backHref) {
+      var backEl = document.getElementById("back-btn");
+      if (backEl) {
+        backEl.href = cfg.backHref;
+        if (cfg.backLabel) backEl.textContent = cfg.backLabel;
+      }
+    }
   }
 })();
 </script>

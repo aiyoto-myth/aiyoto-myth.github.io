@@ -53,11 +53,16 @@ footer a{color:inherit}
 footer{overflow-wrap:anywhere}
 @media (max-width:560px){.cta-row{flex-direction:column;align-items:stretch}#buy,#reply,.cta-row #buy,.cta-row #reply{display:block!important;width:100%!important;text-align:center!important;min-height:48px;box-sizing:border-box}.jumpbar{padding:9px 11px;font-size:13.5px}}
 .card,article,.q,.nl,.note{overflow-wrap:anywhere}
+
+/* g-a11y-v1 */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 <!-- g-conv-v2 -->
+<!-- g-a11y-v1 -->
 </head>
 <body>
 <div class="wrap">
+<main>
 <div class="tag ui">Made for The Happy Meemaw</div>
 <div class="note ui">
 <p>I wrote up your December 21 episode, <b>“A Chat with Andrew Espantman of Robert Jon &amp; the Wreck”</b>, as an article you can post on your site. It's yours to use for free, as it is or edited.</p>
@@ -119,6 +124,7 @@ footer{overflow-wrap:anywhere}
 <p class="small">Questions? Just reply to my email.</p>
 </div>
 
+</main>
 <footer class="ui">Made by Sam · <a href="https://samsbench.com/">samsbench.com</a> &middot; <a href="mailto:sam@samsbench.com">sam@samsbench.com</a></footer>
 </div>
 <div id="toast" class="ui" role="status" aria-live="polite"></div>

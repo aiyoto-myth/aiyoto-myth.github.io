@@ -76,8 +76,13 @@ footer{margin-top:36px;font-size:13px;color:var(--muted);text-align:center}
 .reassure a,footer a{color:var(--acc)}
 footer{overflow-wrap:anywhere}
 @media (max-width:560px){.cta-row{flex-direction:column;align-items:stretch}#buy,#reply,.cta-row #buy,.cta-row #reply{display:block!important;width:100%!important;text-align:center!important;min-height:48px;box-sizing:border-box}.jumpbar{padding:9px 11px;font-size:13.5px}}
+
+/* g-a11y-v1 */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 <!-- g-conv-v2 -->
+<!-- g-a11y-v1 -->
 </head>
 <body>
 <div class="wrap">
@@ -88,6 +93,7 @@ footer{overflow-wrap:anywhere}
   <p class="lede">What changes on January 1 for Washington clients, each figure linked to where it&rsquo;s published, and a January client letter in your firm&rsquo;s voice with the same numbers.</p>
 </header>
 <nav class="jumpbar" aria-label="Quick actions"><span class="jmeta">Free sample below &middot; Full package $97 one time</span><span class="jlinks"><a href="#offer">See package &amp; checkout &darr;</a><a href="mailto:sam@samsbench.com?subject=Estate%20client%20letters%20%E2%80%94%20T.E.%20Williams%20Law%20%28sec9w3w8%29&amp;body=Hi%20Sam%2C%0A%0AI%27m%20looking%20at%20the%20sample%20page%20for%20T.E.%20Williams%20Law%20%28estate/sec9w3w8%29.%0A%0AQuestion%20or%20edit%20request%3A%0A" data-reply-link="1">Email Sam</a></span></nav>
+<main>
 <section class="redline" aria-label="Washington and federal, 2027">
   
 <div class="bars" aria-label="Washington, 2027 (DOR) versus federal, 2027">
@@ -95,7 +101,7 @@ footer{overflow-wrap:anywhere}
   <div class="bar st" style="width:19.4%"><span class="bl">Washington, 2027 (DOR)</span><span class="bv">$3,000,000</span></div>
   <p class="gap">An estate between the two lines is over Washington&#x27;s figure and under the federal one. Washington&#x27;s line moves up a little once DOR posts the 2027 inflation adjustment.</p>
 </div>
-  <table><thead><tr><th></th><th>2026</th><th>2027</th><th>Source</th></tr></thead><tbody><tr><th scope="row">Federal basic exclusion (estate, gift, GST)</th><td class="old" data-l="2026: "><s>$15,000,000</s></td><td class="new" data-l="2027: ">$15,480,000</td><td class="s"><a class="srcchip" href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" target="_blank" rel="noopener">IRS Rev. Proc. 2026-35</a></td></tr><tr><th scope="row">Annual gift exclusion, per recipient</th><td class="old" data-l="2026: "><s>$19,000</s></td><td class="new" data-l="2027: ">$20,000</td><td class="s"><a class="srcchip" href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" target="_blank" rel="noopener">IRS Rev. Proc. 2026-35</a></td></tr><tr><th scope="row">Annual exclusion, spouse who is not a U.S. citizen</th><td class="old" data-l="2026: "><s>$194,000</s></td><td class="new" data-l="2027: ">$201,000</td><td class="s"><a class="srcchip" href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" target="_blank" rel="noopener">IRS Rev. Proc. 2026-35</a></td></tr><tr><th scope="row">Washington exclusion</th><td class="old" data-l="2026: "><s>$3,076,000 (Jan&ndash;Jun) / $3,000,000 (from Jul 1)</s></td><td class="new wa" data-l="2027: ">DOR&rsquo;s table lists <b>$3,000,000</b> for &ldquo;2027 and after&rdquo;. State law adds an inflation adjustment from 2027; the adjusted figure isn&rsquo;t posted yet.</td><td class="s"><a class="srcchip" href="https://dor.wa.gov/taxes-rates/other-taxes/estate-tax-tables" target="_blank" rel="noopener">WA DOR table</a> <a class="srcchip" href="https://app.leg.wa.gov/RCW/default.aspx?cite=83.100.020" target="_blank" rel="noopener">RCW 83.100.020</a></td></tr></tbody></table>
+  <table><thead><tr><th scope="col"><span class="sr-only">Item</span></th><th>2026</th><th>2027</th><th>Source</th></tr></thead><tbody><tr><th scope="row">Federal basic exclusion (estate, gift, GST)</th><td class="old" data-l="2026: "><s>$15,000,000</s></td><td class="new" data-l="2027: ">$15,480,000</td><td class="s"><a class="srcchip" href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" target="_blank" rel="noopener">IRS Rev. Proc. 2026-35</a></td></tr><tr><th scope="row">Annual gift exclusion, per recipient</th><td class="old" data-l="2026: "><s>$19,000</s></td><td class="new" data-l="2027: ">$20,000</td><td class="s"><a class="srcchip" href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" target="_blank" rel="noopener">IRS Rev. Proc. 2026-35</a></td></tr><tr><th scope="row">Annual exclusion, spouse who is not a U.S. citizen</th><td class="old" data-l="2026: "><s>$194,000</s></td><td class="new" data-l="2027: ">$201,000</td><td class="s"><a class="srcchip" href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" target="_blank" rel="noopener">IRS Rev. Proc. 2026-35</a></td></tr><tr><th scope="row">Washington exclusion</th><td class="old" data-l="2026: "><s>$3,076,000 (Jan&ndash;Jun) / $3,000,000 (from Jul 1)</s></td><td class="new wa" data-l="2027: ">DOR&rsquo;s table lists <b>$3,000,000</b> for &ldquo;2027 and after&rdquo;. State law adds an inflation adjustment from 2027; the adjusted figure isn&rsquo;t posted yet.</td><td class="s"><a class="srcchip" href="https://dor.wa.gov/taxes-rates/other-taxes/estate-tax-tables" target="_blank" rel="noopener">WA DOR table</a> <a class="srcchip" href="https://app.leg.wa.gov/RCW/default.aspx?cite=83.100.020" target="_blank" rel="noopener">RCW 83.100.020</a></td></tr></tbody></table>
 </section>
 
 <section class="card" aria-label="January client letter draft">
@@ -124,6 +130,7 @@ footer{overflow-wrap:anywhere}
   <p class="fine" style="margin:8px 0 6px;font-size:13px;line-height:1.45">Want a quick edit for your practice first? Just reply to my email before ordering.</p>
   <p class="fine">Questions? Just reply to my email. The January drafts above are yours to use either way.</p>
 </div>
+</main>
 <footer>Made by Sam &middot; samsbench.com &middot; <a href="mailto:sam@samsbench.com">sam@samsbench.com</a></footer>
 </div>
 <script>
