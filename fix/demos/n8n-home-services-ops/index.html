@@ -495,12 +495,19 @@ const LOCATIONS = {
 };
 function curLoc() { return LOCATIONS[document.getElementById("loc-select").value]; }
 function ts() { return new Date().toISOString().slice(11, 19); }
+const MAX_LOG_ENTRIES = 60;
+const MAX_SMS_BUBBLES = 60;
+const MAX_SEEN_LEADS = 200;
+
 function addLog(elId, msg, cls) {
   const el = document.getElementById(elId);
   const d = document.createElement("div");
   d.className = cls || "t-info";
   d.textContent = `[${ts()}] ${msg}`;
   el.prepend(d);
+  while (el.children.length > MAX_LOG_ENTRIES) {
+    el.removeChild(el.lastElementChild);
+  }
 }
 
 // Tabs
@@ -532,6 +539,9 @@ function appendBubble(type, text, meta) {
     d.appendChild(m);
   }
   box.appendChild(d);
+  while (box.children.length > MAX_SMS_BUBBLES) {
+    box.removeChild(box.firstElementChild);
+  }
   box.scrollTop = box.scrollHeight;
 }
 
@@ -639,6 +649,10 @@ function runWebLead(forceConsent, isDup) {
     }, null, 2);
     addLog("wl-log", `DEDUPE: Ignored duplicate webhook retry for ${leadId}.`, "t-warn");
     return;
+  }
+  if (seenLeads.size >= MAX_SEEN_LEADS) {
+    const oldest = seenLeads.values().next().value;
+    if (oldest !== undefined) seenLeads.delete(oldest);
   }
   seenLeads.add(leadId);
 

@@ -1602,7 +1602,7 @@
         ? '<span class="pill pill-red">RACE CONDITION DETECTED</span>'
         : '<span class="pill pill-green">ORDER OK</span>';
 
-      list.innerHTML = res.dlTimeline.map(function (item) {
+      list.innerHTML = res.dlTimeline.slice(0, 250).map(function (item) {
         var rowCls = item.violation ? 'tl-bad' : (item.kind === 'consent_default' || item.kind === 'consent_update' ? 'tl-good' : '');
         var pillCls = item.violation ? 'pill-red' : (item.kind === 'consent_default' ? 'pill-green' : (item.kind === 'consent_update' ? 'pill-blue' : 'pill-slate'));
         var pillTxt = item.violation ? (item.badge + ' — FIRED BEFORE DEFAULT') : item.badge;
@@ -1814,6 +1814,15 @@
       setActivePresetBtn('');
       document.getElementById('checkerInput').value = '';
       document.getElementById('checkerOutput').classList.add('hidden');
+      document.getElementById('checkerSummaryLine').innerHTML = '';
+      document.getElementById('gcdBreakdown').innerHTML = '';
+      document.getElementById('gcdBreakdown').classList.add('hidden');
+      document.getElementById('dlTimelineList').innerHTML = '';
+      document.getElementById('dlTimelineWrap').classList.add('hidden');
+      document.getElementById('checkerSignalsGrid').innerHTML = '';
+      document.getElementById('checkerFlags').innerHTML = '';
+      document.getElementById('fixBoxMeta').innerHTML = '';
+      document.getElementById('fixSnippetCode').textContent = '';
       var hintEl = document.getElementById('checkInputHint');
       if (hintEl) hintEl.textContent = '';
       lastResult = null;

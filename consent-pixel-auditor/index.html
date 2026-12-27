@@ -1226,8 +1226,10 @@
 
       if (Array.isArray(dlParsed)) {
         var firstDef = -1, firstGtm = -1, firstConfig = -1, firstDom = -1;
-        dlParsed.forEach(function (entry, idx) {
-          if (!entry || typeof entry !== 'object') return;
+        var dlLimit = Math.min(dlParsed.length, 500);
+        for (var idx = 0; idx < dlLimit; idx++) {
+          var entry = dlParsed[idx];
+          if (!entry || typeof entry !== 'object') continue;
           if (entry.event === 'gtm.js' || typeof entry['gtm.start'] !== 'undefined') {
             if (firstGtm === -1) firstGtm = idx;
           }
@@ -1250,7 +1252,7 @@
               }
             });
           }
-        });
+        }
         if (firstDef !== -1 && ((firstConfig !== -1 && firstDef > firstConfig) || (firstDom !== -1 && firstDef > firstDom))) {
           var afterWhat = (firstConfig !== -1 && firstDef > firstConfig) ? ('gtag("config") (entry #' + firstConfig + ')') : ('gtm.dom/load (entry #' + firstDom + ')');
           flags.push({ level: 'critical', title: 'Timing Bug: consent default fired AFTER ' + afterWhat, body: 'Entry #' + firstDef + ' (consent default) appears after ' + afterWhat + '. Move gtag("consent","default",...) inline above gtag("config") or use the GTM Consent Initialization trigger.' });
@@ -1292,6 +1294,7 @@
           : raw.split(/[\s,;]+/);
         var seenCookies = Object.create(null);
         rawTokens.forEach(function (t) {
+          if (cookieRows.length >= 300) return;
           var name = t.split('=')[0].trim();
           if (name && /^[A-Za-z0-9_.\-]{2,80}$/.test(name) && !seenCookies[name]) {
             seenCookies[name] = true;
@@ -1542,6 +1545,13 @@
     document.getElementById('clearDecodeBtn').addEventListener('click', function () {
       document.getElementById('decoderInput').value = '';
       document.getElementById('decoderOutput').classList.add('hidden');
+      document.getElementById('decoderSummaryLine').innerHTML = '';
+      document.getElementById('gcdBreakdown').innerHTML = '';
+      document.getElementById('gcdBreakdown').classList.add('hidden');
+      document.getElementById('decoderSignalsGrid').innerHTML = '';
+      document.getElementById('decoderFlags').innerHTML = '';
+      document.getElementById('decoderCookiesBody').innerHTML = '';
+      document.getElementById('decoderCookiesWrap').classList.add('hidden');
       var hintEl = document.getElementById('decodeInputHint');
       if (hintEl) hintEl.textContent = '';
       lastResult = null;

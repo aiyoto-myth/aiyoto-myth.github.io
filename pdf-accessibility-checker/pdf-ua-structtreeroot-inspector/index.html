@@ -916,6 +916,7 @@
 (function (globalScope) {
   'use strict';
 
+  var MAX_INPUT_BYTES = 50 * 1024 * 1024;          // 50 MB raw PDF safety cap
   var MAX_INFLATED_TOTAL_BYTES = 18 * 1024 * 1024; // 18 MB safety cap per PDF
   var MAX_SINGLE_STREAM_BYTES = 4 * 1024 * 1024;   // 4 MB cap per single stream
 
@@ -964,29 +965,36 @@
     }
 
     async function tryFormat(format) {
+      var writer = null;
+      var reader = null;
       try {
         var ds = new DecompressionStream(format);
-        var writer = ds.writable.getWriter();
+        writer = ds.writable.getWriter();
         var writePromise = writer.write(compressed).then(function () {
           return writer.close();
         }).catch(function () {});
 
-        var reader = ds.readable.getReader();
+        reader = ds.readable.getReader();
         var chunks = [];
         var total = 0;
+        var truncated = false;
         while (true) {
           var res = await reader.read();
           if (res.done) break;
           if (res.value) {
             total += res.value.length;
             if (total > MAX_SINGLE_STREAM_BYTES) {
-              try { reader.cancel(); } catch (_c) {}
+              truncated = true;
+              try { await reader.cancel(); } catch (_c) {}
+              try { await writer.abort(); } catch (_w) {}
               break;
             }
             chunks.push(res.value);
           }
         }
-        await writePromise;
+        if (!truncated) {
+          await writePromise;
+        }
         if (!chunks.length) return null;
         var merged = new Uint8Array(total > MAX_SINGLE_STREAM_BYTES ? MAX_SINGLE_STREAM_BYTES : total);
         var offset = 0;
@@ -999,17 +1007,14 @@
         }
         return merged;
       } catch (_err) {
+        if (reader) { try { await reader.cancel(); } catch (_c2) {} }
+        if (writer) { try { await writer.abort(); } catch (_w2) {} }
         return null;
       }
     }
 
-    var firstByte = compressed[0];
-    if (firstByte === 0x78) {
-      var inflated = await tryFormat('deflate');
-      if (inflated) return inflated;
-    }
-    var inflatedAny = await tryFormat('deflate');
-    if (inflatedAny) return inflatedAny;
+    var inflated = await tryFormat('deflate');
+    if (inflated) return inflated;
     return await tryFormat('deflate-raw');
   }
 
@@ -1351,7 +1356,41 @@
       };
     }
 
+    if (sizeBytes > MAX_INPUT_BYTES) {
+      return {
+        ok: false,
+        fetchError: 'TOO_LARGE',
+        error: 'PDF exceeds 50 MB browser-local cap (' + Math.round(sizeBytes / (1024 * 1024)) + ' MB) — not inspected.',
+        filename: filename,
+        url: meta.url || '',
+        linkText: meta.linkText || '',
+        sizeBytes: sizeBytes,
+        pageCount: 0,
+        status: 'unreachable',
+        score: null,
+        isTaggedCompliant: false,
+        estManualFixCostUsd: 0,
+        checks: {},
+        issues: [{
+          code: 'LARGE_PDF_SKIPPED',
+          severity: 'moderate',
+          wcagRef: 'Inspection Notice',
+          title: 'PDF exceeds 50 MB browser-local cap (' + Math.round(sizeBytes / (1024 * 1024)) + ' MB) — not inspected',
+          remediation: 'Run our zero-dependency Node CLI (pdf-ua-precheck) or veraPDF locally for oversized PDFs.'
+        }]
+      };
+    }
+
     var rawStr = bytesToLatin1(bytes);
+    var objStmCount = countMatches(rawStr, /\/Type\s*\/ObjStm\b/g);
+    var flateStreamCount = countMatches(rawStr, /\/FlateDecode\b/g);
+    var hasXRefStream = /\/Type\s*\/XRef\b/.test(rawStr);
+    var streamTelemetry = {
+      objStmCount: objStmCount,
+      flateStreamCount: flateStreamCount,
+      hasXRefStream: hasXRefStream,
+      decompressionApi: (typeof DecompressionStream !== 'undefined') ? 'Web DecompressionStream' : 'Node zlib / fallback'
+    };
     var headerIdx = rawStr.slice(0, 1024).indexOf('%PDF-');
     if (headerIdx === -1) {
       return {
@@ -1396,6 +1435,7 @@
         status: 'encrypted',
         isTaggedCompliant: false,
         estManualFixCostUsd: 0,
+        streamTelemetry: streamTelemetry,
         checks: {
           hasStructTreeRoot: null,
           hasMarkInfo: null,
@@ -1428,12 +1468,14 @@
 
     // Extract non-stream dictionaries + inflated/uncompressed non-image streams (zero raw image binary bytes!)
     var extracted = await extractInflatedText(bytes, rawStr);
+    rawStr = '';
     var textStreamCorpus = (extracted.inflated && extracted.uncompressed)
       ? (extracted.inflated + '\n' + extracted.uncompressed)
       : (extracted.inflated || extracted.uncompressed || '');
     var structCorpus = textStreamCorpus
       ? (extracted.nonStream + '\n' + textStreamCorpus)
       : extracted.nonStream;
+    extracted = null;
 
     var hasStructTreeRoot = /\/StructTreeRoot\b/.test(structCorpus);
     var hasMarkInfo = /\/MarkInfo\b/.test(structCorpus);
@@ -1595,6 +1637,7 @@
       score: score,
       status: status,
       isTaggedCompliant: isTaggedCompliant,
+      streamTelemetry: streamTelemetry,
       checks: {
         hasStructTreeRoot: hasStructTreeRoot,
         hasMarkInfo: hasMarkInfo,
@@ -1933,8 +1976,13 @@
 
       async function inspectAndBuildEntry(bytes, meta) {
         var u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes || 0);
-        var telemetry = inspectStreamTelemetry(u8);
         var result = await window.AccessPDFInspector.inspectPdfBytes(u8, meta || {});
+        var telemetry = result.streamTelemetry || {
+          objStmCount: 0,
+          flateStreamCount: 0,
+          hasXRefStream: false,
+          decompressionApi: (typeof DecompressionStream !== 'undefined') ? 'Web DecompressionStream' : 'Node zlib / fallback'
+        };
         var rows = buildCatalogFlagRows(result, telemetry);
         return {
           inspectedAt: new Date().toISOString(),
@@ -2064,14 +2112,54 @@
         }).join('');
       }
 
+      var MAX_INSPECTED = 50;
+      var MAX_LOCAL_FILE_BYTES = 50 * 1024 * 1024;
+
+      function pushInspected(entry) {
+        inspected.unshift(entry);
+        if (inspected.length > MAX_INSPECTED) inspected.length = MAX_INSPECTED;
+      }
+
       async function handleFiles(fileList) {
         if (!fileList || !fileList.length) return;
         trackEvent('structtreeroot/file-drop', 'StructTreeRoot PDF inspected');
-        for (var i = 0; i < fileList.length; i++) {
+        var count = Math.min(fileList.length, MAX_INSPECTED);
+        for (var i = 0; i < count; i++) {
           var f = fileList[i];
+          if (f.size > MAX_LOCAL_FILE_BYTES) {
+            var oversizedRes = {
+              ok: false,
+              fetchError: 'TOO_LARGE',
+              error: 'PDF exceeds 50 MB browser-local cap (' + Math.round(f.size / (1024 * 1024)) + ' MB) — not inspected.',
+              filename: f.name,
+              url: '',
+              sizeBytes: f.size,
+              pageCount: 0,
+              status: 'fail',
+              score: null,
+              isTaggedCompliant: false,
+              checks: {},
+              issues: [{
+                code: 'LARGE_PDF_SKIPPED',
+                severity: 'moderate',
+                wcagRef: 'Inspection Notice',
+                title: 'PDF exceeds 50 MB browser-local cap (' + Math.round(f.size / (1024 * 1024)) + ' MB) — not inspected',
+                remediation: 'Run our zero-dependency Node CLI (pdf-ua-precheck) or veraPDF locally for oversized PDFs.'
+              }]
+            };
+            var tel = { objStmCount: 0, flateStreamCount: 0, hasXRefStream: false, decompressionApi: (typeof DecompressionStream !== 'undefined') ? 'Web DecompressionStream' : 'Node zlib / fallback' };
+            pushInspected({
+              inspectedAt: new Date().toISOString(),
+              telemetry: tel,
+              result: oversizedRes,
+              rows: buildCatalogFlagRows(oversizedRes, tel)
+            });
+            continue;
+          }
           var buf = await f.arrayBuffer();
           var entry = await inspectAndBuildEntry(new Uint8Array(buf), { filename: f.name });
-          inspected.unshift(entry);
+          buf = null;
+          pushInspected(entry);
         }
         renderResults();
       }
@@ -2079,14 +2167,14 @@
       $('sampleFailBtn').addEventListener('click', async function () {
         trackEvent('structtreeroot/sample-fail', 'StructTreeRoot synthetic failing sample');
         var entry = await inspectAndBuildEntry(buildFailingSamplePdf(), { filename: 'clinic-patient-intake-form.pdf' });
-        inspected.unshift(entry);
+        pushInspected(entry);
         renderResults();
       });
 
       $('samplePassBtn').addEventListener('click', async function () {
         trackEvent('structtreeroot/sample-pass', 'StructTreeRoot synthetic passing sample');
         var entry = await inspectAndBuildEntry(buildPassingSamplePdf(), { filename: 'accessible-clinic-notice-pdfua.pdf' });
-        inspected.unshift(entry);
+        pushInspected(entry);
         renderResults();
       });
 

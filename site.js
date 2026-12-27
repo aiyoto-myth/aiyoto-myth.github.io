@@ -145,16 +145,24 @@
     });
   }
 
-  /* GoatCounter, one hit at a time */
-  var q = [], busy = false;
+  /* GoatCounter, one hit at a time (bounded queue + single bounded retry timer) */
+  var q = [], busy = false, waitTimer = null, waitTries = 0, MAX_Q = 50, MAX_WAIT_TRIES = 20;
   function count(path, title) {
     try { if (ls() && ls().getItem('skipgc')) return; } catch (e) {}
+    if (q.length >= MAX_Q) q.shift();
     q.push({ path: path, title: title || path, event: true });
     pump();
   }
   function pump() {
     if (busy || !q.length) return;
-    if (!(window.goatcounter && window.goatcounter.count)) { setTimeout(pump, 1500); return; }
+    if (!(window.goatcounter && window.goatcounter.count)) {
+      if (waitTimer) return;
+      if (waitTries >= MAX_WAIT_TRIES) { q.length = 0; return; }
+      waitTries++;
+      waitTimer = setTimeout(function () { waitTimer = null; pump(); }, 1500);
+      return;
+    }
+    waitTries = 0;
     busy = true;
     try { window.goatcounter.count(q.shift()); } catch (e) {}
     setTimeout(function () { busy = false; pump(); }, 700);
@@ -188,6 +196,7 @@
     var none = document.getElementById('find-none');
     var trade = '';
     var missSent = {};
+    var missCount = 0;
     var missTimer = null;
     function apply(fromUser) {
       var words = norm(input.value).split(' ').filter(Boolean);
@@ -223,7 +232,7 @@
         if (!shown && words.length) {
           missTimer = setTimeout(function () {
             var key = norm(input.value).slice(0, 40);
-            if (key && !missSent[key]) { missSent[key] = 1; count('search-miss/' + key.replace(/ /g, '-'), 'search with no tool: ' + key); }
+            if (key && !missSent[key] && missCount < 100) { missSent[key] = 1; missCount++; count('search-miss/' + key.replace(/ /g, '-'), 'search with no tool: ' + key); }
           }, 1800);
         }
       }

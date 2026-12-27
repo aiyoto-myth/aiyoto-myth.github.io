@@ -1122,6 +1122,7 @@
 (function (globalScope) {
   'use strict';
 
+  var MAX_INPUT_BYTES = 50 * 1024 * 1024;          // 50 MB raw PDF safety cap
   var MAX_INFLATED_TOTAL_BYTES = 18 * 1024 * 1024; // 18 MB safety cap per PDF
   var MAX_SINGLE_STREAM_BYTES = 4 * 1024 * 1024;   // 4 MB cap per single stream
 
@@ -1170,29 +1171,36 @@
     }
 
     async function tryFormat(format) {
+      var writer = null;
+      var reader = null;
       try {
         var ds = new DecompressionStream(format);
-        var writer = ds.writable.getWriter();
+        writer = ds.writable.getWriter();
         var writePromise = writer.write(compressed).then(function () {
           return writer.close();
         }).catch(function () {});
 
-        var reader = ds.readable.getReader();
+        reader = ds.readable.getReader();
         var chunks = [];
         var total = 0;
+        var truncated = false;
         while (true) {
           var res = await reader.read();
           if (res.done) break;
           if (res.value) {
             total += res.value.length;
             if (total > MAX_SINGLE_STREAM_BYTES) {
-              try { reader.cancel(); } catch (_c) {}
+              truncated = true;
+              try { await reader.cancel(); } catch (_c) {}
+              try { await writer.abort(); } catch (_w) {}
               break;
             }
             chunks.push(res.value);
           }
         }
-        await writePromise;
+        if (!truncated) {
+          await writePromise;
+        }
         if (!chunks.length) return null;
         var merged = new Uint8Array(total > MAX_SINGLE_STREAM_BYTES ? MAX_SINGLE_STREAM_BYTES : total);
         var offset = 0;
@@ -1205,17 +1213,14 @@
         }
         return merged;
       } catch (_err) {
+        if (reader) { try { await reader.cancel(); } catch (_c2) {} }
+        if (writer) { try { await writer.abort(); } catch (_w2) {} }
         return null;
       }
     }
 
-    var firstByte = compressed[0];
-    if (firstByte === 0x78) {
-      var inflated = await tryFormat('deflate');
-      if (inflated) return inflated;
-    }
-    var inflatedAny = await tryFormat('deflate');
-    if (inflatedAny) return inflatedAny;
+    var inflated = await tryFormat('deflate');
+    if (inflated) return inflated;
     return await tryFormat('deflate-raw');
   }
 
@@ -1557,6 +1562,31 @@
       };
     }
 
+    if (sizeBytes > MAX_INPUT_BYTES) {
+      return {
+        ok: false,
+        fetchError: 'TOO_LARGE',
+        error: 'PDF exceeds 50 MB browser-local inspection cap (' + Math.round(sizeBytes / (1024 * 1024)) + ' MB) — not inspected.',
+        filename: filename,
+        url: meta.url || '',
+        linkText: meta.linkText || '',
+        sizeBytes: sizeBytes,
+        pageCount: 0,
+        status: 'unreachable',
+        score: null,
+        isTaggedCompliant: false,
+        estManualFixCostUsd: 0,
+        checks: {},
+        issues: [{
+          code: 'LARGE_PDF_SKIPPED',
+          severity: 'moderate',
+          wcagRef: 'Inspection Notice',
+          title: 'PDF exceeds 50 MB browser-local cap (' + Math.round(sizeBytes / (1024 * 1024)) + ' MB) — not inspected',
+          remediation: 'Run our zero-dependency Node CLI (pdf-ua-precheck) or veraPDF locally for oversized PDFs.'
+        }]
+      };
+    }
+
     var rawStr = bytesToLatin1(bytes);
     var headerIdx = rawStr.slice(0, 1024).indexOf('%PDF-');
     if (headerIdx === -1) {
@@ -1634,12 +1664,14 @@
 
     // Extract non-stream dictionaries + inflated/uncompressed non-image streams (zero raw image binary bytes!)
     var extracted = await extractInflatedText(bytes, rawStr);
+    rawStr = '';
     var textStreamCorpus = (extracted.inflated && extracted.uncompressed)
       ? (extracted.inflated + '\n' + extracted.uncompressed)
       : (extracted.inflated || extracted.uncompressed || '');
     var structCorpus = textStreamCorpus
       ? (extracted.nonStream + '\n' + textStreamCorpus)
       : extracted.nonStream;
+    extracted = null;
 
     var hasStructTreeRoot = /\/StructTreeRoot\b/.test(structCorpus);
     var hasMarkInfo = /\/MarkInfo\b/.test(structCorpus);
@@ -1856,6 +1888,13 @@
       };
 
       var inspected = [];
+      var MAX_INSPECTED = 50;
+      var MAX_LOCAL_FILE_BYTES = 50 * 1024 * 1024;
+
+      function pushInspected(res) {
+        inspected.unshift(res);
+        if (inspected.length > MAX_INSPECTED) inspected.length = MAX_INSPECTED;
+      }
 
       function $(id) { return document.getElementById(id); }
       function esc(s) {
@@ -2151,9 +2190,6 @@
           actions.innerHTML = '';
         }
 
-        var openBtn = $('calcOpenInquiryBtn');
-        if (openBtn) openBtn.addEventListener('click', openInquiryDrawer);
-
         /* Dead form addon routing */
         var dfBox = $('deadFormAddon');
         if (dead >= 1) {
@@ -2170,14 +2206,21 @@
             $('deadFormRecTitle').textContent = 'Custom Dead-Form Batch (' + dead + ' forms)';
             $('deadFormRecDesc').textContent = 'More than 4 fillable forms — open the inquiry drawer for a custom batch quote.';
             $('deadFormActions').innerHTML = '<button class="btn btn-secondary btn-sm" type="button" id="dfOpenInquiryBtn">Open Custom Inquiry Summary</button>';
-            var dfBtn = $('dfOpenInquiryBtn');
-            if (dfBtn) dfBtn.addEventListener('click', openInquiryDrawer);
           }
         } else {
           dfBox.classList.add('hidden');
         }
 
         updateInquiryDrawer();
+      }
+
+      var calcPanelEl = document.querySelector('.calc-panel');
+      if (calcPanelEl) {
+        calcPanelEl.addEventListener('click', function (e) {
+          if (e.target && e.target.closest && e.target.closest('#calcOpenInquiryBtn, #dfOpenInquiryBtn')) {
+            openInquiryDrawer();
+          }
+        });
       }
 
       ['calcPdfs', 'calcPages', 'calcDeadForms', 'calcScanned', 'scopeDigital', 'scopeNoMath', 'scopeLimits'].forEach(function (id) {
@@ -2322,11 +2365,36 @@
       async function handleFiles(fileList) {
         if (!fileList || !fileList.length) return;
         trackEvent('accesspdf/file-drop', 'AccessPDF file inspected');
-        for (var i = 0; i < fileList.length; i++) {
+        var count = Math.min(fileList.length, MAX_INSPECTED);
+        for (var i = 0; i < count; i++) {
           var f = fileList[i];
+          if (f.size > MAX_LOCAL_FILE_BYTES) {
+            pushInspected({
+              ok: false,
+              fetchError: 'TOO_LARGE',
+              filename: f.name,
+              url: '',
+              sizeBytes: f.size,
+              pageCount: 0,
+              status: 'unreachable',
+              score: null,
+              isTaggedCompliant: false,
+              estManualFixCostUsd: 0,
+              checks: {},
+              issues: [{
+                code: 'LARGE_PDF_SKIPPED',
+                severity: 'moderate',
+                wcagRef: 'Inspection Notice',
+                title: 'PDF exceeds 50 MB browser-local cap (' + Math.round(f.size / (1024 * 1024)) + ' MB) — not inspected',
+                remediation: 'Run our zero-dependency Node CLI (pdf-ua-precheck) or veraPDF locally for oversized PDFs.'
+              }]
+            });
+            continue;
+          }
           var buf = await f.arrayBuffer();
           var res = await window.AccessPDFInspector.inspectPdfBytes(new Uint8Array(buf), { filename: f.name });
-          inspected.unshift(res);
+          buf = null;
+          pushInspected(res);
         }
         renderResults();
       }
@@ -2334,14 +2402,14 @@
       $('sampleFailBtn').addEventListener('click', async function () {
         trackEvent('accesspdf/sample-fail', 'AccessPDF synthetic failing sample');
         var res = await window.AccessPDFInspector.inspectPdfBytes(buildFailingSamplePdf(), { filename: 'clinic-patient-intake-form.pdf' });
-        inspected.unshift(res);
+        pushInspected(res);
         renderResults();
       });
 
       $('samplePassBtn').addEventListener('click', async function () {
         trackEvent('accesspdf/sample-pass', 'AccessPDF synthetic passing sample');
         var res = await window.AccessPDFInspector.inspectPdfBytes(buildPassingSamplePdf(), { filename: 'accessible-clinic-notice-pdfua.pdf' });
-        inspected.unshift(res);
+        pushInspected(res);
         renderResults();
       });
 

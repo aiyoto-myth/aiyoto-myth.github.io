@@ -1177,6 +1177,7 @@
 (function (globalScope) {
   'use strict';
 
+  var MAX_INPUT_BYTES = 50 * 1024 * 1024;
   var MAX_INFLATED_TOTAL_BYTES = 18 * 1024 * 1024;
   var MAX_SINGLE_STREAM_BYTES = 4 * 1024 * 1024;
 
@@ -1213,26 +1214,31 @@
     if (typeof DecompressionStream === 'undefined') return null;
 
     async function tryFormat(format) {
+      var writer = null;
+      var reader = null;
       try {
         var ds = new DecompressionStream(format);
-        var writer = ds.writable.getWriter();
+        writer = ds.writable.getWriter();
         var writePromise = writer.write(compressed).then(function () { return writer.close(); }).catch(function () {});
-        var reader = ds.readable.getReader();
+        reader = ds.readable.getReader();
         var chunks = [];
         var total = 0;
+        var truncated = false;
         while (true) {
           var res = await reader.read();
           if (res.done) break;
           if (res.value) {
             total += res.value.length;
             if (total > MAX_SINGLE_STREAM_BYTES) {
-              try { reader.cancel(); } catch (_c) {}
+              truncated = true;
+              try { await reader.cancel(); } catch (_c) {}
+              try { await writer.abort(); } catch (_w) {}
               break;
             }
             chunks.push(res.value);
           }
         }
-        await writePromise;
+        if (!truncated) await writePromise;
         if (!chunks.length) return null;
         var merged = new Uint8Array(total > MAX_SINGLE_STREAM_BYTES ? MAX_SINGLE_STREAM_BYTES : total);
         var offset = 0;
@@ -1245,16 +1251,14 @@
         }
         return merged;
       } catch (_err) {
+        if (reader) { try { await reader.cancel(); } catch (_c2) {} }
+        if (writer) { try { await writer.abort(); } catch (_w2) {} }
         return null;
       }
     }
 
-    if (compressed[0] === 0x78) {
-      var inflated = await tryFormat('deflate');
-      if (inflated) return inflated;
-    }
-    var inflatedAny = await tryFormat('deflate');
-    if (inflatedAny) return inflatedAny;
+    var inflated = await tryFormat('deflate');
+    if (inflated) return inflated;
     return await tryFormat('deflate-raw');
   }
 
@@ -1536,6 +1540,24 @@
       };
     }
 
+    if (sizeBytes > MAX_INPUT_BYTES) {
+      return {
+        ok: false,
+        fetchError: 'TOO_LARGE',
+        error: 'PDF exceeds 50 MB browser-local cap.',
+        filename: filename,
+        url: meta.url || '',
+        sizeBytes: sizeBytes,
+        pageCount: 0,
+        status: 'unreachable',
+        score: null,
+        isTaggedCompliant: false,
+        estManualFixCostUsd: 0,
+        checks: {},
+        issues: [{ code: 'LARGE_PDF_SKIPPED', severity: 'moderate', wcagRef: 'Inspection Notice', title: 'PDF exceeds 50 MB browser-local cap — not inspected', remediation: 'Use pdf-ua-precheck CLI or veraPDF locally.' }]
+      };
+    }
+
     var rawStr = bytesToLatin1(bytes);
     var headerIdx = rawStr.slice(0, 1024).indexOf('%PDF-');
     if (headerIdx === -1) {
@@ -1577,12 +1599,14 @@
     }
 
     var extracted = await extractInflatedText(bytes, rawStr);
+    rawStr = '';
     var textStreamCorpus = (extracted.inflated && extracted.uncompressed)
       ? (extracted.inflated + '\n' + extracted.uncompressed)
       : (extracted.inflated || extracted.uncompressed || '');
     var structCorpus = textStreamCorpus
       ? (extracted.nonStream + '\n' + textStreamCorpus)
       : extracted.nonStream;
+    extracted = null;
 
     var hasStructTreeRoot = /\/StructTreeRoot\b/.test(structCorpus);
     var hasMarkInfo = /\/MarkInfo\b/.test(structCorpus);
@@ -2554,6 +2578,30 @@
     renderAll();
   });
 
+  var MAX_ITEMS = 300;
+  var MAX_LOCAL_FILE_BYTES = 50 * 1024 * 1024;
+
+  function mergeItems(incoming) {
+    var existingKeys = Object.create(null);
+    for (var i = 0; i < state.items.length; i++) {
+      var ex = state.items[i];
+      var k = (ex.url ? ex.url : (ex.source + ':' + ex.filename)).toLowerCase();
+      existingKeys[k] = true;
+    }
+    var fresh = [];
+    for (var j = 0; j < incoming.length; j++) {
+      var item = incoming[j];
+      var ik = (item.url ? item.url : (item.source + ':' + item.filename)).toLowerCase();
+      if (!existingKeys[ik]) {
+        existingKeys[ik] = true;
+        fresh.push(item);
+      }
+    }
+    state.items = fresh.concat(state.items);
+    if (state.items.length > MAX_ITEMS) state.items.length = MAX_ITEMS;
+    return fresh.length;
+  }
+
   /* Parse sitemap / URL list */
   $('parseUrlsBtn').addEventListener('click', function () {
     var parsed = parseSitemapOrUrlInput($('urlInput').value);
@@ -2561,8 +2609,10 @@
       $('parseStatus').textContent = 'No .pdf URLs found. Paste sitemap <loc> entries or one .pdf URL/filename per line.';
       return;
     }
-    state.items = parsed.concat(state.items);
-    $('parseStatus').textContent = 'Added ' + parsed.length + ' PDF(s) to triage inventory.';
+    var addedCount = mergeItems(parsed);
+    $('parseStatus').textContent = addedCount
+      ? ('Added ' + addedCount + ' PDF(s) to triage inventory (' + state.items.length + ' total, capped at ' + MAX_ITEMS + ').')
+      : 'All pasted PDF URLs are already in the triage inventory.';
     renderAll();
     trackEvent('ada-triage/parse-urls', 'ADA Triage parsed URLs/sitemap');
   });
@@ -2570,12 +2620,25 @@
   /* Local multi-PDF binary drop */
   async function handleLocalFiles(fileList) {
     if (!fileList || !fileList.length) return;
-    $('parseStatus').textContent = 'Inspecting ' + fileList.length + ' local PDF(s) in browser...';
+    var limit = Math.min(fileList.length, 50);
+    $('parseStatus').textContent = 'Inspecting ' + limit + ' local PDF(s) in browser...';
     var added = [];
-    for (var i = 0; i < fileList.length; i++) {
+    for (var i = 0; i < limit; i++) {
       var f = fileList[i];
+      if (f.size > MAX_LOCAL_FILE_BYTES) {
+        added.push(classifyDocument({
+          filename: f.name,
+          url: '',
+          source: 'Local PDF Binary',
+          pages: 1,
+          inspectionStatus: 'heuristic',
+          rationale: 'File exceeds 50 MB browser-local cap (' + Math.round(f.size / (1024 * 1024)) + ' MB) — classified by filename heuristic; inspect locally with pdf-ua-precheck CLI.'
+        }));
+        continue;
+      }
       var buf = await f.arrayBuffer();
       var res = await window.AccessPDFInspector.inspectPdfBytes(new Uint8Array(buf), { filename: f.name });
+      buf = null;
       var doc = classifyDocument({
         filename: res.filename,
         url: '',
@@ -2589,7 +2652,7 @@
       });
       added.push(doc);
     }
-    state.items = added.concat(state.items);
+    mergeItems(added);
     $('parseStatus').textContent = 'Locally inspected & classified ' + added.length + ' PDF file(s) (zero uploads).';
     renderAll();
     trackEvent('ada-triage/local-pdf-drop', 'ADA Triage inspected local PDFs');
