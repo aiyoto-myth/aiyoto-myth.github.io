@@ -51,10 +51,17 @@ button.cp{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:
 .offer ul{margin:8px 0 14px;padding-left:20px}
 a.buy{display:block;text-align:center;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:14px 16px;font-size:17px}
 footer{margin-top:34px;font-size:12px;color:var(--mute);text-align:center}
+
+.v2cta{display:flex;flex-direction:column;gap:8px;margin:6px 0 4px}@media(min-width:560px){.v2cta{flex-direction:row;align-items:center}}
+a.v2yes{display:block;text-align:center;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:13px 16px;font-size:16px}
+.v2cta .fine{margin:0}
+a.buy.v2alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink);font-size:15px}
 </style></head>
 <body><div class="wrap">
 <p class="made">Made for Helios Yoga by Sam &middot; ready to send</p>
 <h1>Your January come-back email and text, written and ready to send</h1>
+<!-- v2-reply-yes -->
+<div class="v2cta"><a class="v2yes" href="mailto:sam@samsbench.com?subject=YES%3A%20send%20it%20-%20Helios%20Yoga%20%283whu6uc0%29&amp;body=Hi%20Sam%2C%0A%0AYes%2C%20send%20it%3A%20the%20rest%20of%20the%20January%20push%20for%20Helios%20Yoga.%20I%27ll%20pay%20%2479%20after%20I%27ve%20used%20it.%0A">Reply YES, send me the rest</a><p class="fine">No card now. Reply YES and I'll send the rest of the January push within 2 days; pay $79 after you've used it.</p></div>
 <div class="hero">
 <div class="txt">
 <p class="lede">Built from heliosyoga.com: your Flex &amp; Stretch, Gentle Yoga, H26 and Inferno Hot Pilates, plus the 10-Class Pack and drop-in. Copy the email and the text below as they are, or change anything first.</p>
@@ -98,18 +105,18 @@ Helios Yoga, Loudonville</textarea>
 
 <h2>The whole January push, written the same way</h2>
 <div class="card"><ul class="season">
-<li><b>1.</b> Come-back email for lapsed members <span class="here">&larr; above, final version with your notes</span></li>
+<li><b>1.</b> Come-back email for lapsed members <span class="here">&larr; above, final version (edit it to suit)</span></li>
 <li><b>2.</b> Follow-up text for lapsed members who haven't replied after a week</li>
 <li><b>3.</b> Second follow-up text, a short last nudge</li>
 <li><b>4.</b> Trial-to-membership email for people who come in on your intro offer</li>
 <li><b>5.</b> Bring-a-friend email for your current members</li>
-<li><b>6.</b> Gift card / class pack reminder</li>
+<li><b>6.</b> Class pack / membership reminder</li>
 <li><b>7.</b> February &ldquo;stay on track&rdquo; note, so January joiners stick around</li>
 </ul></div>
 <div class="offer">
 <p class="price">$79 <span>one time, all seven</span></p>
 <ul><li>Written for Helios Yoga from your own site, like the two above</li><li>Delivered within 2 days of purchase</li><li>One payment, nothing recurring. Full refund within 30 days, no questions</li></ul>
-<a class="buy" id="buy" href="https://whop.com/checkout/plan_0tSyxuhCuZtjh" rel="noopener">Get the whole January push &mdash; $79</a>
+<a class="v2yes" href="mailto:sam@samsbench.com?subject=YES%3A%20send%20it%20-%20Helios%20Yoga%20%283whu6uc0%29&amp;body=Hi%20Sam%2C%0A%0AYes%2C%20send%20it%3A%20the%20rest%20of%20the%20January%20push%20for%20Helios%20Yoga.%20I%27ll%20pay%20%2479%20after%20I%27ve%20used%20it.%0A" style="margin:0 0 6px">Reply YES, send me the rest</a><p class="fine" style="margin:0 0 12px">No card now. Reply YES and I'll send the rest of the January push within 2 days; pay $79 after you've used it.</p><a class="buy v2alt" id="buy" href="https://whop.com/checkout/plan_0tSyxuhCuZtjh?utm_source=gift&amp;utm_campaign=gym&amp;utm_content=3whu6uc0" rel="noopener">Or pay now on Whop &mdash; $79</a>
 <p class="fine">Questions? Just reply to my email. The January email and text above are yours to use either way.</p>
 </div>
 <footer>Made by Sam &middot; samsbench.com</footer>
@@ -139,5 +146,6 @@ $('buy').addEventListener('click', function(ev){
 });
 </script>
 <script data-goatcounter="https://familyformals.goatcounter.com/count" data-goatcounter-settings='{"path": "g/gym/3whu6uc0"}' async src="//gc.zgo.at/count.js"></script>
+<script>(function(){var T='3whu6uc0',L='gym';Array.prototype.forEach.call(document.querySelectorAll('a.v2yes'),function(a){a.addEventListener('click',function(){if(typeof gc==='function')gc('yes-'+L+'.'+T);});});})();</script>
 </body>
 </html>

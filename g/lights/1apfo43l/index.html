@@ -51,10 +51,17 @@ button.cp{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:
 .offer ul{margin:8px 0 14px;padding-left:20px}
 a.buy{display:block;text-align:center;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:14px 16px;font-size:17px}
 footer{margin-top:34px;font-size:12px;color:var(--mute);text-align:center}
+
+.v2cta{display:flex;flex-direction:column;gap:8px;margin:6px 0 4px}@media(min-width:560px){.v2cta{flex-direction:row;align-items:center}}
+a.v2yes{display:block;text-align:center;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:13px 16px;font-size:16px}
+.v2cta .fine{margin:0}
+a.buy.v2alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink);font-size:15px}
 </style></head>
 <body><div class="wrap">
 <p class="made">Made for Alpha Exterior Solutions by Sam &middot; <b>takedown season</b></p>
 <h1>Your takedown text and email, written and ready to send</h1>
+<!-- v2-reply-yes -->
+<div class="v2cta"><a class="v2yes" href="mailto:sam@samsbench.com?subject=YES%3A%20send%20it%20-%20Alpha%20Exterior%20Solutions%20%281apfo43l%29&amp;body=Hi%20Sam%2C%0A%0AYes%2C%20send%20it%3A%20the%20rest%20of%20the%20set%20for%20Alpha%20Exterior%20Solutions.%20I%27ll%20pay%20%2479%20after%20I%27ve%20used%20it.%0A">Reply YES, send me the rest</a><p class="fine">No card now. Reply YES and I'll send the rest of the set within 2 days; pay $79 after you've used it.</p></div>
 <div class="hero">
 <div class="txt">
 <p class="lede">Built from alphaexteriorsolutions.com: takedown and storage until next season, your Greater Richmond towns, and your soft washing, window and gutter services. Copy the email and the text below as they are, or change anything first.</p>
@@ -97,16 +104,16 @@ Alpha Exterior Solutions
 
 <h2>From takedown to next season, written the same way</h2>
 <div class="card"><ul class="season">
-<li><b>1.</b> Takedown email and text <span class="here">&larr; above, final version with your notes</span></li>
+<li><b>1.</b> Takedown email and text <span class="here">&larr; above, final version (edit it to suit)</span></li>
 <li><b>2.</b> Next-season reservation email for customers who haven't booked yet</li>
 <li><b>3.</b> Spring email for your soft washing and window cleaning customers, sent once the lights are down</li>
 <li><b>4.</b> Review-request text for after the lights come down</li>
-<li><b>5.</b> A storage / &ldquo;same design next year&rdquo; note for customers who want this year's look again</li>
+<li><b>5.</b> A &ldquo;same design next year&rdquo; note for customers who want this year's look again</li>
 </ul></div>
 <div class="offer">
 <p class="price">$79 <span>one time, all five</span></p>
 <ul><li>Written for Alpha Exterior Solutions from your own site, like the two above</li><li>Delivered within 2 days of purchase</li><li>One payment, nothing recurring. Full refund within 30 days, no questions</li></ul>
-<a class="buy" id="buy" href="https://whop.com/checkout/plan_ov1tKFfkCVP9Y" rel="noopener">Get all five &mdash; $79</a>
+<a class="v2yes" href="mailto:sam@samsbench.com?subject=YES%3A%20send%20it%20-%20Alpha%20Exterior%20Solutions%20%281apfo43l%29&amp;body=Hi%20Sam%2C%0A%0AYes%2C%20send%20it%3A%20the%20rest%20of%20the%20set%20for%20Alpha%20Exterior%20Solutions.%20I%27ll%20pay%20%2479%20after%20I%27ve%20used%20it.%0A" style="margin:0 0 6px">Reply YES, send me the rest</a><p class="fine" style="margin:0 0 12px">No card now. Reply YES and I'll send the rest of the set within 2 days; pay $79 after you've used it.</p><a class="buy v2alt" id="buy" href="https://whop.com/checkout/plan_ov1tKFfkCVP9Y?utm_source=gift&amp;utm_campaign=lights&amp;utm_content=1apfo43l" rel="noopener">Or pay now on Whop &mdash; $79</a>
 <p class="fine">Questions? Just reply to my email. The takedown email and text above are yours to use either way.</p>
 </div>
 <footer>Made by Sam &middot; samsbench.com</footer>
@@ -136,5 +143,6 @@ $('buy').addEventListener('click', function(ev){
 });
 </script>
 <script data-goatcounter="https://familyformals.goatcounter.com/count" data-goatcounter-settings='{"path": "g/lights/1apfo43l"}' async src="//gc.zgo.at/count.js"></script>
+<script>(function(){var T='1apfo43l',L='lights';Array.prototype.forEach.call(document.querySelectorAll('a.v2yes'),function(a){a.addEventListener('click',function(){if(typeof gc==='function')gc('yes-'+L+'.'+T);});});})();</script>
 </body>
 </html>
