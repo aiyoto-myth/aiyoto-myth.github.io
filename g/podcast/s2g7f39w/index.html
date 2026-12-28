@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Your episode, written up for Bowen Wealth</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fffdf8;--ink:#1f2328;--muted:#5d6470;--line:#e4dfd3;--accent:#0f5c4c;--accent-ink:#fff;--quote:#f0ece1;--note:#fff6dc}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15171a;--card:#1d2024;--ink:#e9e6df;--muted:#a3a9b3;--line:#30343a;--accent:#4fbf9f;--accent-ink:#0d1512;--quote:#262a2f;--note:#2b2618}}
+:root[data-theme="dark"]{--bg:#15171a;--card:#1d2024;--ink:#e9e6df;--muted:#a3a9b3;--line:#30343a;--accent:#4fbf9f;--accent-ink:#0d1512;--quote:#262a2f;--note:#2b2618}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+.ui{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.tag{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:8px 0 10px}
+.note{background:var(--note);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:15.5px;line-height:1.55}
+.note p{margin:0 0 8px} .note p:last-child{margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin-top:18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.bar h3{margin:0;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button.copy{font:600 13.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.copy:hover{border-color:var(--accent)}
+article h1{font-size:30px;line-height:1.2;margin:14px 0 14px}
+article h2{font-size:21px;line-height:1.3;margin:28px 0 8px}
+article p{margin:0 0 14px} article ul{margin:0 0 14px;padding-left:22px}
+.q{background:var(--quote);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;margin:10px 0;font-style:italic}
+.q .t{display:block;font-style:normal;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--muted);margin-top:6px}
+.nl{white-space:pre-wrap}
+.offer{border:2px solid var(--accent)}
+.offer h2{margin:0 0 8px;font-size:22px}
+.offer ul{margin:8px 0 14px;padding-left:20px}
+.buy{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font:700 16px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:15px 20px;border-radius:10px}
+.small{font-size:14px;color:var(--muted)}
+footer{text-align:center;font-size:13px;color:var(--muted);margin-top:28px}
+footer a{color:inherit}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:8px;font:600 14px/1 sans-serif;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+@media (max-width:520px){article h1{font-size:25px} .card{padding:18px 14px} body{font-size:16.5px}}
+
+/* g-conv-v2 */
+.jumpbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin:12px 0 16px;font:14px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;overflow-wrap:anywhere}
+.jumpbar .jmeta{color:var(--muted)}
+.jumpbar .jlinks{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.jumpbar a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 8px}
+.cta-row #buy,.cta-row #reply{margin:0;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn-reply{border:2px solid var(--accent);background:transparent;color:var(--accent);border-radius:10px;padding:11px 18px;font:700 16px/1.25 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.btn-reply:hover{opacity:.85}
+.reassure{font:13.5px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--muted);margin:10px 0 8px;overflow-wrap:anywhere}
+.reassure a,footer a{color:var(--accent)}
+footer{overflow-wrap:anywhere}
+@media (max-width:560px){.cta-row{flex-direction:column;align-items:stretch}#buy,#reply,.cta-row #buy,.cta-row #reply{display:block!important;width:100%!important;text-align:center!important;min-height:48px;box-sizing:border-box}.jumpbar{padding:9px 11px;font-size:13.5px}}
+.card,article,.q,.nl,.note{overflow-wrap:anywhere}
+
+/* g-a11y-v1 */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+<!-- g-conv-v2 -->
+<!-- g-a11y-v1 -->
+</head>
+<body>
+<div class="wrap">
+<main>
+<div class="tag ui">Made for Bowen Wealth</div>
+<div class="note ui">
+<p>I wrote up your December 22 episode, <b>“Is Your Retirement Portfolio Drifting Into Dangerous Territory?”</b>, as an article you can post on your site. It's yours to use for free, as it is or edited.</p>
+<p>It's written from the episode audio. The three quotes are word for word from the recording, with timestamps. Give it one read before you post, especially names and numbers.</p>
+</div>
+<nav class="jumpbar ui" aria-label="Quick actions"><span class="jmeta">Free sample below &middot; Full package $79 one time</span><span class="jlinks"><a href="#offer">See package &amp; checkout &darr;</a><a href="mailto:sam@samsbench.com?subject=Podcast%20episode%20write-ups%20%E2%80%94%20Bowen%20Wealth%20%28s2g7f39w%29&amp;body=Hi%20Sam%2C%0A%0AI%27m%20looking%20at%20the%20sample%20page%20for%20Bowen%20Wealth%20%28podcast/s2g7f39w%29.%0A%0AQuestion%20or%20edit%20request%3A%0A" data-reply-link="1">Email Sam</a></span></nav>
+
+<div class="card">
+<div class="bar ui"><h3>The article · about 1050 words</h3>
+<div class="btns"><button class="copy" data-copy="html">Copy for website (HTML)</button><button class="copy" data-copy="text">Copy as plain text</button></div></div>
+<article id="art">
+<h1>Portfolio Drift: When Your Retirement Mix Slips Its Anchor</h1>
+<p>When one part of a portfolio grows stronger and another falls behind, the mix can quietly move away from the plan you originally put in place. On this episode of Charleston&#x27;s Retirement Coach, Brandon Bowen and his co-host talk about that slow shift, why it matters more as retirement gets closer, and what to think about before you fix it.</p>
+<p>The co-host frames the problem simply: because things move so fast now, a portfolio that was balanced just a couple of years ago can be completely skewed today. So how do you know when it needs rebalancing, and what should you consider before making any changes?</p>
+<h2>Why rebalancing matters near retirement</h2>
+<p>The episode opens with a point from Morningstar&#x27;s Christine Benz, read on the show: rebalancing is mission critical at this life stage, because the key thing to protect yourself against is coming into retirement with a portfolio that has too much risk in it. If it&#x27;s too heavy on equities, those equities could get hit right out of the box.</p>
+<p>The quote is careful not to predict anything. It doesn&#x27;t say a bear market is going to materialize anytime soon. It simply urges anyone over 50 to take a look at their portfolio&#x27;s baseline asset allocation.</p>
+<h2>A boat that wasn&#x27;t anchored</h2>
+<p>In Brandon&#x27;s world, the word for this is drift. To explain it, he tells a story from the water around Charleston.</p>
+<p>He doesn&#x27;t own a boat, but he belongs to a boat club, where members can reserve a boat and head out. He jokes that they&#x27;re a bunch of posers who are supposed to know what they&#x27;re doing, though he did take a little class.</p>
+<p>One Saturday he went to a sandbar on the back side of the Morris Island lighthouse, a spot that was supposed to be perfect, and got there before the crowds. He tossed out the front anchor, secured it on the cleat, backed up and thought the rear anchor had caught. Everyone jumped into the water.</p>
+<p>Then he noticed he was getting close to another boat, and that everyone on the beach seemed farther away. Depending on the time of day, the currents there can run inland fast or back out toward the ocean. His anchor hadn&#x27;t caught, and he was drifting straight toward the other boat while its passengers waved their arms.</p>
+<p>That, he says, is drift: an extreme example of believing you&#x27;re anchored while things are getting away from you. And it can be exactly what&#x27;s happening in your portfolio.</p>
+<h2>From 60-40 to something closer to 80-20</h2>
+<p>Brandon&#x27;s example: maybe four or six years ago you and your advisor agreed on a 60-40 mix, with 60% in equities. If he analyzed that portfolio today, he would bet it has most likely drifted.</p>
+<p>His reasoning is what has happened over the past handful of years. Equities have gone on a run, while bonds and bond funds have done what, in his view, they do: underperform and underwhelm. So the same portfolio might be closer to 80-20 now.</p>
+<p>One of the first signs, he says, is volatility. If you&#x27;ve noticed a lot more of it in your portfolio recently, your anchor may have broken free and it&#x27;s time for someone to take a look. The goal is to check whether your allocation is still where it should be for your age and your stage.</p>
+<p>You don&#x27;t need a particular date for this review, Brandon adds. His suggestion is simply to do it now. He also thinks it&#x27;s kind of fun to look at all of this, and that you&#x27;ll learn some things.</p>
+<h2>First consideration: taxes</h2>
+<p>If you&#x27;re going to rebalance on your own, Brandon&#x27;s first warning is to pay attention to tax implications. Depending on the type of account, selling holdings because they&#x27;ve appreciated and you want to trim a little could trigger additional taxes.</p>
+<p>You need to know what you&#x27;re selling and whether it will be a short-term or long-term capital gain. In taxable accounts, it may even be possible to offset some of the trimming by also trimming some losses.</p>
+<p>His image for this is wearing delicate, tax-friendly gloves when you start working in brokerage accounts, individual and joint accounts, and trust accounts.</p>
+<h2>Second consideration: fees</h2>
+<p>A deep dive into your portfolio is also a good time to analyze what you&#x27;re paying. Brandon shares the story of a client of about ten years who had $900,000 saved. By reviewing her holdings, they were able to reduce her fees, costs and drag on the portfolio by about $20,000 a year.</p>
+<p>He remembers asking whether she wanted to leave that newfound $20,000 in the portfolio or enjoy it as income. Her reaction was that it was like a whole new pension she didn&#x27;t know she had, on top of the income plan they had already built, including Social Security planning. She started talking about a kitchen remodel and vacations with her kids and grandkids.</p>
+<p>Part of the cost question, he explains, is that when he sees someone in costly mutual funds, there are often identical exchange-traded funds that cost much, much less.</p>
+<h2>Third consideration: how much cash you&#x27;re holding</h2>
+<p>The last point is making sure you have enough safe reserve money, without letting too much of it sit idle. Brandon&#x27;s philosophy is that none of your money should retire; it should always be working for you.</p>
+<p>He still wants an emergency fund, three to six months like Dave Ramsey talks about, which he would put at maybe $20,000 to $30,000. But if he sees an extra $100,000 or $200,000 in savings, that&#x27;s a conversation. At the very least, he&#x27;d want it in a high-yield money market, and he&#x27;d want to know the purpose of that six-figure amount.</p>
+<p>Often there&#x27;s been a big event: a house sale, downsizing, or an inheritance that hasn&#x27;t been put to work yet. That kind of moment can be the trigger for a review, because, as he puts it, purpose determines placement.</p>
+<p>The episode closes with Brandon inviting anyone already retired or close to retirement to get a second opinion, which he calls a portfolio X-ray: a look at how allocations have drifted, what you&#x27;re paying in fees, and whether your cash still fits your goals. As the show&#x27;s disclosure notes, the ideas discussed are not investment advice.</p>
+</article>
+</div>
+
+<div class="card">
+<div class="bar ui"><h3>3 quotes for social posts</h3></div>
+<div class="q">“if you&#x27;ve noticed a lot of volatility in your portfolio recently, then that is one of the first indicators of like, oh boy, I might have drifted a bit here”<span class="t">at 4:36 in the episode</span></div>
+<div class="q">“So you&#x27;ve got to have some nice tax friendly gloves on.”<span class="t">at 6:05 in the episode</span></div>
+<div class="q">“We don&#x27;t want any of our money to retire. We want our money to always work for us.”<span class="t">at 8:06 in the episode</span></div>
+</div>
+
+<div class="card">
+<div class="bar ui"><h3>Newsletter blurb</h3><div class="btns"><button class="copy" data-copy="nl">Copy</button></div></div>
+<p class="nl" id="nl">Is your retirement portfolio drifting? This week on Charleston&#x27;s Retirement Coach, Brandon explains how a 60-40 mix agreed on a few years ago can quietly become something closer to 80-20 after a strong run in equities, with a story about an anchor that never caught off Morris Island. He also covers three things to weigh before rebalancing: taxes, the fees you may be overpaying, and whether your cash reserves still have a purpose. If it&#x27;s been a while since your last review, now is a good time.</p>
+</div>
+
+<div class="card offer ui" id="offer">
+<h2>Want your last 10 episodes done like this?</h2>
+<p>Same package for each of your 10 most recent episodes:</p>
+<ul><li>a ready-to-post article of about 1,000–1,200 words</li><li>3 word-for-word quotes with timestamps</li><li>a short newsletter blurb</li></ul>
+<p><b>$79, one-time</b> for all 10, delivered within 3 days. No subscription. 30-day full refund if you're not happy.</p>
+<div class="cta-row"><a class="buy" id="buy" href="https://whop.com/checkout/plan_cjYqQkBzTXcEl">Get my last 10 written up · $79</a><a class="btn-reply" id="reply" href="mailto:sam@samsbench.com?subject=Podcast%20episode%20write-ups%20%E2%80%94%20Bowen%20Wealth%20%28s2g7f39w%29&amp;body=Hi%20Sam%2C%0A%0AI%27m%20looking%20at%20the%20sample%20page%20for%20Bowen%20Wealth%20%28podcast/s2g7f39w%29.%0A%0AQuestion%20or%20edit%20request%3A%0A">Ask Sam or request an edit &rarr;</a></div>
+<p class="reassure">Secure card / Apple Pay checkout via Whop (no account needed). After checkout, Sam emails your checkout address within 24 hours to confirm details (all 10 write-ups delivered within 3 days) &mdash; or email <a href="mailto:sam@samsbench.com?subject=Podcast%20episode%20write-ups%20%E2%80%94%20Bowen%20Wealth%20%28s2g7f39w%29&amp;body=Hi%20Sam%2C%0A%0AI%27m%20looking%20at%20the%20sample%20page%20for%20Bowen%20Wealth%20%28podcast/s2g7f39w%29.%0A%0AQuestion%20or%20edit%20request%3A%0A" data-reply-link="1">sam@samsbench.com</a> first.</p>
+  <p class="small" style="margin:8px 0 0;font-size:13.5px;line-height:1.45">Want a quick tone tweak first, or prefer to review before paying? Just reply to my email.</p>
+<p class="small">Questions? Just reply to my email.</p>
+</div>
+
+</main>
+<footer class="ui">Made by Sam · <a href="https://samsbench.com/">samsbench.com</a> &middot; <a href="mailto:sam@samsbench.com">sam@samsbench.com</a></footer>
+</div>
+<div id="toast" class="ui" role="status" aria-live="polite"></div>
+<script type="application/json" id="data">{"token": "s2g7f39w", "html": "<h1>Portfolio Drift: When Your Retirement Mix Slips Its Anchor<\/h1>\n<p>When one part of a portfolio grows stronger and another falls behind, the mix can quietly move away from the plan you originally put in place. On this episode of Charleston&#x27;s Retirement Coach, Brandon Bowen and his co-host talk about that slow shift, why it matters more as retirement gets closer, and what to think about before you fix it.<\/p>\n<p>The co-host frames the problem simply: because things move so fast now, a portfolio that was balanced just a couple of years ago can be completely skewed today. So how do you know when it needs rebalancing, and what should you consider before making any changes?<\/p>\n<h2>Why rebalancing matters near retirement<\/h2>\n<p>The episode opens with a point from Morningstar&#x27;s Christine Benz, read on the show: rebalancing is mission critical at this life stage, because the key thing to protect yourself against is coming into retirement with a portfolio that has too much risk in it. If it&#x27;s too heavy on equities, those equities could get hit right out of the box.<\/p>\n<p>The quote is careful not to predict anything. It doesn&#x27;t say a bear market is going to materialize anytime soon. It simply urges anyone over 50 to take a look at their portfolio&#x27;s baseline asset allocation.<\/p>\n<h2>A boat that wasn&#x27;t anchored<\/h2>\n<p>In Brandon&#x27;s world, the word for this is drift. To explain it, he tells a story from the water around Charleston.<\/p>\n<p>He doesn&#x27;t own a boat, but he belongs to a boat club, where members can reserve a boat and head out. He jokes that they&#x27;re a bunch of posers who are supposed to know what they&#x27;re doing, though he did take a little class.<\/p>\n<p>One Saturday he went to a sandbar on the back side of the Morris Island lighthouse, a spot that was supposed to be perfect, and got there before the crowds. He tossed out the front anchor, secured it on the cleat, backed up and thought the rear anchor had caught. Everyone jumped into the water.<\/p>\n<p>Then he noticed he was getting close to another boat, and that everyone on the beach seemed farther away. Depending on the time of day, the currents there can run inland fast or back out toward the ocean. His anchor hadn&#x27;t caught, and he was drifting straight toward the other boat while its passengers waved their arms.<\/p>\n<p>That, he says, is drift: an extreme example of believing you&#x27;re anchored while things are getting away from you. And it can be exactly what&#x27;s happening in your portfolio.<\/p>\n<h2>From 60-40 to something closer to 80-20<\/h2>\n<p>Brandon&#x27;s example: maybe four or six years ago you and your advisor agreed on a 60-40 mix, with 60% in equities. If he analyzed that portfolio today, he would bet it has most likely drifted.<\/p>\n<p>His reasoning is what has happened over the past handful of years. Equities have gone on a run, while bonds and bond funds have done what, in his view, they do: underperform and underwhelm. So the same portfolio might be closer to 80-20 now.<\/p>\n<p>One of the first signs, he says, is volatility. If you&#x27;ve noticed a lot more of it in your portfolio recently, your anchor may have broken free and it&#x27;s time for someone to take a look. The goal is to check whether your allocation is still where it should be for your age and your stage.<\/p>\n<p>You don&#x27;t need a particular date for this review, Brandon adds. His suggestion is simply to do it now. He also thinks it&#x27;s kind of fun to look at all of this, and that you&#x27;ll learn some things.<\/p>\n<h2>First consideration: taxes<\/h2>\n<p>If you&#x27;re going to rebalance on your own, Brandon&#x27;s first warning is to pay attention to tax implications. Depending on the type of account, selling holdings because they&#x27;ve appreciated and you want to trim a little could trigger additional taxes.<\/p>\n<p>You need to know what you&#x27;re selling and whether it will be a short-term or long-term capital gain. In taxable accounts, it may even be possible to offset some of the trimming by also trimming some losses.<\/p>\n<p>His image for this is wearing delicate, tax-friendly gloves when you start working in brokerage accounts, individual and joint accounts, and trust accounts.<\/p>\n<h2>Second consideration: fees<\/h2>\n<p>A deep dive into your portfolio is also a good time to analyze what you&#x27;re paying. Brandon shares the story of a client of about ten years who had $900,000 saved. By reviewing her holdings, they were able to reduce her fees, costs and drag on the portfolio by about $20,000 a year.<\/p>\n<p>He remembers asking whether she wanted to leave that newfound $20,000 in the portfolio or enjoy it as income. Her reaction was that it was like a whole new pension she didn&#x27;t know she had, on top of the income plan they had already built, including Social Security planning. She started talking about a kitchen remodel and vacations with her kids and grandkids.<\/p>\n<p>Part of the cost question, he explains, is that when he sees someone in costly mutual funds, there are often identical exchange-traded funds that cost much, much less.<\/p>\n<h2>Third consideration: how much cash you&#x27;re holding<\/h2>\n<p>The last point is making sure you have enough safe reserve money, without letting too much of it sit idle. Brandon&#x27;s philosophy is that none of your money should retire; it should always be working for you.<\/p>\n<p>He still wants an emergency fund, three to six months like Dave Ramsey talks about, which he would put at maybe $20,000 to $30,000. But if he sees an extra $100,000 or $200,000 in savings, that&#x27;s a conversation. At the very least, he&#x27;d want it in a high-yield money market, and he&#x27;d want to know the purpose of that six-figure amount.<\/p>\n<p>Often there&#x27;s been a big event: a house sale, downsizing, or an inheritance that hasn&#x27;t been put to work yet. That kind of moment can be the trigger for a review, because, as he puts it, purpose determines placement.<\/p>\n<p>The episode closes with Brandon inviting anyone already retired or close to retirement to get a second opinion, which he calls a portfolio X-ray: a look at how allocations have drifted, what you&#x27;re paying in fees, and whether your cash still fits your goals. As the show&#x27;s disclosure notes, the ideas discussed are not investment advice.<\/p>\n", "text": "Portfolio Drift: When Your Retirement Mix Slips Its Anchor\n\nWhen one part of a portfolio grows stronger and another falls behind, the mix can quietly move away from the plan you originally put in place. On this episode of Charleston's Retirement Coach, Brandon Bowen and his co-host talk about that slow shift, why it matters more as retirement gets closer, and what to think about before you fix it.\n\nThe co-host frames the problem simply: because things move so fast now, a portfolio that was balanced just a couple of years ago can be completely skewed today. So how do you know when it needs rebalancing, and what should you consider before making any changes?\n\nWhy rebalancing matters near retirement\n\nThe episode opens with a point from Morningstar's Christine Benz, read on the show: rebalancing is mission critical at this life stage, because the key thing to protect yourself against is coming into retirement with a portfolio that has too much risk in it. If it's too heavy on equities, those equities could get hit right out of the box.\n\nThe quote is careful not to predict anything. It doesn't say a bear market is going to materialize anytime soon. It simply urges anyone over 50 to take a look at their portfolio's baseline asset allocation.\n\nA boat that wasn't anchored\n\nIn Brandon's world, the word for this is drift. To explain it, he tells a story from the water around Charleston.\n\nHe doesn't own a boat, but he belongs to a boat club, where members can reserve a boat and head out. He jokes that they're a bunch of posers who are supposed to know what they're doing, though he did take a little class.\n\nOne Saturday he went to a sandbar on the back side of the Morris Island lighthouse, a spot that was supposed to be perfect, and got there before the crowds. He tossed out the front anchor, secured it on the cleat, backed up and thought the rear anchor had caught. Everyone jumped into the water.\n\nThen he noticed he was getting close to another boat, and that everyone on the beach seemed farther away. Depending on the time of day, the currents there can run inland fast or back out toward the ocean. His anchor hadn't caught, and he was drifting straight toward the other boat while its passengers waved their arms.\n\nThat, he says, is drift: an extreme example of believing you're anchored while things are getting away from you. And it can be exactly what's happening in your portfolio.\n\nFrom 60-40 to something closer to 80-20\n\nBrandon's example: maybe four or six years ago you and your advisor agreed on a 60-40 mix, with 60% in equities. If he analyzed that portfolio today, he would bet it has most likely drifted.\n\nHis reasoning is what has happened over the past handful of years. Equities have gone on a run, while bonds and bond funds have done what, in his view, they do: underperform and underwhelm. So the same portfolio might be closer to 80-20 now.\n\nOne of the first signs, he says, is volatility. If you've noticed a lot more of it in your portfolio recently, your anchor may have broken free and it's time for someone to take a look. The goal is to check whether your allocation is still where it should be for your age and your stage.\n\nYou don't need a particular date for this review, Brandon adds. His suggestion is simply to do it now. He also thinks it's kind of fun to look at all of this, and that you'll learn some things.\n\nFirst consideration: taxes\n\nIf you're going to rebalance on your own, Brandon's first warning is to pay attention to tax implications. Depending on the type of account, selling holdings because they've appreciated and you want to trim a little could trigger additional taxes.\n\nYou need to know what you're selling and whether it will be a short-term or long-term capital gain. In taxable accounts, it may even be possible to offset some of the trimming by also trimming some losses.\n\nHis image for this is wearing delicate, tax-friendly gloves when you start working in brokerage accounts, individual and joint accounts, and trust accounts.\n\nSecond consideration: fees\n\nA deep dive into your portfolio is also a good time to analyze what you're paying. Brandon shares the story of a client of about ten years who had $900,000 saved. By reviewing her holdings, they were able to reduce her fees, costs and drag on the portfolio by about $20,000 a year.\n\nHe remembers asking whether she wanted to leave that newfound $20,000 in the portfolio or enjoy it as income. Her reaction was that it was like a whole new pension she didn't know she had, on top of the income plan they had already built, including Social Security planning. She started talking about a kitchen remodel and vacations with her kids and grandkids.\n\nPart of the cost question, he explains, is that when he sees someone in costly mutual funds, there are often identical exchange-traded funds that cost much, much less.\n\nThird consideration: how much cash you're holding\n\nThe last point is making sure you have enough safe reserve money, without letting too much of it sit idle. Brandon's philosophy is that none of your money should retire; it should always be working for you.\n\nHe still wants an emergency fund, three to six months like Dave Ramsey talks about, which he would put at maybe $20,000 to $30,000. But if he sees an extra $100,000 or $200,000 in savings, that's a conversation. At the very least, he'd want it in a high-yield money market, and he'd want to know the purpose of that six-figure amount.\n\nOften there's been a big event: a house sale, downsizing, or an inheritance that hasn't been put to work yet. That kind of moment can be the trigger for a review, because, as he puts it, purpose determines placement.\n\nThe episode closes with Brandon inviting anyone already retired or close to retirement to get a second opinion, which he calls a portfolio X-ray: a look at how allocations have drifted, what you're paying in fees, and whether your cash still fits your goals. As the show's disclosure notes, the ideas discussed are not investment advice.\n", "nl": "Is your retirement portfolio drifting? This week on Charleston's Retirement Coach, Brandon explains how a 60-40 mix agreed on a few years ago can quietly become something closer to 80-20 after a strong run in equities, with a story about an anchor that never caught off Morris Island. He also covers three things to weigh before rebalancing: taxes, the fees you may be overpaying, and whether your cash reserves still have a purpose. If it's been a while since your last review, now is a good time."}</script>
+<script>
+(function(){
+var D = JSON.parse(document.getElementById('data').textContent);
+var toast = document.getElementById('toast');
+function say(m){ toast.textContent = m; toast.className = 'ui on'; setTimeout(function(){ toast.className = 'ui'; }, 1600); }
+function copy(txt){
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(function(){ say('Copied'); }, function(){ fallback(txt); }); }
+  else fallback(txt);
+}
+function fallback(txt){ var t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); say('Copied'); }catch(e){ say('Select and copy by hand'); } document.body.removeChild(t); }
+Array.prototype.forEach.call(document.querySelectorAll('button.copy'), function(b){
+  b.addEventListener('click', function(){ copy(D[b.getAttribute('data-copy')]); });
+});
+window.goatcounter = { path: function(){ return 'g/podcast/' + D.token; } };
+document.getElementById('buy').addEventListener('click', function(){
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: 'buy-podcast.' + D.token, title: 'buy-podcast.' + D.token, event: true}); } catch(e) {}
+});
+Array.prototype.forEach.call(document.querySelectorAll('#reply,[data-reply-link]'),function(el){el.addEventListener('click',function(){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'reply-podcast.'+D.token,title:'reply-podcast.'+D.token,event:true});}catch(e){}});});
+})();
+</script>
+<script data-goatcounter="https://familyformals.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ingham Show, set up</title>
+<style>
+:root{--bg:#f4eedf;--paper:#fffdf7;--ink:#1c2a22;--muted:#5d665f;--line:#e1d8c3;--green:#1f4a33;--green-ink:#fff;--red:#b3261e;--chip:#ece5d2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171a;--paper:#1d2125;--ink:#ebe7dc;--muted:#a5ab9f;--line:#33372f;--green:#8cc6a3;--green-ink:#0f1a14;--red:#f08a80;--chip:#262b26}}
+:root[data-theme="dark"]{--bg:#14171a;--paper:#1d2125;--ink:#ebe7dc;--muted:#a5ab9f;--line:#33372f;--green:#8cc6a3;--green-ink:#0f1a14;--red:#f08a80;--chip:#262b26}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.awn{height:26px;background:repeating-linear-gradient(90deg,#1f4a33 0 44px,#efe6cf 44px 88px);border-radius:0 0 50% 50%/0 0 100% 100%}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 48px}
+.made{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+.made a{color:inherit}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:31px;line-height:1.18;margin:0 0 10px;font-weight:600}
+.sub{color:var(--muted);margin:0 0 18px;font-size:17px}
+.top{display:grid;grid-template-columns:1fr;gap:18px;align-items:start}
+@media (min-width:760px){.top{grid-template-columns:1.05fr 1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.stat b{font-size:16px}
+.ecard{background:#fff;border:1.5px solid #222;border-radius:4px;color:#111;font-family:Arial,sans-serif;max-width:380px;box-shadow:0 10px 26px rgba(0,0,0,.12);transform:rotate(-1.2deg)}
+.ecard .sh{font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:5px 9px;border-bottom:1px solid #222;display:flex;justify-content:space-between;gap:8px}
+.ecard .mid{display:grid;grid-template-columns:1fr auto;gap:6px;padding:8px 9px;align-items:start}
+.ecard .cl{font-size:13px}.ecard .cl b{display:block;font-size:38px;line-height:1;font-weight:700}
+.ecard .ti{font-size:14px;line-height:1.3;margin-top:4px}
+.ecard .exn{text-align:center;border:2px solid #111;border-radius:6px;padding:2px 10px}
+.ecard .exn small{display:block;font-size:10px;text-transform:uppercase}.ecard .exn b{font-size:30px;line-height:1.05}
+.ecard .fold{border-top:1.5px dashed #555;font-size:10px;text-align:center;padding:1px;color:#333}
+.ecard .nm{padding:8px 9px 10px;font-size:14px;transform:rotate(180deg)}
+.cardnote{font-size:13px;color:var(--muted);margin:12px 0 0}
+.go{display:block;text-align:center;background:var(--green);color:var(--green-ink);text-decoration:none;font-weight:700;font-size:18px;padding:15px;border-radius:12px;margin:22px 0 6px}
+.fine{font-size:13px;color:var(--muted);margin:0}
+h2{font-size:18px;margin:30px 0 10px}
+.secs{display:flex;flex-wrap:wrap;gap:6px}
+.sec{background:var(--chip);border-radius:8px;padding:5px 10px;font-size:14px}
+.sec span{color:var(--muted);font-variant-numeric:tabular-nums;margin-left:4px}
+.left{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:8px;padding:10px 14px 10px 30px;margin:0}
+.left li{margin:4px 0;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;padding:0;list-style:none;margin:0}
+.steps li{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+.steps b{display:block;color:var(--red);font-size:13px}
+.offer{background:var(--paper);border:2px solid var(--green);border-radius:14px;padding:16px 18px;margin:26px 0 0}
+.price{font-size:28px;font-weight:700;margin:0}
+.offer ul{margin:8px 0 14px;padding-left:20px}
+.buy{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;padding:12px 18px;border-radius:10px}
+footer{margin-top:34px;font-size:13px;color:var(--muted);text-align:center}
+@media (max-width:480px){h1{font-size:25px}}
+.go+.go{margin-top:10px}
+h3{font-size:15px;margin:14px 0 6px;color:var(--muted);font-weight:600}
+.have{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;padding:10px 14px 10px 30px;margin:0}
+.have li{margin:4px 0;font-size:15px}
+.ecard .ti{overflow-wrap:anywhere}
+.sec{overflow-wrap:anywhere;max-width:100%}
+
+/* g-conv-v2 */
+.jumpbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin:12px 0 16px;font:14px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;overflow-wrap:anywhere}
+.jumpbar .jmeta{color:var(--muted)}
+.jumpbar .jlinks{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.jumpbar a{color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 8px}
+.cta-row #buy,.cta-row #reply{margin:0;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn-reply{border:2px solid var(--green);background:transparent;color:var(--green);border-radius:10px;padding:11px 18px;font:700 16px/1.25 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.btn-reply:hover{opacity:.85}
+.reassure{font:13.5px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--muted);margin:10px 0 8px;overflow-wrap:anywhere}
+.reassure a,footer a{color:var(--green)}
+footer{overflow-wrap:anywhere}
+@media (max-width:560px){.cta-row{flex-direction:column;align-items:stretch}#buy,#reply,.cta-row #buy,.cta-row #reply{display:block!important;width:100%!important;text-align:center!important;min-height:48px;box-sizing:border-box}.jumpbar{padding:9px 11px;font-size:13.5px}}
+
+/* g-a11y-v1 */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+</style>
+<!-- g-conv-v2 -->
+<!-- g-a11y-v1 -->
+</head>
+<body>
+<div class="awn" aria-hidden="true"></div>
+<div class="wrap">
+<main>
+<p class="made">Made for the Herbert River Pastoral and Agricultural Association &middot; from <a href="https://inghamshow.com.au/cms/wp-content/uploads/2026/05/Hall-Schedule-2026.docx" target="_blank" rel="noopener">your 2026 schedule</a></p>
+<div class="top">
+<div>
+<h1>Ingham Show: 199 hall classes are in.</h1>
+<p class="sub">Taken from your 2026 schedule, the newest on your website when I looked (28 December 2026). When the 2027 one is out, you change only what&rsquo;s new. This is how card 1001 prints.</p>
+<div class="stats"><span class="stat"><b>199</b> classes</span><span class="stat">2026 show: Thursday 25 June 2026</span></div>
+</div>
+<div>
+<div class="ecard" aria-label="Exhibit card preview"><div class="sh"><span>Ingham Show</span><span>Entry card</span></div>
+<div class="mid"><div><div class="cl">Class<b>1001</b></div><div class="ti">Rosella Jam</div></div><div class="exn"><small>Exhibitor</small><b>1</b></div></div>
+<div class="fold">fold here &middot; name faces down</div><div class="nm">Name: ______________________</div></div>
+<p class="cardnote">Eight to an A4 page, by exhibitor or by class. Entries added later print on their own.</p>
+</div>
+</div>
+<a class="go" data-ev="go" href="https://samsbench.com/show-secretary/?show=ingham-2026">Open your show. Everything&rsquo;s already in &rarr;</a>
+<p class="fine">No sign-up or login. Please check it against your schedule; anything the schedule didn&rsquo;t say is left at 0.</p>
+
+<h2>Already set up</h2>
+<ul class="have"><li><b>199</b> hall classes in <b>10</b> sections, each with its class number and title</li><li>Entry fees: $1 an entry</li><li>Prize money from your schedule on every class</li><li>Places 1st, 2nd, 3rd</li><li>Exhibit cards and receipts print with your show&rsquo;s name, eight cards to an A4 page</li></ul>
+
+<h2>Every section, with its class numbers</h2>
+<div class="secs"><div class="sec">Vegetables &amp; Farm Produce<span>501&ndash;540 &middot; 40</span></div><div class="sec">Fruit<span>601&ndash;629 &middot; 29</span></div><div class="sec">Horticulture: Ferns and Fern Alliance<span>7101&ndash;7106 &middot; 6</span></div><div class="sec">Horticulture: Foliage Plants<span>7107&ndash;7136 &middot; 30</span></div><div class="sec">Horticulture: Bromeliads<span>7137&ndash;7142 &middot; 6</span></div><div class="sec">Horticulture: Orchids<span>7201&ndash;7212 &middot; 12</span></div><div class="sec">Horticulture: Cut Flowers<span>7301&ndash;7337 &middot; 37</span></div><div class="sec">Horticulture: Gerberas<span>7401&ndash;7415 &middot; 15</span></div><div class="sec">Horticulture: Roses<span>7501&ndash;7508 &middot; 8</span></div><div class="sec">Jams and Preserves: Open<span>1000&ndash;1015 &middot; 16</span></div></div>
+
+<h2>What I left for you to decide</h2>
+<ul class="left"><li>Sections 5, 6, 7 and 10 are in. Floral Art, Home Industries, Photography, Art, Craft and Woodwork can go in the same way.</li><li>Each section or part pays as printed ($5/$3, potted plants $6/$3, roses $5/$3/$1, jams $10/$5/$3); the collections, 7507 and the cordial class 1015 carry their own amounts. Third prizes &ldquo;only if 5 or more entries&rdquo; are set as normal places, so check them on the day.</li><li>The fee is $1 for every class; the members&rsquo; half-price rebate isn&rsquo;t set.</li><li>No closing date is set: your 2026 entries closed on 24 June (Section 5) and 19 June (the rest), so add the 2027 ones when you have them.</li></ul>
+
+<h2>On the day</h2>
+<ol class="steps"><li><b>1</b>Take the entries as they come in</li><li><b>2</b>Print every exhibit card and receipt</li><li><b>3</b>Type the judges&rsquo; placings</li><li><b>4</b>It works out each exhibitor&rsquo;s prize money and points</li></ol>
+
+<div class="offer" id="offer">
+<p class="price">Free up to 60 entries</p>
+<ul><li>US$29 once for this show, full refund within 30 days</li><li>No sign-up or login</li><li>Questions? Just reply to my email.</li></ul>
+<div class="cta-row"><a class="buy" id="buy" data-ev="buy" href="https://whop.com/checkout/plan_AP2gUS0RuTt6c">Get the whole show &mdash; US$29</a><a class="btn-reply" id="reply" href="mailto:sam@samsbench.com?subject=Show%20Secretary%20setup%20%E2%80%94%20Ingham%20Show%20%28h3qzkl5c%29&amp;body=Hi%20Sam%2C%0A%0AI%27m%20looking%20at%20the%20sample%20page%20for%20Ingham%20Show%20%28show/h3qzkl5c%29.%0A%0AQuestion%20or%20edit%20request%3A%0A">Ask Sam or request an edit &rarr;</a></div>
+<p class="reassure">Secure card / Apple Pay checkout via Whop (no account needed). Unlocks immediately with your checkout email; Sam also emails within 24 hours if you need any class or fee adjusted &mdash; or email <a href="mailto:sam@samsbench.com?subject=Show%20Secretary%20setup%20%E2%80%94%20Ingham%20Show%20%28h3qzkl5c%29&amp;body=Hi%20Sam%2C%0A%0AI%27m%20looking%20at%20the%20sample%20page%20for%20Ingham%20Show%20%28show/h3qzkl5c%29.%0A%0AQuestion%20or%20edit%20request%3A%0A" data-reply-link="1">sam@samsbench.com</a> first.</p>
+  <p class="fine" style="margin:8px 0 0;font-size:13.5px;line-height:1.45;opacity:0.9">US$29 once unlocks unlimited entries for this show (free up to 60) — after checkout, open your show link above and enter your checkout email to unlock. Need a class or fee adjusted first? Just reply to my email.</p>
+</div>
+</main>
+<footer>Made by Sam &middot; samsbench.com &middot; <a href="mailto:sam@samsbench.com">sam@samsbench.com</a><br>Not affiliated with Herbert River Pastoral and Agricultural Association: this was set up for you from your published schedule.</footer>
+</div>
+<script>
+var TOKEN = "h3qzkl5c";
+function gc(name){ var n = 0; (function send(){ try{ if(window.goatcounter && window.goatcounter.count){ window.goatcounter.count({path: name, title: name, event: true}); return; } }catch(e){} if(++n < 20) setTimeout(send, 700); })(); }
+Array.prototype.forEach.call(document.querySelectorAll('a[data-ev]'), function(a){
+  a.addEventListener('click', function(ev){
+    var href = this.getAttribute('href'), name = this.getAttribute('data-ev') + '-show.' + TOKEN;
+    if(window.goatcounter && window.goatcounter.count && !(ev.ctrlKey || ev.metaKey || ev.shiftKey)){
+      ev.preventDefault(); try{ window.goatcounter.count({path: name, title: name, event: true}); }catch(e){}
+      setTimeout(function(){ location.href = href; }, 400);
+    } else gc(name);
+  });
+});
+
+Array.prototype.forEach.call(document.querySelectorAll('#reply,[data-reply-link]'),function(el){el.addEventListener('click',function(){gc('reply-show.'+TOKEN);});});
+</script>
+<script data-goatcounter="https://familyformals.goatcounter.com/count" data-goatcounter-settings='{"path": "g/show/h3qzkl5c"}' async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
