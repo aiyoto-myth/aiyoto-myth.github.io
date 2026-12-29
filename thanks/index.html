@@ -78,7 +78,7 @@
       <h2 style="margin-top:0">What happens next</h2>
       <p id="sla-line" style="margin-bottom:8px">Sam will email the address you used at checkout within 24 hours to confirm any details and deliver your files.</p>
       <ul id="steps">
-        <li>Watch for an email from <strong>sam@samsbench.com</strong> (check spam/promotions if you don't see it).</li>
+        <li>Watch for an email from Sam. It comes from a samsbench address (often the same one that first wrote to you), so check spam/promotions if you don't see it.</li>
         <li>Want to send notes, edits, or the best email for delivery right now? Click the button below.</li>
         <li>Every order includes a 30-day full refund, no questions asked.</li>
       </ul>
@@ -105,6 +105,50 @@
 <script>
 (function(){
   var LINES = {
+    gym: {
+      heading: "Thanks \u2014 your January come-back pack is on its way",
+      summary: "Your one-time payment went through via Whop. Whop sends your receipt separately.",
+      sla: "Your January come-back pack (all seven pieces) is emailed to you automatically, usually within 15 minutes and always within 2 days.",
+      steps: [
+        "It comes from the same samsbench address that first wrote to you, as a reply in that thread (or with the subject \u201cYour January come-back pack for \u2026\u201d). Check spam/promotions if it isn't there.",
+        "If we can't tell which business the order is for, you'll get one short email asking. Just answer it and the pack follows.",
+        "Covered by a 30-day full refund, no questions asked."
+      ],
+      subject: "Gym come-back pack order \u2014 delivery"
+    },
+    lights: {
+      heading: "Thanks \u2014 your takedown + next-season pack is on its way",
+      summary: "Your one-time payment went through via Whop. Whop sends your receipt separately.",
+      sla: "Your takedown + next-season pack (all five pieces) is emailed to you automatically, usually within 15 minutes and always within 2 days.",
+      steps: [
+        "It comes from the same samsbench address that first wrote to you, as a reply in that thread (or with the subject \u201cYour takedown + next-season pack for \u2026\u201d). Check spam/promotions if it isn't there.",
+        "If we can't tell which business the order is for, you'll get one short email asking. Just answer it and the pack follows.",
+        "Covered by a 30-day full refund, no questions asked."
+      ],
+      subject: "Lighting pack order \u2014 delivery"
+    },
+    astro: {
+      heading: "Thanks \u2014 your 2027 sky columns is on its way",
+      summary: "Your one-time payment went through via Whop. Whop sends your receipt separately.",
+      sla: "Your 2027 sky columns (all four columns) is emailed to you automatically, usually within 15 minutes and always within 2 days.",
+      steps: [
+        "It comes from the same samsbench address that first wrote to you, as a reply in that thread (or with the subject \u201cYour 2027 sky columns for \u2026\u201d). Check spam/promotions if it isn't there.",
+        "If we can't tell which business the order is for, you'll get one short email asking. Just answer it and the pack follows.",
+        "Covered by a 30-day full refund, no questions asked."
+      ],
+      subject: "Sky columns order \u2014 delivery"
+    },
+    bells: {
+      heading: "Thanks \u2014 your new-ringer recruiting kit is on its way",
+      summary: "Your one-time payment went through via Whop. Whop sends your receipt separately.",
+      sla: "Your new-ringer recruiting kit (all six pieces) is emailed to you automatically, usually within 15 minutes and always within 2 days.",
+      steps: [
+        "It comes from the same samsbench address that first wrote to you, as a reply in that thread (or with the subject \u201cYour new-ringer recruiting kit for \u2026\u201d). Check spam/promotions if it isn't there.",
+        "If we can't tell which business the order is for, you'll get one short email asking. Just answer it and the pack follows.",
+        "Covered by a 30-day full refund, no questions asked."
+      ],
+      subject: "Ringer kit order \u2014 delivery"
+    },
     cpa: {
       heading: "Thanks — your CPA client letters are queued",
       summary: "Your one-time payment for all four tax-season client letters went through via Whop.",
@@ -248,7 +292,7 @@
       summary: "Your one-time $149 payment for the current unannounced SEC Form D startup pack went through via Whop.",
       sla: "Sam will email the full 21-column UTF-8 CSV to the address you paid with, usually the same day (and always within 24 hours).",
       steps: [
-        "Watch for an email from sam@samsbench.com with the full CSV attached.",
+        "Watch for an email from Sam (a samsbench address) with the full CSV attached; check spam/promotions too.",
         "Want the CSV sent to a different team address? Click Email Sam below.",
         "Covered by a 30-day full refund, no questions asked."
       ],
